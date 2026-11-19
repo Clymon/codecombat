@@ -26,6 +26,16 @@ function adventureHint (design, hero) {
 function nextStepHint (design, hero, world) {
   if (!hero?.pos || !world) return '等人物出现后，再点灯泡。'
   if (hero.teachingCompletedAt > 0 && world.age >= hero.teachingCompletedAt) return '点“提交”，保存这次通关结果。'
+  if (design.river?.mode === 'channel') {
+    if (hero.teachingBuoys >= design.river.count) return '最后一座浮标亮了，看船靠岸。'
+    if (Math.hypot(hero.pos.x - design.exit[0], hero.pos.y - design.exit[1]) > 2) return '向右走一格，到岸台的话筒前。'
+    return '船头下一座是 ' + (design.river.count - (hero.teachingBuoys || 0)) + ' 号。用 print 报出这个号。'
+  }
+  if (design.river?.mode === 'order') {
+    if (Math.hypot(hero.pos.x - design.exit[0], hero.pos.y - design.exit[1]) > 2) return '起点的牌上写着袋数。读完后，向右走两格到船边。'
+    const left = design.river.count - (hero.teachingLoaded || 0)
+    return left > 0 ? '还要搬 ' + left + ' 袋。每次 hero.loadSack() 搬一袋。' : '这船已经装齐了。'
+  }
   if (design.adventure && !(hero.health <= 0)) return adventureHint(design, hero)
   if (design.stringMission) {
     const state = JSON.parse(hero.teachingStrings || '{}')

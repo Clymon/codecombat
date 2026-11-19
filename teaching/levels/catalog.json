@@ -991,129 +991,63 @@
   },
   {
     "slug": "local-python-13",
-    "name": "第3节 · 点亮三间符文室",
+    "name": "按订单给粮船装货",
     "teachingMap": {
       "index": 13,
-      "section": 3,
-      "revision": 4,
+      "revision": 5,
       "lessonOrder": 13,
-      "name": "第3节 · 点亮三间符文室",
-      "description": "主廊上方有三间侧室，每间尽头的石板都要站稳1秒才会点亮。圆环未满就离开，这一块会熄灭；已经完成的会保留。三块全部亮起后，从右侧出口离开。走过主廊不会替侧室充能。",
-      "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
+      "section": 3,
+      "name": "按订单给粮船装货",
+      "knowledge": "用订单上的袋数决定循环次数",
+      "description": "船家在码头留下了订单。先在起点读牌，再向右走两格到船边。一趟只能搬一袋，按订单装齐就能开船。",
+      "quest": "船家在码头留下了订单。先在起点读牌，再向右走两格到船边。一趟只能搬一袋，按订单装齐就能开船。",
+      "tip": "在牌前用 hero.readOrder() 读袋数。在船边用 hero.loadSack() 搬一袋。",
+      "hints": [
+        "在牌前用 hero.readOrder() 读袋数。在船边用 hero.loadSack() 搬一袋。"
+      ],
+      "starter": "# 先读订单，把这一趟要装的袋数记下来。\n",
+      "terrain": "outdoor",
+      "exitStyle": "river",
+      "river": {
+        "mode": "order",
+        "count": 2
+      },
       "size": [
-        108,
-        60
+        60,
+        40
       ],
       "start": [
         12,
         12
       ],
-      "corridors": [
-        [
-          8,
-          12,
-          104,
-          12
-        ],
-        [
-          24,
-          12,
-          24,
-          40
-        ],
-        [
-          48,
-          12,
-          48,
-          40
-        ],
-        [
-          72,
-          12,
-          72,
-          40
-        ]
-      ],
-      "checkpoints": [],
       "exit": [
-        96,
+        36,
         12
       ],
-      "exitMarker": {
-        "x": 48,
-        "y": 5,
-        "direction": "→",
-        "label": "终点"
-      },
-      "hazards": [],
-      "gems": [],
-      "torches": [
+      "corridors": [
         [
-          8,
-          24
-        ],
-        [
-          96,
-          24
+          12,
+          12,
+          36,
+          12
         ]
       ],
+      "torches": [],
+      "gems": [],
+      "hazards": [],
+      "checkpoints": [],
       "labels": [],
-      "knowledge": "for / range(n)",
-      "singleStep": false,
-      "checkpointLabels": [],
-      "starter": "# 先尝试点亮第一间侧室，再考虑另外两间。\n",
-      "hints": [
-        "先右走一格，再上走两格，到第一块石板上。看圆环是否转满。",
-        "上去、等亮、下来、前往下一间，是三间侧室共有的动作。可以先写通一间，再用循环整理重复部分。"
-      ],
-      "visualTask": true,
-      "quest": "三间侧室各有一块暗石板。逐间充能，接通右侧出口。",
       "inscriptions": [],
-      "powerCircuit": false,
-      "exitStyle": "portal",
-      "exitDirection": [
-        1,
-        0
-      ],
+      "goalLabel": "按这趟订单装齐粮袋",
+      "safetyGoalLabel": "安全抵达码头岗位",
       "learningContract": null,
-      "maxActions": 240,
-      "switches": [],
-      "gates": [],
       "apis": [
-        "wait"
-      ],
-      "chargePlates": [
-        {
-          "at": [
-            24,
-            36
-          ],
-          "radius": 2,
-          "seconds": 1
-        },
-        {
-          "at": [
-            48,
-            36
-          ],
-          "radius": 2,
-          "seconds": 1
-        },
-        {
-          "at": [
-            72,
-            36
-          ],
-          "radius": 2,
-          "seconds": 1
-        }
-      ],
-      "introBrief": [
-        "点亮三间符文室",
-        "三间侧室各有一块暗石板。逐间充能，接通右侧出口。"
+        "readOrder",
+        "loadSack"
       ],
       "scenarioTitles": [
-        "主场景"
+        "渡口补货",
+        "粮仓补货"
       ]
     }
   },
@@ -2762,136 +2696,58 @@
   },
   {
     "slug": "local-python-29",
-    "name": "for挑战：点亮三座信号台",
+    "name": "雾港引航",
     "teachingMap": {
       "index": 29,
-      "name": "for挑战：点亮三座信号台",
-      "section": 3,
+      "revision": 3,
       "lessonOrder": 13.2,
-      "revision": 2,
-      "prototype": false,
-      "checkpoints": [],
-      "gems": [],
-      "hazards": [],
-      "gates": [],
-      "torches": [
-        [
-          6,
-          20
-        ],
-        [
-          96,
-          20
-        ]
+      "section": 3,
+      "name": "雾港引航",
+      "knowledge": "用每轮的数字倒序报号",
+      "description": "雾里有一艘船等着进港。向右走一格到岸台，看船头前的浮标。从外向里逐个报号，每报对一次，船就驶过一座浮标。",
+      "quest": "雾里有一艘船等着进港。向右走一格到岸台，看船头前的浮标。从外向里逐个报号，每报对一次，船就驶过一座浮标。",
+      "tip": "先报离船最近的浮标号。看灯亮、船前进，再报下一座。",
+      "hints": [
+        "先报离船最近的浮标号。看灯亮、船前进，再报下一座。"
       ],
-      "labels": [],
-      "exitStyle": "stairs",
-      "exitDirection": [
-        1,
-        0
-      ],
-      "maxActions": 240,
-      "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
-      "knowledge": "for · 重复完整动作组",
+      "starter": "# 去岸台，给雾里的船报浮标号。\n",
+      "terrain": "outdoor",
+      "exitStyle": "river",
+      "river": {
+        "mode": "channel",
+        "count": 3
+      },
       "size": [
-        108,
-        60
+        72,
+        40
       ],
       "start": [
         12,
         12
       ],
       "exit": [
-        96,
+        24,
         12
       ],
       "corridors": [
         [
           12,
           12,
-          104,
+          24,
           12
-        ],
-        [
-          24,
-          12,
-          24,
-          40
-        ],
-        [
-          48,
-          12,
-          48,
-          40
-        ],
-        [
-          72,
-          12,
-          72,
-          40
         ]
       ],
-      "apis": [],
-      "quest": "三座信号台连着出口的封印。到台前说“点火”，火焰亮起后返回主廊，再前往下一座。全部点亮后撤离。",
-      "description": "三座信号台连着出口封印。走到每座台前说“点火”，火焰亮起后回主廊，再去下一座。重复点燃同一座不会代替其他台；在远处说话也无效。三座全亮后从右侧离开。",
-      "starter": "# 先点亮最近的信号台，再把同样的动作用于另外两座。\n",
-      "adventure": {
-        "mode": "signals",
-        "actors": [
-          {
-            "id": "信号台1",
-            "kind": "signal",
-            "at": [
-              24,
-              36
-            ],
-            "health": 1
-          },
-          {
-            "id": "信号台2",
-            "kind": "signal",
-            "at": [
-              48,
-              36
-            ],
-            "health": 1
-          },
-          {
-            "id": "信号台3",
-            "kind": "signal",
-            "at": [
-              72,
-              36
-            ],
-            "health": 1
-          }
-        ]
-      },
-      "goals": [
-        {
-          "id": "signal-1",
-          "name": "点亮信号台 1"
-        },
-        {
-          "id": "signal-2",
-          "name": "点亮信号台 2"
-        },
-        {
-          "id": "signal-3",
-          "name": "点亮信号台 3"
-        }
-      ],
-      "hints": [
-        "主廊到台前两格，相邻侧路间两格。",
-        "先完成一次“上去、点火、回来、去下一台”，再考虑怎样整理重复动作。"
-      ],
+      "torches": [],
+      "gems": [],
+      "hazards": [],
+      "checkpoints": [],
+      "labels": [],
+      "inscriptions": [],
+      "goalLabel": "引导来船经过三座浮标靠岸",
+      "safetyGoalLabel": "安全抵达码头岗位",
       "tutorial": null,
       "learningContract": null,
-      "singleStep": false,
-      "introBrief": [
-        "for挑战：点亮三座信号台",
-        "三座信号台连着出口的封印。到台前说“点火”，火焰亮起后返回主廊，再前往下一座。全部点亮后撤离。"
-      ],
+      "apis": [],
       "scenarioTitles": [
         "主场景"
       ]

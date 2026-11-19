@@ -92,6 +92,13 @@ class TeachingRules extends System {
       hero.teachingLoaded = 0
       hero.teachingLiftAt = -1
       for (const key of ['teachingSackX', 'teachingLoaded', 'teachingLiftAt']) hero.keepTrackedProperty?.(key)
+      if (this.river.mode === 'channel') {
+        hero.addTrackedProperties?.(['teachingBuoys', 'number'], ['teachingBuoyAt', 'number'])
+        hero.teachingBuoys = 0
+        hero.teachingBuoyAt = -1
+        hero.keepTrackedProperty?.('teachingBuoys')
+        hero.keepTrackedProperty?.('teachingBuoyAt')
+      }
       if (this.river.mode === 'order') {
         expose('readOrder', () => {
           if (Math.hypot(hero.pos.x - 12, hero.pos.y - 12) > 2) throw new Error('订单牌在起点。先在牌前读袋数，再去装货。')
@@ -352,6 +359,20 @@ class TeachingRules extends System {
 
   receiveSpeech (event, hero) {
     if (this.failed) return
+    if (this.river?.mode === 'channel') {
+      const next = this.river.count - hero.teachingBuoys
+      if (next <= 0) return
+      if (Math.hypot(event.x - this.exit[0], event.y - this.exit[1]) > 2) {
+        hero.teachingFailure = '船上听不清。到岸台的话筒前报号。'
+      } else if (event.text.trim() !== String(next)) {
+        hero.teachingFailure = '船停在雾里。船头下一座亮着黄灯的浮标是 ' + next + ' 号。'
+      } else {
+        hero.teachingBuoys++
+        hero.teachingBuoyAt = event.time
+        hero.teachingFailure = ''
+      }
+      return
+    }
     this.adventure?.hear(event)
     this.spoken = (this.spoken || []).concat(event.text)
     const gates = this.gates || []
@@ -668,6 +689,7 @@ class TeachingRules extends System {
 
   updateRiver (hero) {
     if (!this.river) return true
+    if (this.river.mode === 'channel') return hero.teachingBuoys === this.river.count && this.world.age >= hero.teachingBuoyAt + 0.65
     if (this.river.mode === 'order') return hero.teachingLoaded === this.river.count
     if (this.river.mode !== 'sack') return true
     const [door, lane] = this.river.store
@@ -832,7 +854,7 @@ class TeachingRules extends System {
         if (this.exitStyle === 'post' && hero.plansAreFinished) {
           hero.teachingFailure = !this.checkpointCount ? '信还在守卫手里。向右一格找他接信。' : atExit ? '' : '信拿到了。从守卫面前的拐角向上走，鸽架在坡顶。'
         }
-        if (this.river && this.river.mode !== 'order' && hero.plansAreFinished && !this.failed) {
+        if (['sack', 'lamps'].includes(this.river?.mode) && hero.plansAreFinished && !this.failed) {
           const mode = this.river.mode
           hero.teachingFailure = ready && atExit ? '' : mode === 'sack' ? '仓门在右边。绕到粮袋左侧，再向右推。' : TeachingInteractions.lampHint(this.chargeState)
         }

@@ -91,6 +91,7 @@ function mapObjects (d, hero, world, motionTime) {
       { id: 'hook', offset: rig.hook, inspectOnHover: true, reflectSurface, kind: 'river', name: '吊钩', at: [d.exit[0] + 9, d.exit[1]], approach: d.exit, command: 'lowerHook', blurb: '在绞盘旁转动手柄，每次放钩一米。' },
       { id: 'net', offset: rig.net, meshCenter: [rig.netX + 2.5 + rig.kick / 2, rig.netY + 1.2], inspectOnHover: true, reflectSurface, kind: 'river', name: '救援网环', at: [d.exit[0] + 14, d.exit[1] - 6], approach: d.exit, command: 'liftHook', blurb: '钩尖与金色网环齐平时，收钩就能提起渔网。' })
   }
+  if (d.river?.mode === 'channel') objects.push({ id: 'radio', kind: 'river', name: '岸台话筒', at: [d.exit[0], d.exit[1] + 3.5], approach: d.exit, command: 'say', blurb: '在话筒前报船头下一座浮标的号。' })
   if (d.river?.mode === 'order') objects.push({ id: 'order', kind: 'river', name: '订单牌', at: [d.start[0], d.start[1] + 5], approach: d.start, command: 'readOrder', blurb: '在牌前读这一趟的订货量。' }, { id: 'boat', kind: 'river', name: '粮船', at: [d.exit[0], d.exit[1] + 10], approach: d.exit, command: 'loadSack', blurb: '在装货位每次搬一袋，装够订单上的数量。' })
   const plates = d.chargePlates?.length ? parse(hero?.teachingCharge, {}).plates : null
   for (const [i, plate] of (d.chargePlates || []).entries()) objects.push({ id: `charge-${i}`, kind: 'charge', name: d.river?.mode === 'winch' ? '绞盘踏板' : d.river?.mode === 'lamps' ? `航灯踏板 ${i + 1}` : `充能石板 ${i + 1}`, ...plate, index: i, rail: true, quiet: !!plates?.[i]?.complete })
@@ -131,7 +132,7 @@ function mapObjects (d, hero, world, motionTime) {
     objects.push({ id: 'perch', kind: 'perch', name: d.index === 4 ? '高坡鸽台' : '信鸽架', at: perchAt(d), approach: d.index === 4 ? d.exit : undefined, tall: true })
     if (d.index === 5) objects.push({ id: 'cart', kind: 'cart', name: '粮车', at: cartAt(d, hero), tall: true })
   }
-  if (d.exit) objects.push({ id: 'exit', kind: 'exit', journalOnly: d.river?.mode === 'rescue', name: d.river ? ({ rescue: '绞盘操作位', sack: '仓门前', winch: '跳板', lamps: '缆桩', order: '装货位' }[d.river.mode]) : d.exitStyle === 'delivery' ? '卸粮坪' : d.exitStyle === 'portal' ? '传送法阵' : d.exitStyle === 'beacon' ? '信标' : d.exitStyle === 'post' ? (d.index === 4 ? '放鸽处' : '到岗位置') : '出口', at: d.exit })
+  if (d.exit) objects.push({ id: 'exit', kind: 'exit', journalOnly: d.river?.mode === 'rescue', name: d.river ? ({ rescue: '绞盘操作位', sack: '仓门前', winch: '跳板', lamps: '缆桩', order: '装货位', channel: '岸台' }[d.river.mode]) : d.exitStyle === 'delivery' ? '卸粮坪' : d.exitStyle === 'portal' ? '传送法阵' : d.exitStyle === 'beacon' ? '信标' : d.exitStyle === 'post' ? (d.index === 4 ? '放鸽处' : '到岗位置') : '出口', at: d.exit })
   if (villageLesson(d)) dressVillageProps(objects, d, hero, world, plates)
   return objects
 }

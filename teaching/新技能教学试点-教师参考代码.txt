@@ -63,14 +63,12 @@ hero.moveDown(2)
 hero.moveRight(2)
 
 
-29 for挑战：点亮三座信号台
-主场景
+雾港引航
+雾里有一艘船等着进港。向右走一格到岸台，看船头前的浮标。从外向里逐个报号，每报对一次，船就驶过一座浮标。
+
 hero.moveRight()
-for i in range(3):
-    hero.moveUp(2)
-    print("点火")
-    hero.moveDown(2)
-    hero.moveRight(2)
+for number in range(3, 0, -1):
+    print(number)
 
 
 第4小节

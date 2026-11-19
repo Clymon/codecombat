@@ -73,6 +73,36 @@ function drawRiver (ink, design, hero, world, camera, motionTime = world.age) {
     line(at, 0.8, -2.45, 1.5, wave ? -3.4 : -1.8, '#dbb082', 0.35)
   }
   const labels = []
+  if (mode === 'channel') {
+    const passed = hero?.teachingBuoys || 0
+    const [dock, bank] = design.exit
+    const progress = passed ? passed - 1 + clamp((age - hero.teachingBuoyAt) / 0.65) : 0
+    for (let band = 0; band < 3; band++) {
+      const drift = Math.sin(motionTime * 0.3 + band) * 1.4
+      const mist = project(dock + band * 12 + drift, bank + 19 + (band % 2) * 2)
+      oval(mist, -7, -0.7, 15, 1.35, 'rgba(224,239,230,0.32)')
+    }
+    const boat = project(dock + (count - progress) * 11, bank + 15)
+    boat.y += Math.sin(motionTime * 2.5) * z * 0.16
+    oval(boat, -4.1, 0, 8.5, 1.15, '#55999a')
+    poly(boat, [[-4.6, -1.7], [-2.2, -1], [4.1, -1.1], [3.2, 0.8], [-2.7, 0.8]], '#714b35')
+    rect(boat, 0, -3.1, 2.3, 2, '#e1a450')
+    worker(boat, -1.2, -0.8, passed === count)
+    for (let i = 0; i < count; i++) {
+      const buoy = project(dock + (count - i - 1) * 11, bank + 10)
+      buoy.y += Math.sin(motionTime * 2 + i) * z * 0.18
+      const color = i < passed ? '#81e9ad' : i === passed ? '#ffe487' : '#adc4c4'
+      oval(buoy, -1.1, -0.3, 2.2, 0.9, '#aa6546')
+      rect(buoy, -0.3, -2, 0.6, 2, '#654d3a')
+      oval(buoy, -0.65, -2.8, 1.3, 1.3, color)
+      labels.push({ text: String(count - i), x: buoy.x, y: buoy.y - 4.1 * z, color })
+    }
+    const radio = project(dock, bank + 3.5)
+    rect(radio, -1, -1.8, 2, 2, '#755439')
+    line(radio, 0, -1.5, 0, -3.7, '#5c5545', 0.35)
+    poly(radio, [[-0.45, -3.6], [1.35, -4.4], [1.35, -2.8]], '#d59d50')
+    return labels
+  }
   if (mode === 'rescue') {
     const p = project(...design.exit)
     const s = JSON.parse(hero?.teachingRescue || '{}')

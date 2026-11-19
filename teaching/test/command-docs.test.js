@@ -23,7 +23,7 @@ test('every published command in all scenes has Chinese help, correct function t
       count++
     }
   }
-  assert.equal(count, designs.reduce((sum, d) => sum + (d.scenarios?.length || 1), 0)); assert.ok(['readDepth', 'lowerHook', 'liftHook'].every(name => names.has(name))); assert.equal(names.size, 18)
+  assert.equal(count, designs.reduce((sum, d) => sum + (d.scenarios?.length || 1), 0)); assert.ok(['readDepth', 'lowerHook', 'liftHook'].every(name => names.has(name))); assert.ok(['readOrder', 'loadSack'].every(name => names.has(name)))
 })
 test('help distinguishes sensors from actions and preserves local behavior boundaries', () => {
   const doc = name => commandDocs('local-python-25', { apis: [name], adventure: { mode: 'defend' } }, 'python').find(d => d.name === name)

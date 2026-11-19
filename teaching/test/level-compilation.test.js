@@ -5,20 +5,20 @@ const path = require('node:path')
 
 // The checked-in native artifact is the known-good gameplay baseline, not a
 // reconstruction of the compiler's expected output.
-test('the side-room level compiles to its existing playable artifact and matching catalog/reference', () => {
+test('the cargo level compiles to its existing playable artifact and matching catalog/reference', () => {
   const { compileLevels } = require('../tools/build-levels')
   const levels = compileLevels()
   const actual = levels.find(l => l.slug === 'local-python-13')
   const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, '../levels/local-python-13.json')))
   assert.deepEqual(actual, baseline)
-  assert.equal(actual.teachingMap.revision, 4)
-  assert.equal(actual.goals.find(g => g.id === 'charge-plate').name, '点亮沿路全部3块石板')
+  assert.equal(actual.teachingMap.revision, 5)
+  assert.equal(actual.goals.find(g => g.id === 'reach-exit').name, '按这趟订单装齐粮袋')
   const { catalog } = require('../level-access')
   const entry = catalog.find(l => l.slug === actual.slug)
   assert.equal(entry.name, actual.name)
-  assert.deepEqual(entry.teachingMap.chargePlates, actual.teachingMap.chargePlates)
+  assert.deepEqual(entry.teachingMap.river, actual.teachingMap.river)
   const reference = require('../qa-cases').find(c => c.index === 13).references[0]
-  assert.match(reference.code, /hero.wait\(\)/)
+  assert.match(reference.code, /hero\.loadSack\(\)/)
   assert.equal(actual.teachingMap.solution, undefined)
   assert.equal(actual.teachingMap.scenarios, undefined)
 })
@@ -73,7 +73,7 @@ test('compilation rejects duplicate identities and invalid gameplay positions be
     [23, d => { d.start = [-1, 12] }, 'start'],
     [23, d => { d.goals.push({ id: 'reach-exit', name: '重复出口' }) }, 'goals'],
     [15, d => { d.decoySwitches[0].number = 2 }, 'decoySwitches[0].number'],
-    [13, d => { d.chargePlates.push(structuredClone(d.chargePlates[0])) }, 'chargePlates[3].at'],
+    [3, d => { d.chargePlates.push(structuredClone(d.chargePlates[0])) }, 'chargePlates[3].at'],
     [13, d => { d.scenarios = [{ index: 14 }] }, 'index'],
     [7, d => { d.scenarios[0].inventory.supply.approach = [10000, 12] }, 'inventory.supply.approach'],
   ]) {

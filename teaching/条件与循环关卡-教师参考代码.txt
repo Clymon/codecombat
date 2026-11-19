@@ -120,17 +120,13 @@ else:
 
 
 
-第3节 · 点亮三间符文室
-主廊上方有三间侧室，每间尽头的石板都要站稳1秒才会点亮。圆环未满就离开，这一块会熄灭；已经完成的会保留。三块全部亮起后，从右侧出口离开。走过主廊不会替侧室充能。
+按订单给粮船装货
+船家在码头留下了订单。先在起点读牌，再向右走两格到船边。一趟只能搬一袋，按订单装齐就能开船。
 
-场景1：主场景
-hero.moveRight()
-for room in range(3):
-    hero.moveUp(2)
-    hero.wait()
-    hero.moveDown(2)
-    hero.moveRight(2)
-
+bags = hero.readOrder()
+hero.moveRight(2)
+for bag in range(bags):
+    hero.loadSack()
 
 
 第3节 · 接通三个继电开关

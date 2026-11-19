@@ -102,7 +102,7 @@ test('a generation replaces stale scenes and removed levels as a unit', t => {
   assert.ok(fs.existsSync(path.join(output, 'scenarios/local-python-19-2.json')))
   buildLevels(output, { definitions: definitions.filter(d => d.index === 13) })
   assert.equal(fs.existsSync(path.join(output, 'local-python-19.json')), false)
-  assert.deepEqual(fs.readdirSync(path.join(output, 'scenarios')), ['local-python-13-0.json'])
+  assert.deepEqual(fs.readdirSync(path.join(output, 'scenarios')), ['local-python-13-0.json', 'local-python-13-1.json'])
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'levels-teacher/references.json'))).length, 1)
 })
 

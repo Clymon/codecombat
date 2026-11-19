@@ -7,10 +7,10 @@ function setup (index, scene = 0) {
   const rules = Object.assign(new Rules(), map, { world }); hero.world = world
   return { map, hero, rules, goals, world }
 }
-test('side-room power is physical: walking the main corridor does not complete any plate', () => {
-  const { map, hero, rules, world, goals } = setup(13)
+test('river lamps stay dark when the hero walks past without waiting', () => {
+  const { map, hero, rules, world, goals } = setup(3)
   rules.updateChargePlates(hero)
-  for (let x = 24; x <= 96; x += 12) { hero.pos.x = x; world.age++; rules.updateChargePlates(hero) }
+  for (const p of map.chargePlates) { hero.pos = { x: p.at[0], y: p.at[1] }; world.age += 0.1; rules.updateChargePlates(hero) }
   assert.equal(rules.chargeState.lit, 0); assert.equal(goals['charge-plate'], 'incomplete')
   for (const p of map.chargePlates) { hero.pos = { x: p.at[0], y: p.at[1] }; world.age++; rules.updateChargePlates(hero); world.age++; rules.updateChargePlates(hero) }
   assert.equal(goals['charge-plate'], 'success')

@@ -171,3 +171,25 @@ test('the loop hint follows a finished short cast, never a stroke in a running p
     assert.match(hint().text, /刚才放了 1 米就收钩了/)
   }
 })
+
+test('the pilot must call the next buoy within earshot; each accepted call moves the ship one leg', () => {
+  const rules = Object.assign(new Rules(), { river: { mode: 'channel', count: 3 }, exit: [24, 12], world: { age: 0 } })
+  const hero = {}
+  rules.installSensors(hero)
+  const call = (x, text) => rules.receiveSpeech({ x, y: 12, text, time: ++rules.world.age }, hero)
+  call(12, '3')
+  assert.match(hero.teachingFailure, /听不清/)
+  call(24, '1')
+  assert.equal(hero.teachingBuoys, 0)
+  assert.match(hero.teachingFailure, /3 号/)
+  call(24, '3')
+  call(24, '3')
+  assert.equal(hero.teachingBuoys, 1)
+  call(24, '2')
+  assert.equal(rules.updateRiver(hero), false)
+  call(24, '1')
+  assert.equal(hero.teachingFailure, '')
+  assert.equal(rules.updateRiver(hero), false)
+  rules.world.age += 1
+  assert.equal(rules.updateRiver(hero), true)
+})

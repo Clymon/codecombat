@@ -51,7 +51,7 @@ checkMigration(27, 1, ['主场景'], 'hero.moveRight()\nhero.moveUp()\nhero.atta
 
 checkMigration(28, 1, ['主场景'], 'hero.moveRight()\nhero.moveUp(2)\nprint("点火")\nhero.moveDown(2)\nhero.moveRight(2)\n')
 
-checkMigration(29, 2, ['主场景'], 'hero.moveRight()\nfor i in range(3):\n    hero.moveUp(2)\n    print("点火")\n    hero.moveDown(2)\n    hero.moveRight(2)\n')
+checkMigration(29, 3, ['主场景'], 'hero.moveRight()\nfor number in range(3, 0, -1):\n    print(number)\n')
 
 test('prototype and integrated lessons retain teacher visibility, section order and required rescue access', () => {
   const { accessFor, catalog } = require('../level-access')

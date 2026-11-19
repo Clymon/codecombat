@@ -59,6 +59,11 @@ function taskFeedback (d, hero, world) {
       const status = hero?.teachingFailure || (s.freedAt != null ? '网提起来了，小鲸鱼游出了浅湾。' : s.moving === 'liftHook' ? (s.caught ? '钩住了！绞盘正在把网提起来。' : s.miss) : s.read ? `网环在水下 ${s.target} 米，吊钩已放 ${s.depth} 米。` : '沿小路到绞盘旁，测一测金色网环在水下几米。')
       return { title: '浅湾救鲸', status, target: null, observation: '' }
     }
+    if (d.river.mode === 'channel') {
+      const next = d.river.count - (hero?.teachingBuoys || 0)
+      const status = hero?.teachingFailure || (next ? '船在等 ' + next + ' 号浮标的引航信号。' : '船已通过最后一座浮标，正在靠岸。')
+      return { title: '雾港引航', status, target: null, observation: '' }
+    }
     if (d.river.mode === 'order') {
       const total = d.river.count
       const loaded = hero?.teachingLoaded || 0

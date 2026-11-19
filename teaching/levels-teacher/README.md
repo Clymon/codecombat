@@ -357,23 +357,32 @@ else:
     hero.give("守卫", 1)
 ```
 
-## 13 · 第3节 · 点亮三间符文室
+## 13 · 按订单给粮船装货
 
-第 3 节 · revision 4 · [源定义](../level-definitions/13.json)
+第 3 节 · revision 5 · [源定义](../level-definitions/13.json)
 
-### 场景 0 · 主场景
+### 场景 0 · 渡口补货
 
-- 不撞石墙
-- 点亮沿路全部3块石板
-- 启动法阵并传送
+- 安全抵达码头岗位
+- 按这趟订单装齐粮袋
 
 ```python
-hero.moveRight()
-for room in range(3):
-    hero.moveUp(2)
-    hero.wait()
-    hero.moveDown(2)
-    hero.moveRight(2)
+bags = hero.readOrder()
+hero.moveRight(2)
+for bag in range(bags):
+    hero.loadSack()
+```
+
+### 场景 1 · 粮仓补货
+
+- 安全抵达码头岗位
+- 按这趟订单装齐粮袋
+
+```python
+bags = hero.readOrder()
+hero.moveRight(2)
+for bag in range(bags):
+    hero.loadSack()
 ```
 
 ## 14 · 第3节 · 接通三个继电开关
@@ -784,25 +793,19 @@ hero.moveDown(2)
 hero.moveRight(2)
 ```
 
-## 29 · for挑战：点亮三座信号台
+## 29 · 雾港引航
 
-第 3 节 · revision 2 · [源定义](../level-definitions/29.json)
+第 3 节 · revision 3 · [源定义](../level-definitions/29.json)
 
 ### 场景 0 · 主场景
 
-- 不撞石墙
-- 点亮信号台 1
-- 点亮信号台 2
-- 点亮信号台 3
-- 完成沿路任务，从楼梯离开
+- 安全抵达码头岗位
+- 引导来船经过三座浮标靠岸
 
 ```python
 hero.moveRight()
-for i in range(3):
-    hero.moveUp(2)
-    print("点火")
-    hero.moveDown(2)
-    hero.moveRight(2)
+for number in range(3, 0, -1):
+    print(number)
 ```
 
 ## 30 · 观察教学：找到敌人再攻击

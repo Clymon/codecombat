@@ -183,16 +183,17 @@
     },
     "local-python-13": {
       "teachingMap": {
-        "revision": 4,
+        "revision": 5,
         "scenarioTitles": [
-          "主场景"
+          "渡口补货",
+          "粮仓补货"
         ]
       },
       "identity": {
         "policy": 2,
         "rules": 1,
-        "hash": "ba269b699006c5d484a7dd8024e273f3aefa272ce514ab91c67859e35b9391f3",
-        "legacyHash": "c418c122edf630da90df2d4ca0734c531966407773138a38db882260b0f001ee"
+        "hash": "a56c7373fc9c1d11e357d46676340c28e5ed95da72b532d8d946c6d67293d2ef",
+        "legacyHash": "ccc07e5271b808863fc81e4b937df1f4dd8d388154eebf7dd645f7a473e7b4e5"
       }
     },
     "local-python-14": {
@@ -419,7 +420,7 @@
     },
     "local-python-29": {
       "teachingMap": {
-        "revision": 2,
+        "revision": 3,
         "scenarioTitles": [
           "主场景"
         ]
@@ -427,8 +428,8 @@
       "identity": {
         "policy": 2,
         "rules": 1,
-        "hash": "55a07fa62098734f23371ee0050409d7da46a2323ed6038f3c57d3e7135213ca",
-        "legacyHash": "68060b5f6c411971997f640231c3989e7a77e93b3305976ae7f08a6d424ce6c3"
+        "hash": "c51d033dd004ba9b2db8200ed563d4576db95ec1e51a361fe11f55c111977f3d",
+        "legacyHash": "64df80d467d135176b53bb24d3bfb98d824a967f37dd5d6c1451f0b1cc1802cc"
       }
     },
     "local-python-30": {

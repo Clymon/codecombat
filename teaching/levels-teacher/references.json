@@ -725,32 +725,47 @@
   {
     "index": 13,
     "slug": "local-python-13",
-    "name": "第3节 · 点亮三间符文室",
+    "name": "按订单给粮船装货",
     "section": 3,
-    "revision": 4,
+    "revision": 5,
     "source": "../level-definitions/13.json",
     "scenes": [
       {
         "scene": 0,
-        "title": "主场景",
-        "code": "hero.moveRight()\nfor room in range(3):\n    hero.moveUp(2)\n    hero.wait()\n    hero.moveDown(2)\n    hero.moveRight(2)\n",
+        "title": "渡口补货",
+        "code": "bags = hero.readOrder()\nhero.moveRight(2)\nfor bag in range(bags):\n    hero.loadSack()\n",
         "goals": [
           {
             "id": "stay-safe",
             "saveThangs": [
               "Hero Placeholder"
             ],
-            "name": "不撞石墙",
-            "worldEndsAfter": 1
-          },
-          {
-            "id": "charge-plate",
-            "name": "点亮沿路全部3块石板",
+            "name": "安全抵达码头岗位",
             "worldEndsAfter": 1
           },
           {
             "id": "reach-exit",
-            "name": "启动法阵并传送",
+            "name": "按这趟订单装齐粮袋",
+            "worldEndsAfter": 1
+          }
+        ]
+      },
+      {
+        "scene": 1,
+        "title": "粮仓补货",
+        "code": "bags = hero.readOrder()\nhero.moveRight(2)\nfor bag in range(bags):\n    hero.loadSack()\n",
+        "goals": [
+          {
+            "id": "stay-safe",
+            "saveThangs": [
+              "Hero Placeholder"
+            ],
+            "name": "安全抵达码头岗位",
+            "worldEndsAfter": 1
+          },
+          {
+            "id": "reach-exit",
+            "name": "按这趟订单装齐粮袋",
             "worldEndsAfter": 1
           }
         ]
@@ -1570,42 +1585,27 @@
   {
     "index": 29,
     "slug": "local-python-29",
-    "name": "for挑战：点亮三座信号台",
+    "name": "雾港引航",
     "section": 3,
-    "revision": 2,
+    "revision": 3,
     "source": "../level-definitions/29.json",
     "scenes": [
       {
         "scene": 0,
         "title": "主场景",
-        "code": "hero.moveRight()\nfor i in range(3):\n    hero.moveUp(2)\n    print(\"点火\")\n    hero.moveDown(2)\n    hero.moveRight(2)\n",
+        "code": "hero.moveRight()\nfor number in range(3, 0, -1):\n    print(number)\n",
         "goals": [
           {
             "id": "stay-safe",
             "saveThangs": [
               "Hero Placeholder"
             ],
-            "name": "不撞石墙",
-            "worldEndsAfter": 1
-          },
-          {
-            "id": "signal-1",
-            "name": "点亮信号台 1",
-            "worldEndsAfter": 1
-          },
-          {
-            "id": "signal-2",
-            "name": "点亮信号台 2",
-            "worldEndsAfter": 1
-          },
-          {
-            "id": "signal-3",
-            "name": "点亮信号台 3",
+            "name": "安全抵达码头岗位",
             "worldEndsAfter": 1
           },
           {
             "id": "reach-exit",
-            "name": "完成沿路任务，从楼梯离开",
+            "name": "引导来船经过三座浮标靠岸",
             "worldEndsAfter": 1
           }
         ]
