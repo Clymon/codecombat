@@ -4,7 +4,7 @@
   "slug": "local-python-27",
   "name": "救援挑战：让弓箭手加入",
   "description": "救出弓箭手、击败重甲守卫，再到楼梯。hero.attack(\"牢门\") 攻击指定对象，距离较远时会先走近；每次挥剑造成20点伤害。牢门40点生命，守卫150点。弓手获救后自动跟随和射箭。攻击错名字会提示，直接闯门会撞伤；英雄或弓手倒下都失败。成功后提交代码。",
-  "loadingTip": "先观察角色和道路。展开任务日志查看目标、可用命令和提示。",
+  "loadingTip": "点地图上的黄色灯泡，查看下一步提示。",
   "type": "hero",
   "product": "codecombat",
   "version": {
@@ -13097,7 +13097,7 @@
       0
     ],
     "maxActions": 90,
-    "tip": "先观察角色和道路。展开任务日志查看目标、可用命令和提示。",
+    "tip": "点地图上的黄色灯泡，查看下一步提示。",
     "knowledge": "字符串 · 作用对象 · 协作战斗",
     "size": [
       108,
@@ -13185,8 +13185,6 @@
       "弓手会自动帮忙，不需要给她写程序。看血条变化再决定攻击次数。",
       "重甲守卫会反击。独自硬拼很危险；先让弓手加入。"
     ],
-    "hiddenByDefault": true,
-    "optional": true,
     "tutorial": null,
     "learningContract": null,
     "scenarioIndex": 0,
@@ -13195,7 +13193,9 @@
     ],
     "slug": "local-python-27"
   },
-  "victory": {},
+  "victory": {
+    "body": "弓箭手出来后也加入了战斗。先把攻击目标设为牢门，再处理守卫，战局就变了。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

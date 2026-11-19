@@ -4776,7 +4776,6 @@
     "lessonOrder": 9.1,
     "revision": 2,
     "prototype": false,
-    "hiddenByDefault": true,
     "checkpoints": [],
     "gems": [],
     "hazards": [],
@@ -4870,7 +4869,9 @@
     ],
     "slug": "local-python-31"
   },
-  "victory": {},
+  "victory": {
+    "body": "有斥候才需要攻击。查找可能返回 None，if 可以让空通道里的英雄直接经过。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

@@ -10,6 +10,19 @@ const rooms = 'hero.moveRight()\n' + Array(3).fill('hero.moveUp(2)\nhero.wait()\
 const signals = rooms.replaceAll('hero.wait()', 'print("点火")')
 const manual = ns => ns.map((n, i) => `hero.moveRight(${i ? n - ns[i - 1] : n})\nhero.press(${n})`).join('\n')
 const cases = [
+  ['letter-dispatched', 4, 0, 'hero.moveRight()\nhero.moveUp()', true, true],
+  ['letter-back-at-start', 4, 0, 'hero.moveRight()\nhero.moveLeft()', false],
+  ['letter-pickup-only', 4, 0, 'hero.moveRight()', false],
+  ['letter-wrong-direction', 4, 0, 'hero.moveLeft()', false],
+  ['grain-cart-arrived', 5, 0, 'hero.moveRight()\nhero.say("粮车到了")\nhero.moveRight(2)', true, true],
+  ['grain-cart-idle', 5, 0, 'pass', false],
+  ['grain-cart-at-gate', 5, 0, 'hero.moveRight()', false],
+  ['grain-cart-still-outside', 5, 0, 'hero.moveRight()\nprint("粮车到了")', false],
+  ['grain-cart-no-call', 5, 0, 'hero.moveRight()\nhero.moveRight(2)', false],
+  ['grain-cart-wrong-call', 5, 0, 'hero.moveRight()\nprint("自己人")', false],
+  ['letter-walk-past', 4, 0, 'hero.moveRight()\nhero.moveRight()', false],
+  ['letter-two-tiles', 4, 0, 'hero.moveRight(2)', false],
+  ['letter-stay-at-start', 4, 0, 'pass', false],
   ['branches-without-if-open', 9, 0, 'pathOpen("right") and hero.moveRight()\npathOpen("right") and hero.moveLeft()\nhero.moveDown()', true],
   ['branches-without-if-closed', 9, 1, 'pathOpen("right") and hero.moveRight()\npathOpen("right") and hero.moveLeft()\nhero.moveDown()', true],
   ['rooms-unrolled', 13, 0, rooms, true, true],
@@ -20,7 +33,12 @@ const cases = [
   ['switches-even-unrolled', 15, 0, manual([2, 4, 6]), true],
   ['delivery-unrolled-short', 16, 0, 'hero.take("补给箱")\n' + Array(2).fill('hero.moveRight()\nhero.give("炉座", 1)').join('\n'), true],
   ['delivery-unrolled-too-short', 16, 1, 'hero.take("补给箱")\n' + Array(2).fill('hero.moveRight()\nhero.give("炉座", 1)').join('\n'), false],
-  ['delivery-for-instead-of-while-no-speech', 17, 0, 'count = hero.take("补给箱")\nfor i in range(count):\n    hero.moveRight()\n    hero.give("炉座", 1)', true],
+  ...[0, 1].map(scene => ['crystal-return-' + scene, 10, scene, 'if pathOpen("left"):\n    hero.moveLeft()\n    hero.moveRight()\nelse:\n    hero.moveRight()\n    hero.moveLeft()\nhero.moveUp()', true]),
+  ['crystal-exit-empty', 10, 0, 'hero.moveUp()', false],
+  ['crystal-stuck-at-warehouse', 10, 1, 'hero.moveRight()', false],
+  ...[0, 1].map(scene => ['mine-shift-' + scene, 17, scene, 'remaining = hero.take("补给箱")\nwhile remaining > 0:\n    hero.moveRight()\n    hero.give("炉座", 2)\n    remaining -= 2\nhero.moveRight()', true]),
+  ['delivery-for-instead-of-while-no-speech', 17, 0, 'stones = hero.take("补给箱")\nfor i in range(0, stones, 2):\n    hero.moveRight()\n    hero.give("炉座", 2)\nhero.moveRight()', true],
+  ['mine-missing-last-furnace', 17, 1, 'hero.take("补给箱")\nfor i in range(2):\n    hero.moveRight()\n    hero.give("炉座", 2)\nhero.moveRight()', false],
   ['empty-box-check-only', 18, 1, 'hero.take("补给箱")', true],
   ['empty-box-skipped', 18, 1, '# 没有打开箱子', false],
   ['beacon-for-instead-of-while', 19, 0, 'for i in range(2):\n    hero.wait()\n    hero.moveRight()', true],
@@ -41,7 +59,7 @@ const cases = [
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 950 } }); const page = await context.newPage()
     await context.route('**/*', r => new URL(r.request().url()).origin === base ? r.continue() : r.abort())
-    await page.goto(base + '/teaching'); const token = await page.locator('[name=formToken]').inputValue(); await page.locator('[name=studentId]').fill('99997782'); await page.getByRole('button', { name: /进入课堂/ }).click()
+    await page.goto(base + '/teaching'); const token = await page.locator('[name=formToken]').inputValue(); await page.locator('[name=studentId]').fill('99997782'); await page.locator('form[action="/teaching/login"] button[type=submit]').click()
     for (const [name, index, scene, code, expected, submit] of cases.filter(c => !process.env.CASES || process.env.CASES.split(',').includes(c[0]))) {
       const result = { name, index, scene, expected }; const errors = []; const onError = e => errors.push(e.stack); page.on('pageerror', onError)
       try {
@@ -56,6 +74,33 @@ const cases = [
         await page.waitForFunction(code => window.outcomeResult && window.outcomeWorld?.userCodeMap?.['Hero Placeholder']?.plan?.raw?.trim() === code.trim(), code, { timeout: 45000 })
         result.actual = await page.evaluate(() => { const w = window.outcomeWorld; w.frames.at(-1).restoreState(); const h = w.getThangByID('Hero Placeholder'); return { ...window.outcomeResult, message: h.teachingFailure || '', charge: h.teachingCharge || '', inventory: h.teachingInventory || '' } })
         assert.equal(result.actual.status === 'success', expected)
+        if (index === 4) {
+          const replay = await page.evaluate(() => {
+            const world = window.outcomeWorld
+            const hero = world.getThangByID('Hero Placeholder')
+            let received = false
+            for (const frame of world.frames) {
+              frame.restoreState()
+              if (hero.teachingLetterAt > 0) received = true
+            }
+            return { received, health: hero.health, pickedAt: hero.teachingLetterAt, dispatchedAt: hero.teachingCompletedAt, tail: world.frames.at(-1).time - hero.teachingCompletedAt }
+          })
+          result.actual.letter = replay
+          assert.equal(replay.received, !['letter-stay-at-start', 'letter-wrong-direction'].includes(name))
+          assert.equal(replay.health, ['letter-walk-past', 'letter-two-tiles', 'letter-wrong-direction'].includes(name) ? 80 : 100)
+          if (expected) {
+            assert.ok(replay.dispatchedAt > replay.pickedAt)
+            assert.ok(replay.tail >= 0.8, 'allow the pigeon to fly away')
+          } else {
+            assert.ok(replay.dispatchedAt < 0)
+            const feedback = { 'letter-stay-at-start': /信还在守卫手里/, 'letter-pickup-only': /信拿到了.*鸽架/, 'letter-two-tiles': /要向右走 2 格.*第二格被盾牌挡住/, 'letter-walk-past': /又向前走了一步/, 'letter-wrong-direction': /田埂外/, 'letter-back-at-start': /信拿到了.*鸽架/ }
+            assert.match(result.actual.message, feedback[name])
+          }
+        }
+        if (index === 5 && !expected) {
+          const route = { 'grain-cart-idle': /粮车在门外等/, 'grain-cart-at-gate': /守卫在等消息/, 'grain-cart-still-outside': /守卫已经放行/ }
+          assert.match(result.actual.message, route[name] || /粮车到了/)
+        }
         assert.doesNotMatch(result.actual.message, /最多.*行|必须.*(?:for|while)|请使用.*循环|放进.*循环.*不能/)
         await page.evaluate(() => Backbone.Mediator.publish('level:set-time', { ratio: 1 })); await page.waitForTimeout(600)
         if (submit) { await page.getByRole('button', { name: /^提交/ }).click(); await page.getByText(/本关已完成|本场景已通过|场景已完成|所有场景/).first().waitFor({ timeout: 60000 }); result.submitted = true }

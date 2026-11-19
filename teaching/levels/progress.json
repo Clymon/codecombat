@@ -3,7 +3,7 @@
   "levels": {
     "local-python-01": {
       "teachingMap": {
-        "revision": 2,
+        "revision": 3,
         "scenarioTitles": [
           "主场景"
         ]
@@ -11,11 +11,53 @@
       "identity": {
         "policy": 2,
         "rules": 1,
-        "hash": "7c871ce0bedcf58b179125b1f42bc9a40a988e325ed227c18ee195fe43d86e99",
-        "legacyHash": "6142a612e3371fa7e8584983052f68e3e5d14d31f5670750f777aa307362b94c"
+        "hash": "91155938e872da9617fe66b33f8b766753b557012bc985a0b0f05b12228b9c8e",
+        "legacyHash": "a541c302de3a55d5eea1fdea0c3e70fbd00305668e9dd047ef94d5f659a9353c"
       }
     },
     "local-python-02": {
+      "teachingMap": {
+        "revision": 5,
+        "scenarioTitles": [
+          "主场景"
+        ]
+      },
+      "identity": {
+        "policy": 2,
+        "rules": 1,
+        "hash": "44063f26424524e2993ed6e01f5b4208db3690b193fbb53d0ecd4ef69d66ced3",
+        "legacyHash": "e634db97f80eb44f111d10505d121fbea96a0b17b115937246bc75b5ede8afb7"
+      }
+    },
+    "local-python-03": {
+      "teachingMap": {
+        "revision": 3,
+        "scenarioTitles": [
+          "主场景"
+        ]
+      },
+      "identity": {
+        "policy": 2,
+        "rules": 1,
+        "hash": "381bfcbb62df856f57defcaf5af5e9ded0384d0c277c2d4ae877a2d93d6c3a66",
+        "legacyHash": "1a7d43057d5212016e69806fe7e0d846f33526bbff84dd5783e4ead946076e41"
+      }
+    },
+    "local-python-04": {
+      "teachingMap": {
+        "revision": 3,
+        "scenarioTitles": [
+          "主场景"
+        ]
+      },
+      "identity": {
+        "policy": 2,
+        "rules": 1,
+        "hash": "1003c0e99b1fb426127a72931bc8f5383ad9bdb900bb753b5bb04d6ee50b8577",
+        "legacyHash": "4671952d817c96706c8826ac6a1019557694af3dc3bec0d23493fbbc747f0147"
+      }
+    },
+    "local-python-05": {
       "teachingMap": {
         "revision": 4,
         "scenarioTitles": [
@@ -25,55 +67,13 @@
       "identity": {
         "policy": 2,
         "rules": 1,
-        "hash": "857958a8a79daf569657d87d7a04eb0c516b4648ea6ba03de61dfb31e9167476",
-        "legacyHash": "7434acb71193221ed563ee4eabd7b78a69ee4ebe6b423326ac4fab733d701f2e"
-      }
-    },
-    "local-python-03": {
-      "teachingMap": {
-        "revision": 2,
-        "scenarioTitles": [
-          "主场景"
-        ]
-      },
-      "identity": {
-        "policy": 2,
-        "rules": 1,
-        "hash": "3561e4e11f32fce2a06a176080ed416f13a33ee64d07b796515a5914f8a7d6e1",
-        "legacyHash": "e39db9d453b28f8c5980bcd17901deda3e7e0130bb06dc243513ded2b358fb09"
-      }
-    },
-    "local-python-04": {
-      "teachingMap": {
-        "revision": 1,
-        "scenarioTitles": [
-          "主场景"
-        ]
-      },
-      "identity": {
-        "policy": 2,
-        "rules": 1,
-        "hash": "e4a2935f89b684d7732954934d64d8655d2b5c904f65205a931835acfee8ca25",
-        "legacyHash": "870db20cd011b71f7ed7fb75bb1d507e4e31b8fa8d0de523a7637a02c633e576"
-      }
-    },
-    "local-python-05": {
-      "teachingMap": {
-        "revision": 2,
-        "scenarioTitles": [
-          "主场景"
-        ]
-      },
-      "identity": {
-        "policy": 2,
-        "rules": 1,
-        "hash": "a805a27c07c13e8e875a76e1f6b751312e6758c7d84b313b3abff32232b1758f",
-        "legacyHash": "2a765c3d3be3e7cd342114ac9ba27af387ec2ba7db5543dd1a5c601357abff3d"
+        "hash": "1bf31044e1d54cd18d899de20a90c16fffe39dfdbffb7d36d6e192595d76a772",
+        "legacyHash": "094a06f9a9361760ba566ca479c36c3910ca275f52f7d6b83d5cd7a1c465cc62"
       }
     },
     "local-python-06": {
       "teachingMap": {
-        "revision": 2,
+        "revision": 4,
         "scenarioTitles": [
           "主场景"
         ]
@@ -81,8 +81,8 @@
       "identity": {
         "policy": 2,
         "rules": 1,
-        "hash": "4ad0894660731eda26ec8a4daa8860c21ab51a5dcaf10911038756c7115b9882",
-        "legacyHash": "89f88fe5aab98470cd5bb7d97285d8c7b9ac438b6d406593aabb2931557e10b7"
+        "hash": "a37b683cfc8c9006ae509b9b2451287120750fd70bd4ac9e1402f99ca97b0d45",
+        "legacyHash": "9892f2eab55cfaf1651826be9a43d7b5f48d32dada52bceabba4907a83effd39"
       }
     },
     "local-python-07": {
@@ -98,7 +98,7 @@
         "policy": 2,
         "rules": 1,
         "hash": "fc3a70455caa0a585b4efba371716ccd3df8a9f8353ae2d53666f23b7d6d6c10",
-        "legacyHash": "104ed2b0b1cbb6c75fa22394a077a7d42033ea8081a342ad2d612b9c8d42f56e"
+        "legacyHash": "27e89bcbf6304f9031b5c53ff60fc0720eac42cdb8f14e7f59121197715963ce"
       }
     },
     "local-python-08": {
@@ -134,7 +134,7 @@
     },
     "local-python-10": {
       "teachingMap": {
-        "revision": 4,
+        "revision": 5,
         "scenarioTitles": [
           "左路开放",
           "右路开放"
@@ -143,8 +143,8 @@
       "identity": {
         "policy": 2,
         "rules": 1,
-        "hash": "d7df883752ea420e882d99b5e1cf5f254032c38a04e637c56ce4a84673d9b6a4",
-        "legacyHash": "80b4a69e06a786b6747d1a69e47b88d97312717d720c84fbe23020b8deedf127"
+        "hash": "aff8e653e9b6d0df5469bfdecc220d80c6bb59822abf654610f6cc0347eae677",
+        "legacyHash": "785cb7c7f2de3c66e9bc13d182280884230888b29e5b0ff153c0dc395a8dc12f"
       }
     },
     "local-python-11": {
@@ -242,17 +242,18 @@
     },
     "local-python-17": {
       "teachingMap": {
-        "revision": 5,
+        "revision": 6,
         "scenarioTitles": [
-          "主场景"
+          "西矿道 · 两座炉",
+          "东矿道 · 三座炉"
         ],
         "allowCodeChanges": false
       },
       "identity": {
         "policy": 2,
         "rules": 1,
-        "hash": "0e5460cc741bb9517dca4cc3842bdff6c6ef1da8ab8142aecbb355b20ca0009f",
-        "legacyHash": "25501d1d471587a2b64d69f62ea680f03a6d27d3396a8677774daa7ad0a03633"
+        "hash": "afb63fa026b913ae3e988bf35867b9eedda36d062cc89649dad2ca68820af918",
+        "legacyHash": "e7d7de076db4147f6acdce570676eacb3922b64de320efcfe59db177cbdd3870"
       }
     },
     "local-python-18": {
@@ -488,6 +489,22 @@
         "rules": 1,
         "hash": "f9b466b5dbdf76e283634283126e5a951acf000f49003d47e937c7dab16fda2f",
         "legacyHash": "68439eadaf295b48187473f702a45cd928a1e1af2d3bc0879b95c3b20954facd"
+      }
+    },
+    "local-python-50": {
+      "teachingMap": {
+        "revision": 1,
+        "scenarioTitles": [
+          "燃料车送来 6 块",
+          "燃料车送来 9 块"
+        ],
+        "allowCodeChanges": false
+      },
+      "identity": {
+        "policy": 2,
+        "rules": 1,
+        "hash": "4bfb04df2e5ad12745a522641bf106b9faacf48f884d1c47cfc3ac1c0de50519",
+        "legacyHash": "b331a2f9014262ad3ad18bc325f871dfff7efe896cb48a55e9311f98325f3f4e"
       }
     }
   }

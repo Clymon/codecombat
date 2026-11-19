@@ -21,7 +21,6 @@ const timeout = require('connect-timeout')
 const PWD = process.env.PWD || __dirname
 const devUtils = require('./development/utils')
 const teachingAccounts = require('./teaching/student-accounts')
-const teachingClassroom = require('./teaching/classroom-state')
 const {
   publicFolderName,
 } = devUtils
@@ -123,11 +122,6 @@ const setupQuickBailToMainHTML = function (app) {
     if (/^local-python-\d{2}$/.test(req.params.slug)) {
       const student = teachingAccounts.currentStudent(req)
       if (!student) return res.redirect('/teaching')
-      const lesson = require('./teaching/lesson-room')
-      if (lesson.load().status === 'live') {
-        lesson.join(student.studentId)
-        if (!lesson.access(student.studentId, req.params.slug)?.allowed) return res.redirect('/teaching/room')
-      } else if (!lesson.reviewAllowed(student.studentId, req.params.slug) && !teachingClassroom.isUnlocked(req.params.slug)) return res.redirect('/teaching')
       if (require('./teaching/offline-resources').enabled()) res.set('Content-Security-Policy', "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'")
       return teachingPage(req, res, next)
     }

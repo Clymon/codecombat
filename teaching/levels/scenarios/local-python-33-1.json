@@ -10333,8 +10333,6 @@
       "没有目标时不要攻击空对象。可以等待，也可以继续观察。",
       "isVictory() 查询整场战斗是否结束。使用哪种循环不影响通关，关键是营火存活且增援全被击败。"
     ],
-    "hiddenByDefault": true,
-    "optional": true,
     "tutorial": null,
     "learningContract": null,
     "singleStep": false,
@@ -10350,7 +10348,9 @@
     ],
     "slug": "local-python-33"
   },
-  "victory": {},
+  "victory": {
+    "body": "营火守住了。眼前暂时没敌人和全部增援已结束，是两种不同的状态。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

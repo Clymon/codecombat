@@ -68,10 +68,10 @@ test('teacher hide/show protects APIs, retains saved work and skips hidden tasks
     assert.equal((await get('/db/level/local-python-22')).status, 403)
     await post('/teaching/teacher/release', { slug: 'local-python-22', open: 'true' })
     assert.deepEqual((await (await get('/db/level/local-python-22/session')).json()).code, code)
-    classroom.setVisible('local-python-05', false); classroom.setUnlocked('local-python-01', true)
+    classroom.setVisible('local-python-05', false); classroom.setUnlocked('local-python-07', true)
     const first = await (await get('/db/level/local-python-04/session')).json(); const plan = 'hero.moveRight()'
     await fetch(base + '/db/level.session/' + first._id, { method: 'PUT', headers: { cookie, 'content-type': 'application/json' }, body: JSON.stringify({ code: { 'hero-placeholder': { plan } }, state: { complete: true, teachingVictoryCode: plan } }) })
     const next = await (await get('/teaching/continue/local-python-04?sessionId=' + first._id)).json()
-    assert.equal(next.slug, 'local-python-01'); assert.doesNotMatch(JSON.stringify(next), /local-python-05|报口令/)
+    assert.equal(next.slug, 'local-python-05')
   } finally { await new Promise(resolve => server.close(resolve)); state.restore() }
 })

@@ -38,7 +38,7 @@ function checkMigration (index, revision, scenes, code) {
   })
 }
 
-checkMigration(17, 5, ['主场景'], inventoryCode)
+checkMigration(17, 6, ['西矿道 · 两座炉', '东矿道 · 三座炉'], 'remaining = hero.take("补给箱")\nwhile remaining > 0:\n    hero.moveRight()\n    hero.give("炉座", 2)\n    remaining -= 2\nhero.moveRight()\n')
 checkMigration(18, 5, ['箱里有3块，装完就停', '箱子已空，不用装填'], inventoryCode)
 checkMigration(19, 2, ['信标在前方2格', '信标在前方4格', '信标就在起点'], 'while not hero.atBeacon():\n    hero.wait()\n    hero.moveRight()\n')
 checkMigration(20, 2, ['巡逻场景1', '巡逻场景2'], 'while not hero.atBeacon():\n    if nextTileSafe():\n        hero.moveRight()\n    else:\n        hero.wait()\n')

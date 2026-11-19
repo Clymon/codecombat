@@ -11,11 +11,42 @@
       event.preventDefault(); event.stopImmediatePropagation()
       window.parent.postMessage({ type: 'cabin-map-select', slug: match[1] }, location.origin)
     }, true)
-    document.addEventListener('submit', event => { event.preventDefault() }, true)
+    document.addEventListener('submit', event => { if (!event.target.matches('[data-task-entry]')) event.preventDefault() }, true)
   }
   const viewport = root.querySelector('.map-viewport'); const canvas = root.querySelector('.map-canvas')
   const cards = [...root.querySelectorAll('.level-card')]; const nodes = [...root.querySelectorAll('.map-node')]
   const sections = [...root.querySelectorAll('.world-details .chapter')]
+  // Sync just the assignment markers so an open drawer keeps its selection and focus.
+  let syncing = false
+  async function syncTasks () {
+    if (syncing || document.hidden || !window.fetch) return
+    syncing = true
+    try {
+      const response = await window.fetch('/teaching/map-tasks', { cache: 'no-store' })
+      if (!response.ok) return
+      const guidance = await response.json()
+      if (guidance.some(task => !cards.some(card => card.id === task.slug)) || cards.some(card => card.dataset.taskOnly === 'true' && !guidance.some(task => task.slug === card.id))) { location.reload(); return }
+      const tasks = new Map(guidance.reverse().map(task => [task.slug, task.id]))
+      for (const node of root.querySelectorAll('.map-node, .trial-nav [data-level]')) {
+        const active = tasks.has(node.dataset.level)
+        node.classList.toggle('class-task', active)
+        node.querySelector('.node-task-tag').hidden = !active
+      }
+      for (const card of cards) {
+        const id = tasks.get(card.id)
+        card.querySelector('.map-task-label').hidden = !id
+        const form = card.querySelector('[data-task-entry]')
+        form.hidden = !id
+        form.elements.assignmentId.value = id || ''
+        const link = card.querySelector('.card-bottom a')
+        if (link) link.hidden = !!id
+      }
+    } catch (_) { /* Keep the last known recommendations until the next poll. */ } finally { syncing = false }
+  }
+  if (window.fetch) {
+    window.setInterval(syncTasks, 4000)
+    document.addEventListener('visibilitychange', syncTasks)
+  }
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
   const behavior = motionPreference.matches ? 'auto' : 'smooth'
   const drawer = root.querySelector('.world-details')

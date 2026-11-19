@@ -1,7 +1,7 @@
 const MAX_VISIBLE = 4
-const LIFETIME = 5.2
+const LIFETIME = 7.5
 const FADE_IN = 0.18
-const FADE_OUT = 0.7
+const FADE_OUT = 1
 
 function visibleSpeech (serialized, now) {
   let events

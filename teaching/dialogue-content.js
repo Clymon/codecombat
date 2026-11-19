@@ -9,7 +9,7 @@ function introFor (design) {
   if (design.world?.chapterId !== 'starter-village') return []
   const lines = []
   if (design.index === 5) {
-    lines.push({ speaker: 'mentor', text: '守卫只听得见近处的说话声。先走到门岗前，再试着和他打个招呼。' })
+    lines.push({ speaker: 'mentor', text: '粮车停在北门外。去值房窗下喊“粮车到了”。守卫出屋抬杆，你就领车去卸粮坪。' })
   } else if (design.mentor) {
     lines.push({ speaker: 'mentor', text: design.mentor.line })
   } else {
@@ -29,10 +29,10 @@ function replayLines (design, hero, guards, now) {
   try { speech = JSON.parse(hero?.teachingSpeechLog || '[]') } catch (_) {}
   if (!Array.isArray(speech)) speech = []
   const lines = speech.filter(e => typeof e.text === 'string' && Number.isFinite(e.time) && e.time <= now)
-    .map((e, index) => {
+    .map(e => {
       // Only show a listener actually beside this recorded utterance, not a future reply.
       const atPost = (design.gates || []).some(g => g.approach && Math.hypot(e.x - g.approach[0], e.y - g.approach[1]) <= 1)
-      return { speaker: 'hero', ...(atPost ? { partner: 'guard' } : {}), text: e.text, time: e.time, key: `hero:${index}:${e.time}` }
+      return { speaker: 'hero', ...(atPost ? { partner: 'guard' } : {}), text: e.text, time: e.time, key: `hero:${e.time}:${e.text}` }
     })
   for (const guard of guards) {
     if (!guard?.teachingGateMessage || !Number.isFinite(guard.teachingGateMessageAt) || guard.teachingGateMessageAt > now) continue

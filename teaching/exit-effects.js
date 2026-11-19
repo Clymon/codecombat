@@ -1,5 +1,5 @@
 // Presentation only: never move the simulated hero or change a Python sensor result.
-const durations = { stairs: 1.8, portal: 1.6, beacon: 1.6, marker: 0.7, camp: 0.7, post: 0 }
+const durations = { stairs: 1.8, river: 2.2, delivery: 1.8, portal: 1.6, beacon: 1.6, marker: 0.7, camp: 0.7, post: 0 }
 const clamp = value => Math.max(0, Math.min(1, value))
 const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t) }
 function exitPose (design, startedAt, age) {

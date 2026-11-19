@@ -44,7 +44,7 @@ test('receiver help reports missing supplies and never promises success without 
   assert.equal(hero.give('炉座', 2), true)
   const done = help(hero, 'receiver')
   assert.equal(done.ready, false)
-  assert.match(done.text, /已交齐/)
+  assert.match(done.text, /收齐了/)
   hero.give('炉座', 2)
   assert.equal(done.cards[0].status, hero.teachingFailure)
   assert.equal(bag(hero), 0)
@@ -58,7 +58,7 @@ test('inventory inspection follows replay snapshots without changing the real tr
   hero.pos.x = 24
   hero.give('炉座', 2)
   const deliveredFrame = hero.teachingInventory
-  assert.match(help(hero, 'receiver').text, /已交齐/)
+  assert.match(help(hero, 'receiver').text, /收齐了/)
   hero.teachingInventory = takenFrame
   assert.match(help(hero, 'receiver').cards[0].status, /位置满足.*数量/)
   hero.pos.x = 12

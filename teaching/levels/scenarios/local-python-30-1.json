@@ -4858,7 +4858,6 @@
     "lessonOrder": 8.1,
     "revision": 2,
     "prototype": false,
-    "hiddenByDefault": true,
     "checkpoints": [],
     "gems": [],
     "hazards": [],
@@ -4964,7 +4963,9 @@
     ],
     "slug": "local-python-30"
   },
-  "victory": {},
+  "victory": {
+    "body": "查找命令返回的是场上的目标。把结果交给攻击命令，换一个哨兵也能找到它。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

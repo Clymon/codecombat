@@ -1,6 +1,6 @@
 const test = require('node:test'); const assert = require('node:assert/strict'); const fs = require('fs'); const path = require('path'); const vm = require('vm')
 const { commandDocs } = require('../command-docs'); const designs = require('../map-designs'); const coffee = require('coffee-script')
-test('every published command in all 42 scenes has Chinese help, correct function type and a Python example', () => {
+test('every published command in all scenes has Chinese help, correct function type and a Python example', () => {
   let count = 0; const names = new Set()
   for (const design of designs) {
     for (const scene of design.scenarios || [{}]) {
@@ -23,7 +23,7 @@ test('every published command in all 42 scenes has Chinese help, correct functio
       count++
     }
   }
-  assert.equal(count, designs.reduce((sum, d) => sum + (d.scenarios?.length || 1), 0)); assert.equal(names.size, 15)
+  assert.equal(count, designs.reduce((sum, d) => sum + (d.scenarios?.length || 1), 0)); assert.ok(['readDepth', 'lowerHook', 'liftHook'].every(name => names.has(name))); assert.equal(names.size, 18)
 })
 test('help distinguishes sensors from actions and preserves local behavior boundaries', () => {
   const doc = name => commandDocs('local-python-25', { apis: [name], adventure: { mode: 'defend' } }, 'python').find(d => d.name === name)

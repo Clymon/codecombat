@@ -1,13 +1,254 @@
 [
   {
     "slug": "local-python-01",
-    "name": "训练营③：拐弯取宝",
+    "name": "把粮袋推进仓",
     "teachingMap": {
       "index": 1,
-      "revision": 2,
-      "name": "训练营③：拐弯取宝",
-      "description": "从起点出发，先经过符文石板1，再取到上方宝石，最后到右下方的出口。下方近路有尖刺，碰到就失败；墙上的火把只用于照明。",
-      "tip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
+      "revision": 3,
+      "lessonOrder": 5,
+      "section": 1,
+      "name": "把粮袋推进仓",
+      "knowledge": "移动的方向与步数",
+      "description": "一袋麦子掉在仓门外。绕到袋子左边，向右把它推进仓门。",
+      "quest": "一袋麦子掉在仓门外。绕到袋子左边，向右把它推进仓门。",
+      "tip": "沿上面的小路向左绕，再向下走。站到粮袋左侧后，朝仓门走两格。",
+      "hints": [
+        "沿上面的小路向左绕，再向下走。站到粮袋左侧后，朝仓门走两格。"
+      ],
+      "starter": "# 一袋麦子掉在仓门外。绕到袋子左边，向右把它推进仓门。\n",
+      "terrain": "outdoor",
+      "exitStyle": "river",
+      "river": {
+        "mode": "sack",
+        "sack": [
+          24,
+          12
+        ],
+        "store": [
+          48,
+          12
+        ]
+      },
+      "size": [
+        60,
+        40
+      ],
+      "start": [
+        24,
+        24
+      ],
+      "exit": [
+        36,
+        12
+      ],
+      "corridors": [
+        [
+          12,
+          24,
+          24,
+          24
+        ],
+        [
+          12,
+          12,
+          12,
+          24
+        ],
+        [
+          12,
+          12,
+          48,
+          12
+        ],
+        [
+          24,
+          12,
+          24,
+          24
+        ]
+      ],
+      "torches": [],
+      "gems": [],
+      "hazards": [],
+      "checkpoints": [],
+      "labels": [],
+      "inscriptions": [],
+      "safetyGoalLabel": "沿岸边小路行动",
+      "goalLabel": "把粮袋推进仓门",
+      "learningContract": null,
+      "scenarioTitles": [
+        "主场景"
+      ]
+    }
+  },
+  {
+    "slug": "local-python-02",
+    "name": "放下码头跳板",
+    "teachingMap": {
+      "index": 2,
+      "revision": 5,
+      "lessonOrder": 6,
+      "section": 1,
+      "name": "放下码头跳板",
+      "knowledge": "等待一秒，再执行下一行",
+      "description": "搬粮人抱着麦袋站在船上。踩住踏板一秒，把跳板放下来。路一通，他就自己上岸，把麦袋放到岸边的木托上。",
+      "quest": "把跳板搭到船上，让搬粮人能把麦子送上岸。",
+      "tip": "向右走一格踩到踏板，用 hero.wait() 原地等一秒。看看木板搭稳后，搬粮人做了什么。",
+      "hints": [
+        "走到踏板上，等木板搭到船边。搬粮人会自己把麦袋送上岸。"
+      ],
+      "starter": "# 船上的麦子要上岸。踩到踏板上，等木板搭稳。\n",
+      "terrain": "outdoor",
+      "exitStyle": "river",
+      "river": {
+        "mode": "winch"
+      },
+      "size": [
+        48,
+        40
+      ],
+      "start": [
+        12,
+        12
+      ],
+      "exit": [
+        36,
+        12
+      ],
+      "corridors": [
+        [
+          12,
+          12,
+          36,
+          12
+        ]
+      ],
+      "torches": [],
+      "gems": [],
+      "hazards": [],
+      "checkpoints": [],
+      "labels": [],
+      "inscriptions": [],
+      "safetyGoalLabel": "沿岸边小路行动",
+      "goalLabel": "麦袋放到岸边木托上",
+      "learningContract": null,
+      "apis": [
+        "wait"
+      ],
+      "chargePlates": [
+        {
+          "at": [
+            24,
+            12
+          ],
+          "seconds": 1,
+          "radius": 2
+        }
+      ],
+      "chargeGoal": "让棘爪扣住跳板",
+      "scenarioTitles": [
+        "主场景"
+      ]
+    }
+  },
+  {
+    "slug": "local-python-03",
+    "name": "点亮河湾三盏灯",
+    "teachingMap": {
+      "index": 3,
+      "revision": 3,
+      "lessonOrder": 12.1,
+      "section": 3,
+      "name": "点亮河湾三盏灯",
+      "knowledge": "用 for 重复一组动作",
+      "description": "河面起了雾。沿岸点亮三盏航灯，走到缆桩旁，看渡船驶出河湾。",
+      "quest": "河面起了雾。沿岸点亮三盏航灯，走到缆桩旁，看渡船驶出河湾。",
+      "tip": "踏上第一块木板，停满一秒，灯就会亮。后面两盏也有同样的踏板。",
+      "hints": [
+        "先点第一盏：走一格，停一秒。看看另外两盏灯前是不是也有相同的踏板。"
+      ],
+      "starter": "# 先运行，看脚下的圆环转满时，哪盏灯亮了。\nhero.moveRight()\nhero.wait()\n# 把后两盏也点亮，再走到岸边的缆桩。\n",
+      "terrain": "outdoor",
+      "exitStyle": "river",
+      "river": {
+        "mode": "lamps"
+      },
+      "size": [
+        72,
+        40
+      ],
+      "start": [
+        12,
+        12
+      ],
+      "exit": [
+        60,
+        12
+      ],
+      "corridors": [
+        [
+          12,
+          12,
+          60,
+          12
+        ]
+      ],
+      "torches": [],
+      "gems": [],
+      "hazards": [],
+      "checkpoints": [],
+      "labels": [],
+      "inscriptions": [],
+      "safetyGoalLabel": "沿岸边小路行动",
+      "goalLabel": "到缆桩旁送船出发",
+      "learningContract": null,
+      "apis": [
+        "wait"
+      ],
+      "chargePlates": [
+        {
+          "at": [
+            24,
+            12
+          ],
+          "seconds": 1,
+          "radius": 2
+        },
+        {
+          "at": [
+            36,
+            12
+          ],
+          "seconds": 1,
+          "radius": 2
+        },
+        {
+          "at": [
+            48,
+            12
+          ],
+          "seconds": 1,
+          "radius": 2
+        }
+      ],
+      "chargeGoal": "点亮三盏航灯",
+      "scenarioTitles": [
+        "主场景"
+      ]
+    }
+  },
+  {
+    "slug": "local-python-04",
+    "name": "训练营①：放飞求援信鸽",
+    "teachingMap": {
+      "index": 4,
+      "revision": 3,
+      "lessonOrder": 1,
+      "name": "训练营①：放飞求援信鸽",
+      "goalLabel": "在高坡鸽台放飞信鸽",
+      "safetyGoalLabel": "留在田间小路上，避开守卫的盾牌",
+      "description": "村里的粮仓快空了。守卫在田埂拐角递信，信鸽在上方的高坡等候。拿到求援信后，沿拐角的小路上坡放鸽。",
+      "tip": "向右走一格用 hero.moveRight()，向上走一格用 hero.moveUp()。",
       "size": [
         48,
         36
@@ -20,361 +261,34 @@
         [
           12,
           12,
-          12,
-          24
-        ],
-        [
-          12,
           24,
-          36,
-          24
-        ],
-        [
-          36,
-          24,
-          36,
-          0
-        ],
-        [
-          12,
-          12,
-          40,
           12
+        ],
+        [
+          24,
+          12,
+          24,
+          24
         ]
       ],
       "checkpoints": [
         [
-          12,
-          24
-        ]
-      ],
-      "exit": [
-        36,
-        12
-      ],
-      "exitMarker": {
-        "x": 36,
-        "y": 3,
-        "direction": "↓"
-      },
-      "hazards": [
-        [
           24,
           12
         ]
       ],
-      "gems": [
-        [
-          36,
-          24
-        ]
-      ],
-      "torches": [
-        [
-          6,
-          14
-        ],
-        [
-          20,
-          30
-        ],
-        [
-          40,
-          30
-        ]
-      ],
-      "labels": [],
-      "section": 1,
-      "quest": "带回宝石，找到离开地牢的楼梯。石板上有黯淡的符文；近路上的尖刺并没有收回。",
-      "inscriptions": [],
-      "exitStyle": "stairs",
-      "exitDirection": [
-        0,
-        -1
-      ],
-      "learningContract": null,
-      "scenarioTitles": [
-        "主场景"
-      ]
-    }
-  },
-  {
-    "slug": "local-python-02",
-    "name": "训练营④：四格长廊",
-    "teachingMap": {
-      "index": 2,
-      "revision": 4,
-      "name": "训练营④：四格长廊",
-      "knowledge": "重复移动与停留充能",
-      "description": "沿路有三块石板，每块只有一个符文。走到一块石板上，停留1秒，等圆环转满、符文点亮后再走向下一块。未充满就离开，只会清空这块石板的进度；已点亮的石板保持点亮。三块全亮后，再向右走一格到出口。",
-      "tip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
-      "quest": "沿路三块石板连着出口。每到一块，停留1秒点亮它；三块全亮后从楼梯离开。",
-      "hints": [
-        "每块石板都有自己的圆环。踩上去后充能1秒，就会点亮；离开已点亮的石板不会让它熄灭。",
-        "hero.wait() 让英雄原地等待1秒。让当前这块亮起后，再走向下一块。",
-        "观察三块石板上重复的动作：走一格，等1秒。可以逐次写，也可以用循环；在同一块上等更久不能点亮其他石板。"
-      ],
-      "apis": [
-        "wait"
-      ],
-      "chargePlates": [
-        {
-          "at": [
-            24,
-            12
-          ],
-          "radius": 2,
-          "seconds": 1
-        },
-        {
-          "at": [
-            36,
-            12
-          ],
-          "radius": 2,
-          "seconds": 1
-        },
-        {
-          "at": [
-            48,
-            12
-          ],
-          "radius": 2,
-          "seconds": 1
-        }
-      ],
-      "size": [
-        84,
-        40
-      ],
-      "start": [
-        12,
-        12
-      ],
-      "corridors": [
-        [
-          12,
-          12,
-          84,
-          12
-        ]
-      ],
-      "checkpoints": [],
-      "exit": [
-        60,
-        12
-      ],
-      "exitMarker": {
-        "x": 79,
-        "y": 12,
-        "direction": "→"
-      },
-      "hazards": [],
-      "gems": [],
-      "torches": [
-        [
-          10,
-          20
-        ],
-        [
-          30,
-          20
-        ],
-        [
-          50,
-          20
-        ]
-      ],
-      "labels": [],
-      "starter": "# 让沿路的三块石板全部亮起，再去右侧出口。\n",
-      "section": 1,
-      "inscriptions": [],
-      "exitStyle": "stairs",
-      "exitDirection": [
-        1,
-        0
-      ],
-      "learningContract": null,
-      "scenarioTitles": [
-        "主场景"
-      ]
-    }
-  },
-  {
-    "slug": "local-python-03",
-    "name": "训练营⑤：绕开巡逻",
-    "teachingMap": {
-      "index": 3,
-      "revision": 2,
-      "name": "训练营⑤：绕开巡逻",
-      "description": "依次踩过上方两个符文石板，收集三颗宝石，再前往右侧出口。下方守卫来回巡逻，进入其红色警戒圈就失败。石墙挡路，上方走廊可以绕行。",
-      "tip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
-      "size": [
-        84,
-        48
-      ],
-      "start": [
-        12,
-        12
-      ],
-      "corridors": [
-        [
-          12,
-          12,
-          12,
-          36
-        ],
-        [
-          12,
-          36,
-          48,
-          36
-        ],
-        [
-          48,
-          36,
-          48,
-          12
-        ],
-        [
-          12,
-          12,
-          84,
-          12
-        ]
-      ],
-      "checkpoints": [
-        [
-          12,
-          36
-        ],
-        [
-          48,
-          36
-        ]
-      ],
-      "exit": [
-        60,
-        12
-      ],
-      "exitMarker": {
-        "x": 79,
-        "y": 12,
-        "direction": "→"
-      },
-      "hazards": [],
-      "gems": [
-        [
-          12,
-          36
-        ],
-        [
-          48,
-          36
-        ],
-        [
-          48,
-          12
-        ]
-      ],
-      "torches": [
-        [
-          6,
-          16
-        ],
-        [
-          6,
-          40
-        ],
-        [
-          30,
-          42
-        ],
-        [
-          54,
-          40
-        ]
-      ],
-      "guard": {
-        "id": "Dungeon Guard",
-        "x": 30,
-        "y": 12,
-        "amplitude": 6,
-        "radius": 8,
-        "speed": 1.2
-      },
-      "labels": [],
-      "section": 1,
-      "quest": "食人魔在下面巡逻。宝石散落在旧通道里，寻找一条能带着宝石安全离开的路。",
-      "inscriptions": [],
-      "exitStyle": "stairs",
-      "exitDirection": [
-        1,
-        0
-      ],
-      "learningContract": null,
-      "scenarioTitles": [
-        "主场景"
-      ]
-    }
-  },
-  {
-    "slug": "local-python-04",
-    "name": "训练营①：走到门岗",
-    "teachingMap": {
-      "index": 4,
-      "revision": 1,
-      "lessonOrder": 1,
-      "name": "训练营①：走到门岗",
-      "goalLabel": "抵达守卫面前",
-      "safetyGoalLabel": "没有撞到守卫或石墙",
-      "description": "让英雄走到守卫面前停下。一条 hero.moveRight() 向右走一格。守卫会挡路，但不会攻击你。",
-      "tip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
-      "size": [
-        72,
-        36
-      ],
-      "start": [
-        12,
-        12
-      ],
-      "corridors": [
-        [
-          12,
-          12,
-          60,
-          12
-        ],
-        [
-          36,
-          12,
-          36,
-          24
-        ]
-      ],
-      "checkpoints": [],
       "exit": [
         24,
-        12
+        24
       ],
       "exitMarker": {
         "x": 24,
-        "y": 6,
-        "direction": "到岗",
-        "label": "门岗前停下"
+        "y": 24,
+        "label": "高坡鸽台"
       },
       "hazards": [],
       "gems": [],
-      "torches": [
-        [
-          8,
-          22
-        ],
-        [
-          54,
-          22
-        ]
-      ],
+      "torches": [],
       "labels": [],
       "gates": [
         {
@@ -392,19 +306,23 @@
             12
           ],
           "locked": true,
-          "greeting": "来得正好！下一趟帮我送封信。"
+          "greeting": "拿好！鸽子在坡上等你。"
         }
       ],
-      "starter": "# 走近守卫，在他面前停下。\n",
+      "starter": "# 先运行这一行，看守卫把信交给谁。\nhero.moveRight()\n# 带着信，从拐角上坡去鸽台。\n",
       "section": 1,
-      "quest": "营地的守卫在前面等你。走近他，在他面前停下。",
+      "quest": "从田间小路出发，到拐角接过求援信，再上坡交给信鸽。",
       "inscriptions": [],
       "exitStyle": "post",
       "exitDirection": [
-        1,
-        0
+        0,
+        1
       ],
       "learningContract": null,
+      "checkpointLabels": [
+        "接过守卫的求援信"
+      ],
+      "terrain": "outdoor",
       "scenarioTitles": [
         "主场景"
       ]
@@ -412,16 +330,16 @@
   },
   {
     "slug": "local-python-05",
-    "name": "训练营②：报口令通行",
+    "name": "训练营②：给粮车开门",
     "teachingMap": {
       "index": 5,
-      "revision": 2,
+      "revision": 4,
       "lessonOrder": 2,
-      "name": "训练营②：报口令通行",
-      "description": "到守卫面前说对口令，让他让开，再到楼梯处停下。print(\"文字\") 和 hero.say(\"文字\") 都能发言。可以先说“你好”听他回应；信封中的口令也可直接使用。不要在远处喊话。",
-      "tip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
+      "name": "训练营②：给粮车开门",
+      "description": "在值房亮窗下喊“粮车到了”。横杆抬起后，向右一格领车过门，车夫会把车推到卸粮坪。",
+      "tip": "让 DeepSeek 开口，可以写 print(\"粮车到了\")，也可以写 hero.say(\"粮车到了\")。",
       "size": [
-        72,
+        60,
         36
       ],
       "start": [
@@ -432,23 +350,17 @@
         [
           12,
           12,
-          72,
+          48,
           12
-        ],
-        [
-          36,
-          12,
-          36,
-          24
         ]
       ],
       "checkpointLabels": [
-        "到这里报口令"
+        "走到值房窗下"
       ],
       "hints": [
-        "守卫听不到远处的喊话。先走近，也可以用 print(\"你好\") 打个招呼。",
-        "信封背面的文字是口令。文字要放在英文引号里。",
-        "守卫让到一旁后，再沿通道前进；楼梯是这一关的终点。"
+        "向右一格，到值房的亮窗下。",
+        "朝窗里喊“粮车到了”。",
+        "横杆抬起后向右一格，车夫会把车送进村。"
       ],
       "checkpoints": [
         [
@@ -461,22 +373,13 @@
         12
       ],
       "exitMarker": {
-        "x": 66,
+        "x": 48,
         "y": 12,
-        "direction": "→"
+        "label": "卸粮坪"
       },
       "hazards": [],
       "gems": [],
-      "torches": [
-        [
-          8,
-          22
-        ],
-        [
-          54,
-          22
-        ]
-      ],
+      "torches": [],
       "labels": [],
       "gates": [
         {
@@ -493,19 +396,33 @@
             24,
             12
           ],
-          "password": "自己人"
+          "password": "粮车到了",
+          "greeting": "谁在喊我？来的是哪辆车？",
+          "passwordHint": "告诉我“粮车到了”，我就开门。",
+          "successReply": "听见了，我来开门！",
+          "wrongReply": "我没听清，粮车到了吗？",
+          "wrongHint": "北门还关着。在守卫面前告诉他“粮车到了”。",
+          "goalLabel": "报出粮车到达的消息",
+          "routeHints": {
+            "approach": "粮车在门外等。向右走一格，站到守卫面前。",
+            "announce": "守卫在等消息。站在这里告诉他“粮车到了”。",
+            "enter": "守卫已经放行。沿村道向右走到卸粮坪，粮车才会跟进来。"
+          }
         }
       ],
-      "starter": "# 把信送进营地，找到楼梯。\n",
+      "starter": "# 粮车在等。先走到亮窗下，再喊守卫来开门。\n",
       "section": 1,
-      "quest": "把信送进营地。信封背面写着“自己人”。守卫堵住了唯一通道；不清楚他的意思时，可以走近说“你好”。",
+      "quest": "到窗下报信，再领车过北门。",
       "inscriptions": [],
-      "exitStyle": "stairs",
+      "exitStyle": "delivery",
       "exitDirection": [
         1,
         0
       ],
       "learningContract": null,
+      "goalLabel": "让车夫把粮车推到卸粮坪",
+      "terrain": "outdoor",
+      "safetyGoalLabel": "沿村道安全通过北门",
       "scenarioTitles": [
         "主场景"
       ]
@@ -513,146 +430,66 @@
   },
   {
     "slug": "local-python-06",
-    "name": "训练营⑥：双门岗送信",
+    "name": "浅湾救鲸",
     "teachingMap": {
       "index": 6,
-      "revision": 2,
-      "lessonOrder": 6,
-      "name": "训练营⑥：双门岗送信",
-      "description": "经过两名守卫，取回沿路两颗宝石，到上层楼梯处停下。每位守卫只听得到在他面前说的话。允许使用带步数的移动命令；路线由你观察和尝试。",
-      "tip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
+      "revision": 4,
+      "lessonOrder": 12.2,
+      "section": 3,
+      "name": "浅湾救鲸",
+      "knowledge": "把测到的深度存进变量，用它决定放钩次数",
+      "description": "一张旧渔网缠住了小鲸鱼。走到岸边的绞盘，测出网环在水下几米，把钩放到同一深度，再收钩提网。",
+      "quest": "一张旧渔网缠住了小鲸鱼。走到岸边的绞盘，测出网环在水下几米，把钩放到同一深度，再收钩提网。",
+      "tip": "在绞盘旁读深度。放钩一次下降一米，收钩时钩尖要和金色网环一样深。",
+      "hints": [
+        "在绞盘旁读深度。放钩一次下降一米，收钩时钩尖要和金色网环一样深。"
+      ],
+      "starter": "# 小鲸鱼被网住了。先沿小路走到绞盘旁。\n",
+      "terrain": "outdoor",
+      "exitStyle": "river",
+      "river": {
+        "mode": "rescue"
+      },
       "size": [
-        84,
-        66
+        60,
+        40
       ],
       "start": [
         12,
         12
       ],
+      "exit": [
+        24,
+        24
+      ],
       "corridors": [
         [
           12,
           12,
-          60,
-          12
-        ],
-        [
-          36,
           12,
-          36,
           24
         ],
         [
-          60,
           12,
-          60,
-          66
-        ],
-        [
-          60,
-          36,
-          72,
-          36
-        ]
-      ],
-      "checkpointLabels": [
-        "门岗一",
-        "门岗二"
-      ],
-      "hints": [
-        "任务日志里的信封批注分别对应两个守卫。",
-        "可以先写到第一处门岗的程序，运行后观察，再补下一段。",
-        "石墙会挡住移动。根据走廊方向决定在哪里拐弯。"
-      ],
-      "checkpoints": [
-        [
           24,
-          12
-        ],
-        [
-          60,
+          24,
           24
         ]
       ],
-      "exit": [
-        60,
-        48
-      ],
-      "exitMarker": {
-        "x": 60,
-        "y": 60,
-        "direction": "↑"
-      },
+      "torches": [],
+      "gems": [],
       "hazards": [],
-      "gems": [
-        [
-          48,
-          12
-        ],
-        [
-          60,
-          48
-        ]
-      ],
-      "torches": [
-        [
-          8,
-          22
-        ],
-        [
-          48,
-          6
-        ],
-        [
-          76,
-          44
-        ]
-      ],
+      "checkpoints": [],
       "labels": [],
-      "gates": [
-        {
-          "id": "West Post",
-          "at": [
-            36,
-            12
-          ],
-          "aside": [
-            36,
-            24
-          ],
-          "approach": [
-            24,
-            12
-          ],
-          "password": "自己人"
-        },
-        {
-          "id": "North Post",
-          "at": [
-            60,
-            36
-          ],
-          "aside": [
-            72,
-            36
-          ],
-          "approach": [
-            60,
-            24
-          ],
-          "password": "送信人"
-        }
-      ],
-      "starter": "# 观察两处门岗和道路，试着把信送到上层。\n",
-      "section": 1,
-      "quest": "把信送到上层。信封有两道批注：“西岗：自己人；北岗：送信人”。两名守卫各守一处关口。",
       "inscriptions": [],
-      "exitStyle": "stairs",
-      "exitDirection": [
-        0,
-        1
-      ],
+      "safetyGoalLabel": "沿小路走到绞盘",
+      "goalLabel": "提起渔网，让小鲸鱼游出浅湾",
       "learningContract": null,
+      "apis": [
+        "readDepth",
+        "lowerHook",
+        "liftHook"
+      ],
       "scenarioTitles": [
         "主场景"
       ]
@@ -660,13 +497,13 @@
   },
   {
     "slug": "local-python-07",
-    "name": "第2节 · 领取能量石，交给出口机关",
+    "name": "领取能量石，交给出口机关",
     "teachingMap": {
       "index": 7,
-      "section": 2,
+      "section": 1,
       "revision": 5,
       "lessonOrder": 7,
-      "name": "第2节 · 领取能量石，交给出口机关",
+      "name": "领取能量石，交给出口机关",
       "description": "补给箱里是一批能量石，右侧出口机关需要整批物资。先取出，再向右走两格交给机关。箱子会打开，背包增加；交付后背包清空，出口启动。两批物资数量不同，同一份程序都要送对。",
       "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
       "size": [
@@ -897,15 +734,15 @@
   },
   {
     "slug": "local-python-10",
-    "name": "第2节 · 两条路选一条",
+    "name": "第2节 · 岔路取宝，回营报到",
     "teachingMap": {
       "index": 10,
       "section": 2,
-      "revision": 4,
+      "revision": 5,
       "lessonOrder": 10,
-      "name": "第2节 · 两条路选一条",
-      "description": "左右两条通道只有一条放行。开放的通道里有宝石和撤离法阵，另一条有守卫拦截。带上宝石，在法阵上停下。两个场景开放方向不同，要让同一份程序都能找到通路。",
-      "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
+      "name": "第2节 · 岔路取宝，回营报到",
+      "description": "两边仓门每天只开一扇。宝石在开门的那一侧，走到宝石上就会捡起它。回到岔口后，北侧法阵会把你和宝石送回营地。第二次值班时，开放方向会换。",
+      "tip": "先看守卫挡在哪边，再看法阵的位置。",
       "size": [
         72,
         60
@@ -916,28 +753,27 @@
       ],
       "corridors": [
         [
-          12,
+          18,
           24,
-          60,
+          54,
           24
         ],
         [
           36,
-          0,
+          24,
           36,
-          48
+          42
         ]
       ],
       "checkpoints": [],
       "exit": [
-        24,
-        24
+        36,
+        36
       ],
       "exitMarker": {
         "x": 36,
-        "y": 53,
-        "direction": "",
-        "label": "按牌子选路"
+        "y": 36,
+        "direction": "↑"
       },
       "hazards": [],
       "gems": [],
@@ -948,30 +784,32 @@
         ]
       ],
       "labels": [],
-      "knowledge": "if / else",
+      "knowledge": "if / else：选路后回到共同路线",
       "apis": [
         "pathOpen"
       ],
-      "starter": "# 左路开：向左走；否则：向右走。\n",
+      "starter": "# 从岔口出发，取到宝石后回到这里。\n",
       "hints": [
-        "点击门岗，可以查看道路查询函数。",
-        "把查询结果用于决定方向；不要连续闯两边。"
+        "先在岔口查一查左边能不能走。",
+        "取到宝石后，沿原路退回岔口。",
+        "不管走的是哪一边，回到岔口后都要向上走。"
       ],
       "visualTask": true,
-      "quest": "岔路口只有一条路开放。观察守卫站在哪一边，让程序根据左边的路况选择通道。",
+      "quest": "从放行的一侧取回宝石，再回到岔口，向上走一格进入法阵。",
       "inscriptions": [],
       "exitStyle": "portal",
       "exitDirection": [
-        1,
-        0
+        0,
+        1
       ],
       "learningContract": null,
       "singleStep": false,
       "maxActions": 240,
       "introBrief": [
-        "两条路选一条",
-        "岔路口只有一条路开放。观察守卫站在哪一边，让程序根据左边的路况选择通道。"
+        "岔路取宝，回营报到",
+        "从放行的一侧取回宝石，再回到岔口，向上走一格进入法阵。"
       ],
+      "goalLabel": "带宝石抵达北侧法阵",
       "scenarioTitles": [
         "左路开放",
         "右路开放"
@@ -980,13 +818,13 @@
   },
   {
     "slug": "local-python-11",
-    "name": "第2节 · 门开且安全才走【选做】",
+    "name": "第2节 · 门开且安全才走",
     "teachingMap": {
       "index": 11,
       "section": 2,
       "revision": 4,
       "lessonOrder": 11,
-      "name": "第2节 · 门开且安全才走【选做】",
+      "name": "第2节 · 门开且安全才走",
       "description": "右侧是近路，但门开着也可能有尖刺。门岗放行且路面安全时，走右路拿宝石离开；否则走下方撤离通道。三种场景使用同一份程序。",
       "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
       "size": [
@@ -1036,7 +874,6 @@
         "pathOpen",
         "nextTileSafe"
       ],
-      "optional": true,
       "starter": "# 看守卫，也看尖刺；开着的门不一定安全。\n",
       "visualTask": true,
       "quest": "守卫让开不代表路上没有陷阱。右路既要开放，也要没有尖刺；只要有一项不满足，就走下方通道。",
@@ -1054,7 +891,7 @@
         "可以把两个条件合起来，也可以分两次判断；看最终选路是否正确。"
       ],
       "introBrief": [
-        "门开且安全才走【选做】",
+        "门开且安全才走",
         "守卫让开不代表路上没有陷阱。右路既要开放，也要没有尖刺；只要有一项不满足，就走下方通道。"
       ],
       "scenarioTitles": [
@@ -1066,13 +903,13 @@
   },
   {
     "slug": "local-python-12",
-    "name": "第2节 · 用手里的金币支付通行费【选做】",
+    "name": "用手里的金币支付通行费",
     "teachingMap": {
       "index": 12,
       "section": 2,
       "revision": 5,
       "lessonOrder": 12,
-      "name": "第2节 · 用手里的金币支付通行费【选做】",
+      "name": "用手里的金币支付通行费",
       "description": "领取左侧箱子里的金币。上路通行费4枚，右路2枚，下路1枚；守卫按你的物资档位开放一条路。走到开放门岗前支付，再从身旁法阵撤离。4枚及以上走上路，2至3枚走右路，1枚走下路。同一程序完成四批物资。",
       "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
       "size": [
@@ -1122,7 +959,6 @@
         "take",
         "give"
       ],
-      "optional": true,
       "starter": "coins = hero.take(\"补给箱\")\n# 从4枚这一档开始判断；走到守卫前，交出对应通行费。\n",
       "visualTask": true,
       "quest": "领到金币后选择通道：有4枚走上路，有2枚走右路，只有1枚走下路。到守卫前付费离开。",
@@ -1142,7 +978,7 @@
       "singleStep": false,
       "maxActions": 240,
       "introBrief": [
-        "用手里的金币支付通行费【选做】",
+        "用手里的金币支付通行费",
         "领到金币后选择通道：有4枚走上路，有2枚走右路，只有1枚走下路。到守卫前付费离开。"
       ],
       "scenarioTitles": [
@@ -1383,13 +1219,13 @@
   },
   {
     "slug": "local-python-15",
-    "name": "第3节 · 绕过短路开关【选做】",
+    "name": "第3节 · 绕过短路开关",
     "teachingMap": {
       "index": 15,
       "section": 3,
       "revision": 4,
       "lessonOrder": 15,
-      "name": "第3节 · 绕过短路开关【选做】",
+      "name": "第3节 · 绕过短路开关",
       "description": "六块编号板交错排列。蓝色的2、4、6号连接出口，要依次走到上面压下；红色的1、3、5号连着接地线，可以走过，但压下就会短路。看线路和颜色选择开关，全部接通后在6号法阵停下。",
       "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
       "size": [
@@ -1429,7 +1265,6 @@
       ],
       "labels": [],
       "knowledge": "range 步长",
-      "optional": true,
       "apis": [
         "press"
       ],
@@ -1498,7 +1333,7 @@
         "相邻蓝板相隔两格，编号也相差2。可以用步数参数移动，用循环整理这个规律。"
       ],
       "introBrief": [
-        "绕过短路开关【选做】",
+        "绕过短路开关",
         "接通蓝色的2、4、6号开关，避开红色接地开关。"
       ],
       "scenarioTitles": [
@@ -1589,15 +1424,15 @@
   },
   {
     "slug": "local-python-17",
-    "name": "第4节 · 把最后一块材料送出去",
+    "name": "第4节 · 重启矿道传送门",
     "teachingMap": {
       "index": 17,
       "section": 4,
-      "revision": 5,
+      "revision": 6,
       "lessonOrder": 17,
-      "name": "第4节 · 把最后一块材料送出去",
-      "description": "领取三块能量石，沿路每座炉座各装一块。背包里的石头减少，路边的炉火逐座亮起；最后一块交出后，出口启动。可以显示剩余数量帮助检查，但发言不是通关条件。",
-      "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
+      "name": "第4节 · 重启矿道传送门",
+      "description": "矿道尽头的传送门靠沿路的炉火供电。每次检修，补给箱里的能量石都刚好够用，一座炉需要两块。领取后沿路点炉，走进最后一座炉右边的传送门。",
+      "tip": "跑一遍看背包里的石头，哪座炉还暗着？",
       "size": [
         60,
         48
@@ -1610,7 +1445,7 @@
         [
           12,
           12,
-          56,
+          54,
           12
         ],
         [
@@ -1630,12 +1465,6 @@
           12,
           36,
           24
-        ],
-        [
-          48,
-          12,
-          48,
-          24
         ]
       ],
       "checkpoints": [],
@@ -1645,9 +1474,8 @@
       ],
       "exitMarker": {
         "x": 48,
-        "y": 5,
-        "direction": "→",
-        "label": "终点"
+        "y": 12,
+        "direction": "→"
       },
       "hazards": [],
       "gems": [],
@@ -1658,17 +1486,18 @@
         ]
       ],
       "labels": [],
-      "knowledge": "while：消耗物品并更新剩余数量",
+      "knowledge": "while：按剩余燃料决定何时停下",
       "singleStep": false,
       "expectedSpeech": null,
-      "starter": "remaining = hero.take(\"补给箱\")\n# 还有材料就继续：右走、装1块、减1、显示剩余数量。\n",
+      "starter": "remaining = hero.take(\"补给箱\")\n# 每座炉要两块，最后一个格子是传送门。\n",
       "hints": [
-        "实际背包会自动减少，你定义的 remaining 需要自己更新。",
-        "当物资用完，就不用继续找下一座炉。先看背包和炉火，再检查程序。"
+        "打开箱子，看看这班要送几块石头。",
+        "点一座炉，背包里会少两块。你的变量也要跟着减两块。",
+        "最后一座火亮起来后，就该去右边的门了。"
       ],
-      "quest": "领取能量石，逐座点亮炉火，送完最后一块后离开。",
+      "quest": "从箱里领出能量石。每座炉装两块，炉火全亮后再向右走一格进入传送门。",
       "inscriptions": [],
-      "exitStyle": "marker",
+      "exitStyle": "portal",
       "exitDirection": [
         1,
         0
@@ -1694,7 +1523,7 @@
             12,
             12
           ],
-          "count": 3
+          "count": 4
         },
         "receivers": [
           {
@@ -1707,7 +1536,7 @@
               24,
               12
             ],
-            "amount": 1,
+            "amount": 2,
             "kind": "socket"
           },
           {
@@ -1720,20 +1549,7 @@
               36,
               12
             ],
-            "amount": 1,
-            "kind": "socket"
-          },
-          {
-            "name": "炉座",
-            "at": [
-              48,
-              24
-            ],
-            "approach": [
-              48,
-              12
-            ],
-            "amount": 1,
+            "amount": 2,
             "kind": "socket"
           }
         ]
@@ -1741,11 +1557,12 @@
       "learningContract": null,
       "maxActions": 240,
       "introBrief": [
-        "把最后一块材料送出去",
-        "领取能量石，逐座点亮炉火，送完最后一块后离开。"
+        "重启矿道传送门",
+        "从箱里领出能量石。每座炉装两块，炉火全亮后再向右走一格进入传送门。"
       ],
       "scenarioTitles": [
-        "主场景"
+        "西矿道 · 两座炉",
+        "东矿道 · 三座炉"
       ]
     }
   },
@@ -1911,13 +1728,13 @@
   },
   {
     "slug": "local-python-20",
-    "name": "第4节 · 等巡逻走开再前进【选做】",
+    "name": "第4节 · 等巡逻走开再前进",
     "teachingMap": {
       "index": 20,
       "section": 4,
       "revision": 2,
       "lessonOrder": 20,
-      "name": "第4节 · 等巡逻走开再前进【选做】",
+      "name": "第4节 · 等巡逻走开再前进",
       "description": "守卫会穿过前方通道，进入红色警戒圈会失败。安全时继续前进，危险时留在原地，最终到达信标。两种巡逻起始位置不同，同一程序都要安全。nextTileSafe() 会判断右边下一格的通行时机；等待时世界照常运行。",
       "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
       "size": [
@@ -1957,7 +1774,6 @@
       ],
       "labels": [],
       "knowledge": "while + if / 等待",
-      "optional": true,
       "apis": [
         "atBeacon",
         "nextTileSafe",
@@ -1978,7 +1794,7 @@
         "每次等待后路况可能已经变了，需要重新观察。等待多久、用哪种循环由你决定。"
       ],
       "introBrief": [
-        "等巡逻走开再前进【选做】",
+        "等巡逻走开再前进",
         "食人魔来回经过必经之路。观察它的节奏，等路安全了再继续前进，到达信标。"
       ],
       "scenarioTitles": [
@@ -2040,7 +1856,6 @@
         "wait"
       ],
       "singleStep": false,
-      "optional": true,
       "starter": "# 先过门岗，再到右侧拐角，修好上方的信标路。\n",
       "quest": "通过门岗，沿上方通道点亮石板，修复尽头的信标。",
       "inscriptions": [],
@@ -2106,7 +1921,7 @@
         0
       ],
       "maxActions": 90,
-      "tip": "先观察角色和道路。展开任务日志查看目标、可用命令和提示。",
+      "tip": "点地图上的黄色灯泡，查看下一步提示。",
       "knowledge": "顺序执行 · 路线与参数",
       "size": [
         84,
@@ -2216,7 +2031,7 @@
         0
       ],
       "maxActions": 90,
-      "tip": "先观察角色和道路。展开任务日志查看目标、可用命令和提示。",
+      "tip": "点地图上的黄色灯泡，查看下一步提示。",
       "knowledge": "字符串 · 作用对象 · 协作战斗",
       "size": [
         108,
@@ -2602,7 +2417,6 @@
       "lessonOrder": 6.1,
       "revision": 1,
       "prototype": false,
-      "hiddenByDefault": true,
       "checkpoints": [],
       "gems": [],
       "hazards": [],
@@ -2624,7 +2438,7 @@
         0
       ],
       "maxActions": 90,
-      "tip": "展开“教学引导”，按步骤写代码并运行。也可以收起引导自己尝试。",
+      "tip": "点地图上的黄色灯泡，查看下一步提示。",
       "size": [
         72,
         40
@@ -2746,7 +2560,7 @@
         0
       ],
       "maxActions": 90,
-      "tip": "先观察角色和道路。展开任务日志查看目标、可用命令和提示。",
+      "tip": "点地图上的黄色灯泡，查看下一步提示。",
       "knowledge": "字符串 · 作用对象 · 协作战斗",
       "size": [
         108,
@@ -2834,8 +2648,6 @@
         "弓手会自动帮忙，不需要给她写程序。看血条变化再决定攻击次数。",
         "重甲守卫会反击。独自硬拼很危险；先让弓手加入。"
       ],
-      "hiddenByDefault": true,
-      "optional": true,
       "tutorial": null,
       "learningContract": null,
       "scenarioTitles": [
@@ -2853,7 +2665,6 @@
       "lessonOrder": 13.1,
       "revision": 1,
       "prototype": false,
-      "hiddenByDefault": true,
       "checkpoints": [],
       "gems": [],
       "hazards": [],
@@ -2866,7 +2677,7 @@
         0
       ],
       "maxActions": 90,
-      "tip": "展开“教学引导”，按步骤写代码并运行。也可以收起引导自己尝试。",
+      "tip": "点地图上的黄色灯泡，查看下一步提示。",
       "size": [
         72,
         60
@@ -3074,7 +2885,6 @@
         "主廊到台前两格，相邻侧路间两格。",
         "先完成一次“上去、点火、回来、去下一台”，再考虑怎样整理重复动作。"
       ],
-      "hiddenByDefault": true,
       "tutorial": null,
       "learningContract": null,
       "singleStep": false,
@@ -3097,7 +2907,6 @@
       "lessonOrder": 8.1,
       "revision": 2,
       "prototype": false,
-      "hiddenByDefault": true,
       "checkpoints": [],
       "gems": [],
       "hazards": [],
@@ -3211,7 +3020,6 @@
       "lessonOrder": 9.1,
       "revision": 2,
       "prototype": false,
-      "hiddenByDefault": true,
       "checkpoints": [],
       "gems": [],
       "hazards": [],
@@ -3326,7 +3134,6 @@
       "lessonOrder": 19.1,
       "revision": 2,
       "prototype": false,
-      "hiddenByDefault": true,
       "checkpoints": [],
       "gems": [],
       "hazards": [],
@@ -3586,8 +3393,6 @@
         "没有目标时不要攻击空对象。可以等待，也可以继续观察。",
         "isVictory() 查询整场战斗是否结束。使用哪种循环不影响通关，关键是营火存活且增援全被击败。"
       ],
-      "hiddenByDefault": true,
-      "optional": true,
       "tutorial": null,
       "learningContract": null,
       "singleStep": false,
@@ -3598,6 +3403,98 @@
       "scenarioTitles": [
         "三名敌人，分批到来",
         "四名敌人，间隔变短"
+      ]
+    }
+  },
+  {
+    "slug": "local-python-50",
+    "name": "给两座炉子分燃料",
+    "teachingMap": {
+      "index": 50,
+      "section": 2,
+      "revision": 1,
+      "lessonOrder": 8.05,
+      "name": "给两座炉子分燃料",
+      "description": "村里的两座炉子要开工了。领出补给箱里的全部燃料，尽量平分给西炉和东炉。多出的一块给东炉。第一车有 6 块，第二车有 9 块。两车沿同一条路送，用同一份程序分配。",
+      "tip": "先算西炉能分到几整块。把西炉的份额从总数里扣掉，剩下的全给东炉。",
+      "size": [
+        72,
+        40
+      ],
+      "start": [
+        36,
+        12
+      ],
+      "corridors": [
+        [
+          21,
+          12,
+          53,
+          12
+        ],
+        [
+          24,
+          12,
+          24,
+          24
+        ],
+        [
+          36,
+          12,
+          36,
+          24
+        ],
+        [
+          48,
+          12,
+          48,
+          24
+        ]
+      ],
+      "checkpoints": [],
+      "exit": [
+        48,
+        12
+      ],
+      "hazards": [],
+      "gems": [],
+      "torches": [
+        [
+          6,
+          24
+        ]
+      ],
+      "labels": [],
+      "knowledge": "整除与余量：平分整块燃料",
+      "allowCodeChanges": false,
+      "starter": "# 站在两座炉子中间，先领取燃料。\ntotal = hero.take(\"补给箱\")\n",
+      "hints": [
+        "两座炉子各分一半。燃料不能拆开，多出的一块给东炉。",
+        "西炉收 total // 2 块，东炉收箱里剩下的全部。"
+      ],
+      "quest": "村里的两座炉子要开工了。领出补给箱里的全部燃料，尽量平分给西炉和东炉。多出的一块给东炉。",
+      "inscriptions": [],
+      "exitStyle": "portal",
+      "exitDirection": [
+        1,
+        0
+      ],
+      "visualTask": true,
+      "apis": [
+        "take",
+        "give"
+      ],
+      "powerCircuit": false,
+      "learningContract": null,
+      "singleStep": false,
+      "maxActions": 240,
+      "introBrief": [
+        "给两座炉子分燃料",
+        "村里的两座炉子要开工了。领出补给箱里的全部燃料，尽量平分给西炉和东炉。多出的一块给东炉。"
+      ],
+      "scenarioTitles": [
+        "燃料车送来 6 块",
+        "燃料车送来 9 块"
       ]
     }
   }

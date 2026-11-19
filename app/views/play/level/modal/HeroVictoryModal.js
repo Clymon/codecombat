@@ -584,10 +584,10 @@ module.exports = (HeroVictoryModal = (function () {
 
     showTeachingSaveFailure (error) {
       this.teachingNext = null
-      if (typeof window !== 'undefined' && window.teachingReturnToCabin) {
+      if (typeof window !== 'undefined' && window.teachingReturnToMap) {
         this.teachingRecovery = { returnHome: true }
-        this.$('.local-save-notice').text('服务器未能保存。可以先回小屋，返回时会尝试在本机保留代码草稿。')
-        this.$('#continue-button').text('回小屋')
+        this.$('.local-save-notice').text('服务器未能保存。可以先回地图，返回时会尝试在本机保留代码草稿。')
+        this.$('#continue-button').text('回地图')
         return
       }
       this.teachingRecovery = TeachingSaveStatus.recovery(error)
@@ -602,9 +602,9 @@ module.exports = (HeroVictoryModal = (function () {
       if (this.preparingTeachingContinuation) return
       this.preparingTeachingContinuation = true
       this.$('#continue-button').prop('disabled', true).text('正在保存…')
-      if (typeof window !== 'undefined' && window.teachingReturnToCabin) {
-        this.$('.local-save-notice').text('正在保存，也可以先回小屋。').append('<button type="button" data-cabin-return>回小屋</button>')
-        this.$('[data-cabin-return]').on('click', () => window.teachingReturnToCabin())
+      if (typeof window !== 'undefined' && window.teachingReturnToMap) {
+        this.$('.local-save-notice').text('正在保存，也可以先回地图。').append('<button type="button" data-map-return>回地图</button>')
+        this.$('[data-map-return]').on('click', () => window.teachingReturnToMap())
       }
       try {
         // Await our own save, not the native debounced background save.
@@ -620,10 +620,17 @@ module.exports = (HeroVictoryModal = (function () {
         const response = await fetch(`/teaching/continue/${this.level.get('slug')}?sessionId=${this.session.id}`)
         let next = await response.json()
         if (!response.ok) throw Object.assign(new Error(next.message || '暂时无法读取下一关，请重试。'), { status: response.status })
-        if (typeof window !== 'undefined' && window.teachingReturnToCabin && !window.teachingClassroomPaused && ['level', 'finished', 'waiting'].includes(next.kind)) next = { ...next, kind: 'cabin', label: '返回小屋', message: '本关已完成。回小屋查看记录，再从地图选择下一关。' }
+        const canReturnHome = typeof window !== 'undefined' && window.teachingReturnToMap
+        if (next.kind === 'finished' && canReturnHome) {
+          next = { ...next, kind: 'map', label: '回地图', message: '这条路线已经完成。可以回地图挑选下一项练习。' }
+        }
         this.teachingNext = next
         this.teachingRecovery = null
         this.$('.local-save-notice').text(next.message)
+        if (canReturnHome && ['level', 'waiting'].includes(next.kind)) {
+          this.$('.local-save-notice').append('<button type="button" data-map-return>回地图</button>')
+          this.$('[data-map-return]').on('click', () => window.teachingReturnToMap())
+        }
         this.$('#continue-button').text(next.label)
       } catch (error) {
         this.showTeachingSaveFailure(error)
@@ -635,11 +642,11 @@ module.exports = (HeroVictoryModal = (function () {
 
     async continueTeaching () {
       if (this.preparingTeachingContinuation || this.continuingTeaching) return
-      if (this.teachingRecovery?.returnHome && window.teachingReturnToCabin) return window.teachingReturnToCabin()
+      if (this.teachingRecovery?.returnHome && window.teachingReturnToMap) return window.teachingReturnToMap()
       if (this.teachingRecovery && !this.teachingRecovery.retryable) return this.hide()
       const next = this.teachingNext
       if (!next || next.kind === 'waiting') return this.prepareTeachingContinuation()
-      if (next.kind === 'cabin') return window.teachingReturnToCabin()
+      if (next.kind === 'map') return window.teachingReturnToMap()
       if (next.kind === 'retry') return this.hide()
       if (next.kind === 'finished') return window.location.assign(`/teaching?level=${encodeURIComponent(this.level.get('slug'))}`)
       this.continuingTeaching = true

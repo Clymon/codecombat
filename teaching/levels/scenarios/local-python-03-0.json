@@ -2,9 +2,9 @@
   "_id": "facade000000000000000003",
   "original": "facade000000000000000003",
   "slug": "local-python-03",
-  "name": "训练营⑤：绕开巡逻",
-  "description": "依次踩过上方两个符文石板，收集三颗宝石，再前往右侧出口。下方守卫来回巡逻，进入其红色警戒圈就失败。石墙挡路，上方走廊可以绕行。",
-  "loadingTip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
+  "name": "点亮河湾三盏灯",
+  "description": "河面起了雾。沿岸点亮三盏航灯，走到缆桩旁，看渡船驶出河湾。",
+  "loadingTip": "踏上第一块木板，停满一秒，灯就会亮。后面两盏也有同样的踏板。",
   "type": "hero",
   "product": "codecombat",
   "version": {
@@ -66,28 +66,6 @@
     },
     {
       "thangType": "52af688f6320a8049d000001",
-      "id": "Floor 10-42.5",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 10,
-              "y": 42.5,
-              "z": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52af688f6320a8049d000001",
       "id": "Floor 30-8.5",
       "components": [
         {
@@ -124,28 +102,6 @@
             "pos": {
               "x": 30,
               "y": 25.5,
-              "z": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52af688f6320a8049d000001",
-      "id": "Floor 30-42.5",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 30,
-              "y": 42.5,
               "z": 1
             }
           }
@@ -198,28 +154,6 @@
     },
     {
       "thangType": "52af688f6320a8049d000001",
-      "id": "Floor 50-42.5",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 50,
-              "y": 42.5,
-              "z": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52af688f6320a8049d000001",
       "id": "Floor 70-8.5",
       "components": [
         {
@@ -256,28 +190,6 @@
             "pos": {
               "x": 70,
               "y": 25.5,
-              "z": 1
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52af688f6320a8049d000001",
-      "id": "Floor 70-42.5",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 70,
-              "y": 42.5,
               "z": 1
             }
           }
@@ -506,50 +418,6 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 2-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 2,
-              "y": 42,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 2-46",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 2,
-              "y": 46,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
       "id": "Masonry 6-2",
       "components": [
         {
@@ -770,50 +638,6 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 6-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 6,
-              "y": 42,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 6-46",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 6,
-              "y": 46,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
       "id": "Masonry 10-2",
       "components": [
         {
@@ -858,7 +682,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 10-42",
+      "id": "Masonry 10-18",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -871,7 +695,7 @@
           "config": {
             "pos": {
               "x": 10,
-              "y": 42,
+              "y": 18,
               "z": 6
             }
           }
@@ -880,7 +704,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 10-46",
+      "id": "Masonry 10-22",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -893,7 +717,95 @@
           "config": {
             "pos": {
               "x": 10,
-              "y": 46,
+              "y": 22,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 10-26",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 10,
+              "y": 26,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 10-30",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 10,
+              "y": 30,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 10-34",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 10,
+              "y": 34,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 10-38",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 10,
+              "y": 38,
               "z": 6
             }
           }
@@ -946,7 +858,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 14-42",
+      "id": "Masonry 14-18",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -959,7 +871,7 @@
           "config": {
             "pos": {
               "x": 14,
-              "y": 42,
+              "y": 18,
               "z": 6
             }
           }
@@ -968,7 +880,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 14-46",
+      "id": "Masonry 14-22",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -981,7 +893,95 @@
           "config": {
             "pos": {
               "x": 14,
-              "y": 46,
+              "y": 22,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 14-26",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 14,
+              "y": 26,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 14-30",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 14,
+              "y": 30,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 14-34",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 14,
+              "y": 34,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 14-38",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 14,
+              "y": 38,
               "z": 6
             }
           }
@@ -1122,7 +1122,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 18-42",
+      "id": "Masonry 18-34",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -1135,7 +1135,7 @@
           "config": {
             "pos": {
               "x": 18,
-              "y": 42,
+              "y": 34,
               "z": 6
             }
           }
@@ -1144,7 +1144,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 18-46",
+      "id": "Masonry 18-38",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -1157,7 +1157,7 @@
           "config": {
             "pos": {
               "x": 18,
-              "y": 46,
+              "y": 38,
               "z": 6
             }
           }
@@ -1298,7 +1298,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 22-42",
+      "id": "Masonry 22-34",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -1311,7 +1311,7 @@
           "config": {
             "pos": {
               "x": 22,
-              "y": 42,
+              "y": 34,
               "z": 6
             }
           }
@@ -1320,7 +1320,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 22-46",
+      "id": "Masonry 22-38",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -1333,7 +1333,7 @@
           "config": {
             "pos": {
               "x": 22,
-              "y": 46,
+              "y": 38,
               "z": 6
             }
           }
@@ -1474,7 +1474,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 26-42",
+      "id": "Masonry 26-34",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -1487,7 +1487,7 @@
           "config": {
             "pos": {
               "x": 26,
-              "y": 42,
+              "y": 34,
               "z": 6
             }
           }
@@ -1496,7 +1496,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 26-46",
+      "id": "Masonry 26-38",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -1509,7 +1509,7 @@
           "config": {
             "pos": {
               "x": 26,
-              "y": 46,
+              "y": 38,
               "z": 6
             }
           }
@@ -1650,7 +1650,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 30-42",
+      "id": "Masonry 30-34",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -1663,7 +1663,7 @@
           "config": {
             "pos": {
               "x": 30,
-              "y": 42,
+              "y": 34,
               "z": 6
             }
           }
@@ -1672,7 +1672,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 30-46",
+      "id": "Masonry 30-38",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -1685,7 +1685,7 @@
           "config": {
             "pos": {
               "x": 30,
-              "y": 46,
+              "y": 38,
               "z": 6
             }
           }
@@ -1826,7 +1826,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 34-42",
+      "id": "Masonry 34-34",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -1839,7 +1839,7 @@
           "config": {
             "pos": {
               "x": 34,
-              "y": 42,
+              "y": 34,
               "z": 6
             }
           }
@@ -1848,7 +1848,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 34-46",
+      "id": "Masonry 34-38",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -1861,7 +1861,7 @@
           "config": {
             "pos": {
               "x": 34,
-              "y": 46,
+              "y": 38,
               "z": 6
             }
           }
@@ -2002,7 +2002,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 38-42",
+      "id": "Masonry 38-34",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -2015,7 +2015,7 @@
           "config": {
             "pos": {
               "x": 38,
-              "y": 42,
+              "y": 34,
               "z": 6
             }
           }
@@ -2024,7 +2024,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 38-46",
+      "id": "Masonry 38-38",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -2037,7 +2037,7 @@
           "config": {
             "pos": {
               "x": 38,
-              "y": 46,
+              "y": 38,
               "z": 6
             }
           }
@@ -2178,7 +2178,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 42-42",
+      "id": "Masonry 42-34",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -2191,7 +2191,7 @@
           "config": {
             "pos": {
               "x": 42,
-              "y": 42,
+              "y": 34,
               "z": 6
             }
           }
@@ -2200,7 +2200,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 42-46",
+      "id": "Masonry 42-38",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -2213,7 +2213,7 @@
           "config": {
             "pos": {
               "x": 42,
-              "y": 46,
+              "y": 38,
               "z": 6
             }
           }
@@ -2266,7 +2266,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 46-42",
+      "id": "Masonry 46-18",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -2279,7 +2279,7 @@
           "config": {
             "pos": {
               "x": 46,
-              "y": 42,
+              "y": 18,
               "z": 6
             }
           }
@@ -2288,7 +2288,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 46-46",
+      "id": "Masonry 46-22",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -2301,7 +2301,95 @@
           "config": {
             "pos": {
               "x": 46,
-              "y": 46,
+              "y": 22,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 46-26",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 46,
+              "y": 26,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 46-30",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 46,
+              "y": 30,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 46-34",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 46,
+              "y": 34,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 46-38",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 46,
+              "y": 38,
               "z": 6
             }
           }
@@ -2354,7 +2442,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 50-42",
+      "id": "Masonry 50-18",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -2367,7 +2455,7 @@
           "config": {
             "pos": {
               "x": 50,
-              "y": 42,
+              "y": 18,
               "z": 6
             }
           }
@@ -2376,7 +2464,7 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 50-46",
+      "id": "Masonry 50-22",
       "components": [
         {
           "original": "524b4150ff92f1f4f8000024",
@@ -2389,7 +2477,95 @@
           "config": {
             "pos": {
               "x": 50,
-              "y": 46,
+              "y": 22,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 50-26",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 50,
+              "y": 26,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 50-30",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 50,
+              "y": 30,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 50-34",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 50,
+              "y": 34,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 50-38",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 50,
+              "y": 38,
               "z": 6
             }
           }
@@ -2574,50 +2750,6 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 54-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 54,
-              "y": 42,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 54-46",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 54,
-              "y": 46,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
       "id": "Masonry 58-2",
       "components": [
         {
@@ -2786,50 +2918,6 @@
             "pos": {
               "x": 58,
               "y": 38,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 58-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 58,
-              "y": 42,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 58-46",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 58,
-              "y": 46,
               "z": 6
             }
           }
@@ -3014,50 +3102,6 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 62-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 62,
-              "y": 42,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 62-46",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 62,
-              "y": 46,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
       "id": "Masonry 66-2",
       "components": [
         {
@@ -3094,6 +3138,50 @@
             "pos": {
               "x": 66,
               "y": 6,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 66-10",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 66,
+              "y": 10,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 66-14",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 66,
+              "y": 14,
               "z": 6
             }
           }
@@ -3234,50 +3322,6 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 66-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 66,
-              "y": 42,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 66-46",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 66,
-              "y": 46,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
       "id": "Masonry 70-2",
       "components": [
         {
@@ -3314,6 +3358,50 @@
             "pos": {
               "x": 70,
               "y": 6,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 70-10",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 70,
+              "y": 10,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 70-14",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 70,
+              "y": 14,
               "z": 6
             }
           }
@@ -3453,835 +3541,6 @@
       ]
     },
     {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 70-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 70,
-              "y": 42,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 70-46",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 70,
-              "y": 46,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 74-2",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 74,
-              "y": 2,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 74-6",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 74,
-              "y": 6,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 74-18",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 74,
-              "y": 18,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 74-22",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 74,
-              "y": 22,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 74-26",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 74,
-              "y": 26,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 74-30",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 74,
-              "y": 30,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 74-34",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 74,
-              "y": 34,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 74-38",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 74,
-              "y": 38,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 74-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 74,
-              "y": 42,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 74-46",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 74,
-              "y": 46,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 78-2",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 78,
-              "y": 2,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 78-6",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 78,
-              "y": 6,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 78-18",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 78,
-              "y": 18,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 78-22",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 78,
-              "y": 22,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 78-26",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 78,
-              "y": 26,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 78-30",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 78,
-              "y": 30,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 78-34",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 78,
-              "y": 34,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 78-38",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 78,
-              "y": 38,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 78-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 78,
-              "y": 42,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 78-46",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 78,
-              "y": 46,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 82-2",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 82,
-              "y": 2,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 82-6",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 82,
-              "y": 6,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 82-18",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 82,
-              "y": 18,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 82-22",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 82,
-              "y": 22,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 82-26",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 82,
-              "y": 26,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 82-30",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 82,
-              "y": 30,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 82-34",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 82,
-              "y": 34,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 82-38",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 82,
-              "y": 38,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 82-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 82,
-              "y": 42,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e7aecc423d4e83b000004",
-      "id": "Masonry 82-46",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 82,
-              "y": 46,
-              "z": 6
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52aa608b20fccb0000000005",
-      "id": "Torch 6-16",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 6,
-              "y": 16,
-              "z": 2
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52aa608b20fccb0000000005",
-      "id": "Torch 6-40",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 6,
-              "y": 40,
-              "z": 2
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52aa608b20fccb0000000005",
-      "id": "Torch 30-42",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 30,
-              "y": 42,
-              "z": 2
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52aa608b20fccb0000000005",
-      "id": "Torch 54-40",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 54,
-              "y": 40,
-              "z": 2
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "529e40856febb9ca7e000004",
-      "id": "Dungeon Guard",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 30,
-              "y": 12,
-              "z": 1.5
-            }
-          }
-        },
-        {
-          "original": "524b7b8c7fc0f6d519000013",
-          "majorVersion": 0,
-          "config": {
-            "maxSpeed": 0
-          }
-        },
-        {
-          "original": "524b7ba57fc0f6d519000016",
-          "majorVersion": 0,
-          "config": {
-            "attackDamage": 0,
-            "attackRange": 0
-          }
-        }
-      ]
-    },
-    {
       "thangType": "529ffbf1cf1818f2be000001",
       "id": "Hero Placeholder",
       "components": [
@@ -4318,14 +3577,15 @@
               "moveLeft",
               "moveUp",
               "moveDown",
-              "say"
+              "say",
+              "wait"
             ],
             "programmableMethods": {
               "plan": {
                 "name": "plan",
                 "source": "// Write movement commands here.\n",
                 "languages": {
-                  "python": "# 观察地图，在下面写移动命令。\n"
+                  "python": "# 先运行，看脚下的圆环转满时，哪盏灯亮了。\nhero.moveRight()\nhero.wait()\n# 把后两盏也点亮，再走到岸边的缆桩。\n"
                 },
                 "permissions": {
                   "read": [],
@@ -4341,7 +3601,7 @@
           "original": "524b7b517fc0f6d51900000d",
           "majorVersion": 0,
           "config": {
-            "worldEndsAfter": 3.5
+            "worldEndsAfter": 3.9000000000000004
           }
         },
         {
@@ -4356,72 +3616,6 @@
           "majorVersion": 0,
           "config": {
             "maxSpeed": 12
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52aa3b9eccbd588d4d000003",
-      "id": "Parcel 1",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 12,
-              "y": 36,
-              "z": 0.5
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52aa3b9eccbd588d4d000003",
-      "id": "Parcel 2",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 48,
-              "y": 36,
-              "z": 0.5
-            }
-          }
-        }
-      ]
-    },
-    {
-      "thangType": "52aa3b9eccbd588d4d000003",
-      "id": "Parcel 3",
-      "components": [
-        {
-          "original": "524b4150ff92f1f4f8000024",
-          "majorVersion": 0,
-          "config": {}
-        },
-        {
-          "original": "524b75ad7fc0f6d519000001",
-          "majorVersion": 0,
-          "config": {
-            "pos": {
-              "x": 48,
-              "y": 12,
-              "z": 0.5
-            }
           }
         }
       ]
@@ -4534,6 +3728,35 @@
       "original": "facadecccc00000000000001",
       "majorVersion": 0,
       "config": {
+        "river": {
+          "mode": "lamps"
+        },
+        "chargePlates": [
+          {
+            "at": [
+              24,
+              12
+            ],
+            "seconds": 1,
+            "radius": 2
+          },
+          {
+            "at": [
+              36,
+              12
+            ],
+            "seconds": 1,
+            "radius": 2
+          },
+          {
+            "at": [
+              48,
+              12
+            ],
+            "seconds": 1,
+            "radius": 2
+          }
+        ],
         "inventoryConfig": null,
         "learningContract": null,
         "walls": [
@@ -4598,18 +3821,6 @@
             "halfHeight": 2
           },
           {
-            "x": 2,
-            "y": 42,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 2,
-            "y": 46,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
             "x": 6,
             "y": 2,
             "halfWidth": 2,
@@ -4670,18 +3881,6 @@
             "halfHeight": 2
           },
           {
-            "x": 6,
-            "y": 42,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 6,
-            "y": 46,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
             "x": 10,
             "y": 2,
             "halfWidth": 2,
@@ -4695,13 +3894,37 @@
           },
           {
             "x": 10,
-            "y": 42,
+            "y": 18,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 10,
-            "y": 46,
+            "y": 22,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 10,
+            "y": 26,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 10,
+            "y": 30,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 10,
+            "y": 34,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 10,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -4719,13 +3942,37 @@
           },
           {
             "x": 14,
-            "y": 42,
+            "y": 18,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 14,
-            "y": 46,
+            "y": 22,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 14,
+            "y": 26,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 14,
+            "y": 30,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 14,
+            "y": 34,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 14,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -4767,13 +4014,13 @@
           },
           {
             "x": 18,
-            "y": 42,
+            "y": 34,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 18,
-            "y": 46,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -4815,13 +4062,13 @@
           },
           {
             "x": 22,
-            "y": 42,
+            "y": 34,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 22,
-            "y": 46,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -4863,13 +4110,13 @@
           },
           {
             "x": 26,
-            "y": 42,
+            "y": 34,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 26,
-            "y": 46,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -4911,13 +4158,13 @@
           },
           {
             "x": 30,
-            "y": 42,
+            "y": 34,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 30,
-            "y": 46,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -4959,13 +4206,13 @@
           },
           {
             "x": 34,
-            "y": 42,
+            "y": 34,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 34,
-            "y": 46,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -5007,13 +4254,13 @@
           },
           {
             "x": 38,
-            "y": 42,
+            "y": 34,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 38,
-            "y": 46,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -5055,13 +4302,13 @@
           },
           {
             "x": 42,
-            "y": 42,
+            "y": 34,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 42,
-            "y": 46,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -5079,13 +4326,37 @@
           },
           {
             "x": 46,
-            "y": 42,
+            "y": 18,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 46,
-            "y": 46,
+            "y": 22,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 46,
+            "y": 26,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 46,
+            "y": 30,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 46,
+            "y": 34,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 46,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -5103,13 +4374,37 @@
           },
           {
             "x": 50,
-            "y": 42,
+            "y": 18,
             "halfWidth": 2,
             "halfHeight": 2
           },
           {
             "x": 50,
-            "y": 46,
+            "y": 22,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 50,
+            "y": 26,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 50,
+            "y": 30,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 50,
+            "y": 34,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 50,
+            "y": 38,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -5162,18 +4457,6 @@
             "halfHeight": 2
           },
           {
-            "x": 54,
-            "y": 42,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 54,
-            "y": 46,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
             "x": 58,
             "y": 2,
             "halfWidth": 2,
@@ -5218,18 +4501,6 @@
           {
             "x": 58,
             "y": 38,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 58,
-            "y": 42,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 58,
-            "y": 46,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -5282,18 +4553,6 @@
             "halfHeight": 2
           },
           {
-            "x": 62,
-            "y": 42,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 62,
-            "y": 46,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
             "x": 66,
             "y": 2,
             "halfWidth": 2,
@@ -5302,6 +4561,18 @@
           {
             "x": 66,
             "y": 6,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 66,
+            "y": 10,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 66,
+            "y": 14,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -5342,18 +4613,6 @@
             "halfHeight": 2
           },
           {
-            "x": 66,
-            "y": 42,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 66,
-            "y": 46,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
             "x": 70,
             "y": 2,
             "halfWidth": 2,
@@ -5362,6 +4621,18 @@
           {
             "x": 70,
             "y": 6,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 70,
+            "y": 10,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 70,
+            "y": 14,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -5398,198 +4669,6 @@
           {
             "x": 70,
             "y": 38,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 70,
-            "y": 42,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 70,
-            "y": 46,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 74,
-            "y": 2,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 74,
-            "y": 6,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 74,
-            "y": 18,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 74,
-            "y": 22,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 74,
-            "y": 26,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 74,
-            "y": 30,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 74,
-            "y": 34,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 74,
-            "y": 38,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 74,
-            "y": 42,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 74,
-            "y": 46,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 78,
-            "y": 2,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 78,
-            "y": 6,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 78,
-            "y": 18,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 78,
-            "y": 22,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 78,
-            "y": 26,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 78,
-            "y": 30,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 78,
-            "y": 34,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 78,
-            "y": 38,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 78,
-            "y": 42,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 78,
-            "y": 46,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 82,
-            "y": 2,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 82,
-            "y": 6,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 82,
-            "y": 18,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 82,
-            "y": 22,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 82,
-            "y": 26,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 82,
-            "y": 30,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 82,
-            "y": 34,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 82,
-            "y": 38,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 82,
-            "y": 42,
-            "halfWidth": 2,
-            "halfHeight": 2
-          },
-          {
-            "x": 82,
-            "y": 46,
             "halfWidth": 2,
             "halfHeight": 2
           }
@@ -5597,41 +4676,21 @@
         "bounds": {
           "x1": 0,
           "y1": 0,
-          "x2": 84,
-          "y2": 48
+          "x2": 72,
+          "y2": 40
         },
-        "guard": {
-          "id": "Dungeon Guard",
-          "x": 30,
-          "y": 12,
-          "amplitude": 6,
-          "radius": 8,
-          "speed": 1.2
-        },
-        "checkpoints": [
-          [
-            12,
-            36
-          ],
-          [
-            48,
-            36
-          ]
-        ],
+        "guard": null,
+        "checkpoints": [],
         "exit": [
           60,
           12
         ],
         "hazards": [],
         "gates": [],
-        "noGems": false,
+        "noGems": true,
         "requireFinished": true,
-        "exitStyle": "stairs",
-        "exitDirection": [
-          1,
-          0
-        ],
-        "exitDuration": 1.8,
+        "exitStyle": "river",
+        "exitDuration": 2.2,
         "sensor": {},
         "switches": [],
         "decoySwitches": [],
@@ -5647,37 +4706,17 @@
       "saveThangs": [
         "Hero Placeholder"
       ],
-      "name": "避开巡逻警戒圈",
+      "name": "沿岸边小路行动",
       "worldEndsAfter": 1
     },
     {
-      "id": "collect-parcels",
-      "name": "收集全部3颗宝石",
-      "collectThangs": {
-        "who": [
-          "humans"
-        ],
-        "targets": [
-          "Parcel 1",
-          "Parcel 2",
-          "Parcel 3"
-        ]
-      },
-      "worldEndsAfter": 1
-    },
-    {
-      "id": "checkpoint-1",
-      "name": "唤醒石板 1",
-      "worldEndsAfter": 1
-    },
-    {
-      "id": "checkpoint-2",
-      "name": "唤醒石板 2",
+      "id": "charge-plate",
+      "name": "点亮三盏航灯",
       "worldEndsAfter": 1
     },
     {
       "id": "reach-exit",
-      "name": "完成沿路任务，从楼梯离开",
+      "name": "到缆桩旁送船出发",
       "worldEndsAfter": 1
     }
   ],
@@ -5686,7 +4725,7 @@
     "specificArticles": [
       {
         "name": "本关任务",
-        "body": "依次踩过上方两个符文石板，收集三颗宝石，再前往右侧出口。下方守卫来回巡逻，进入其红色警戒圈就失败。石墙挡路，上方走廊可以绕行。"
+        "body": "河面起了雾。沿岸点亮三盏航灯，走到缆桩旁，看渡船驶出河湾。"
       }
     ]
   },
@@ -5709,121 +4748,91 @@
   ],
   "teachingMap": {
     "index": 3,
-    "revision": 2,
-    "name": "训练营⑤：绕开巡逻",
-    "description": "依次踩过上方两个符文石板，收集三颗宝石，再前往右侧出口。下方守卫来回巡逻，进入其红色警戒圈就失败。石墙挡路，上方走廊可以绕行。",
-    "tip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
+    "revision": 3,
+    "lessonOrder": 12.1,
+    "section": 3,
+    "name": "点亮河湾三盏灯",
+    "knowledge": "用 for 重复一组动作",
+    "description": "河面起了雾。沿岸点亮三盏航灯，走到缆桩旁，看渡船驶出河湾。",
+    "quest": "河面起了雾。沿岸点亮三盏航灯，走到缆桩旁，看渡船驶出河湾。",
+    "tip": "踏上第一块木板，停满一秒，灯就会亮。后面两盏也有同样的踏板。",
+    "hints": [
+      "先点第一盏：走一格，停一秒。看看另外两盏灯前是不是也有相同的踏板。"
+    ],
+    "starter": "# 先运行，看脚下的圆环转满时，哪盏灯亮了。\nhero.moveRight()\nhero.wait()\n# 把后两盏也点亮，再走到岸边的缆桩。\n",
+    "terrain": "outdoor",
+    "exitStyle": "river",
+    "river": {
+      "mode": "lamps"
+    },
     "size": [
-      84,
-      48
+      72,
+      40
     ],
     "start": [
       12,
+      12
+    ],
+    "exit": [
+      60,
       12
     ],
     "corridors": [
       [
         12,
         12,
-        12,
-        36
-      ],
-      [
-        12,
-        36,
-        48,
-        36
-      ],
-      [
-        48,
-        36,
-        48,
-        12
-      ],
-      [
-        12,
-        12,
-        84,
+        60,
         12
       ]
     ],
-    "checkpoints": [
-      [
-        12,
-        36
-      ],
-      [
-        48,
-        36
-      ]
-    ],
-    "exit": [
-      60,
-      12
-    ],
-    "exitMarker": {
-      "x": 79,
-      "y": 12,
-      "direction": "→"
-    },
+    "torches": [],
+    "gems": [],
     "hazards": [],
-    "gems": [
-      [
-        12,
-        36
-      ],
-      [
-        48,
-        36
-      ],
-      [
-        48,
-        12
-      ]
-    ],
-    "torches": [
-      [
-        6,
-        16
-      ],
-      [
-        6,
-        40
-      ],
-      [
-        30,
-        42
-      ],
-      [
-        54,
-        40
-      ]
-    ],
-    "guard": {
-      "id": "Dungeon Guard",
-      "x": 30,
-      "y": 12,
-      "amplitude": 6,
-      "radius": 8,
-      "speed": 1.2
-    },
+    "checkpoints": [],
     "labels": [],
-    "section": 1,
-    "quest": "食人魔在下面巡逻。宝石散落在旧通道里，寻找一条能带着宝石安全离开的路。",
     "inscriptions": [],
-    "exitStyle": "stairs",
-    "exitDirection": [
-      1,
-      0
-    ],
+    "safetyGoalLabel": "沿岸边小路行动",
+    "goalLabel": "到缆桩旁送船出发",
     "learningContract": null,
+    "apis": [
+      "wait"
+    ],
+    "chargePlates": [
+      {
+        "at": [
+          24,
+          12
+        ],
+        "seconds": 1,
+        "radius": 2
+      },
+      {
+        "at": [
+          36,
+          12
+        ],
+        "seconds": 1,
+        "radius": 2
+      },
+      {
+        "at": [
+          48,
+          12
+        ],
+        "seconds": 1,
+        "radius": 2
+      }
+    ],
+    "chargeGoal": "点亮三盏航灯",
     "scenarioIndex": 0,
     "scenarioTitles": [
       "主场景"
     ],
     "slug": "local-python-03"
   },
-  "victory": {},
+  "victory": {
+    "body": "三盏灯亮了，船夫看清了浅湾：有头小鲸鱼被网缠住了。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

@@ -4799,7 +4799,9 @@
     ],
     "slug": "local-python-08"
   },
-  "victory": {},
+  "victory": {
+    "body": "维修用掉两块，出口收到剩下的。算式里的减法对应一次真实的交付。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

@@ -1,9 +1,21 @@
-const { taskFeedback } = require('./task-feedback')
+const { taskFeedback, dispatchHint, routeMessage, villageStopHint } = require('./task-feedback')
 const parse = value => { try { return JSON.parse(value || '{}') } catch (_) { return {} } }
 const near = (hero, at) => hero?.pos && at && Math.hypot(hero.pos.x - at[0], hero.pos.y - at[1]) < 1
 // Read only the displayed frame: the engine's final victory may already be known.
 function progressHint (design, hero, world) {
   if (!hero?.pos) return { stage: 'loading', title: '正在读取现场', text: '关卡载入后，这里会根据人物的位置和已完成的事情给出提示。' }
+  if (design.index === 4 && design.exitStyle === 'post' && !design.stringMission) return dispatchHint(design, hero, world)
+  if (design.exitStyle === 'delivery') {
+    if (hero.teachingCompletedAt > 0 && world.age >= hero.teachingCompletedAt) return { stage: 'done', title: '粮车已经进村', text: '粮车到了卸粮坪，可以提交了。' }
+    if (hero.teachingExitStartedAt > 0 && world.age >= hero.teachingExitStartedAt) return { stage: 'unload', title: '粮车正在进村', text: '车夫正在把粮车推到你身旁。' }
+    const prompts = design.gates?.[0]?.routeHints || {}
+    if (!hero.teachingFailure || Object.values(prompts).includes(hero.teachingFailure)) {
+      return { stage: 'task', title: '给粮车开门', text: routeMessage(design, hero.teachingFailure, world) || taskFeedback(design, hero, world).status }
+    }
+  }
+  if (design.river?.mode === 'winch' && hero.teachingCompletedAt > 0 && world.age >= hero.teachingCompletedAt) return { stage: 'done', title: '麦袋已上岸', text: '麦袋已经放在岸边的木托上，可以提交了。' }
+  const stopped = villageStopHint(design, hero)
+  if (stopped) return { stage: 'task', title: design.name.split('：').pop(), text: stopped }
   if (hero.teachingFailure) return { stage: 'error', title: '先处理这次遇到的问题', text: hero.teachingFailure + ' 对照当前执行行修改代码，再运行观察。' }
   if (hero.teachingExitStartedAt >= 0 && world.age >= hero.teachingExitStartedAt) return { stage: 'done', title: '现场任务已完成', text: '程序已完成送达。点击“提交”保存验收结果，然后回小屋。' }
   if (design.stringMission) return require('./string-view').stringHint(design, hero)

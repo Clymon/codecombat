@@ -235,23 +235,26 @@
   requestAnimationFrame(tick)
   function say (text) { if ($('#cabin-speech').textContent !== text) $('#cabin-speech').textContent = text }
   function defaultSpeech () {
-    if (!connected) return '暂时没有收到老师的消息。先在屋里等一会儿，连接恢复后我会告诉你。'
-    if (mode === 'ready') return state.offeredTask ? '老师给你送来一项新任务，已经放在任务板上了。准备好就一起出发吧。' : state.result?.complete && state.next ? '这一项完成啦！下一项任务已经准备好，从门口出发吧。' : '老师发布任务啦！先看看任务板，准备好就从右边的门出发，我陪你一起去。'
-    if (mode === 'gather') return '回来啦！代码留在原来的关卡里。我们先在小屋集合，一起听老师讲。'
-    if (mode === 'ended') return '欢迎回家！完成的任务放进学习记录了。想继续练习，可以去地图桌选一关。'
-    if (mode === 'paused') return '老师正在讲解，我们先歇一会儿。恢复练习后，就能继续刚才的任务。'
-    return '欢迎回家！任务板看老师的安排，地图桌选练习，书桌里是你的记录和草稿。'
+    if (!connected) return '课堂消息暂时没有同步，仍然可以继续冒险或打开地图。'
+    return state.recommendation ? '老师捎来了新委托，点「进入推荐任务」就能出发。' : '今天去哪儿帮忙？在地图桌挑个地点，你写代码，我来跑腿。'
   }
   function update (value) {
-    state = value; connected = true
-    mode = state.status === 'ended' ? 'ended' : state.status !== 'live' ? 'waiting' : state.gathered ? 'gather' : state.paused ? 'paused' : 'ready'
-    const key = [state.id, mode, state.task?.id, state.offeredTask?.id, !!state.result?.complete].join(':')
-    if (key !== lastKey) { lastKey = key; say(defaultSpeech()); nextVisit = clock + 0.2; if (mode !== 'ready' && departing) { departDone?.(); departDone = null; departing = false; actor.target = 280; actor.targetY = 220 } }
+    state = value; connected = true; mode = 'ready'
+    const key = [state.id, state.recommendation?.id].join(':')
+    if (key !== lastKey) { lastKey = key; say(defaultSpeech()); nextVisit = clock + 0.2 }
+    if (state.gatherEvent) {
+      const key = `cabin-invitation:${state.studentId}:${state.gatherEvent.id}`
+      let seen = false
+      try { seen = sessionStorage.getItem(key); sessionStorage.setItem(key, 'seen') } catch (_) {}
+      if (!seen && window.lessonCabinGather !== key) {
+        window.lessonCabinGather = key; say('老师请大家回小屋。你已经在这里了，也可以继续自己的冒险。')
+        setTimeout(() => say(defaultSpeech()), 8000)
+      }
+    }
     document.body.dataset.cabinState = mode
-    $('#cabin-badge').textContent = { waiting: '在小屋 · 可以自由练习', gather: '老师召集 · 小屋集合', ready: '任务已发布 · 可以出发', paused: '一起看老师讲解', ended: '课堂结束 · 欢迎回来' }[mode]
-    const door = $('.cabin-door'); door.disabled = mode !== 'ready'; door.querySelector('span').textContent = mode === 'ready' ? '出发 →' : mode === 'gather' ? '在小屋集合' : '等待任务'
+    $('#cabin-badge').textContent = state.status === 'live' ? '课堂进行中 · 可以自由探索' : '在小屋 · 可以自由探索'
   }
-  function offline () { connected = false; mode = 'offline'; lastKey = ''; $('.cabin-door').disabled = true; $('#cabin-badge').textContent = '正在重新连接课堂'; say(defaultSpeech()) }
+  function offline () { connected = false; $('#cabin-badge').textContent = '课堂消息正在重连'; say(defaultSpeech()) }
   document.querySelectorAll('[data-cabin]').forEach(button => button.addEventListener('click', () => {
     if (button.dataset.cabin === 'fire') { actor.target = 184; nextVisit = clock + 8; say('这里暖和吧？休息一下也没关系，任务来了我会叫你。') }
     if (button.dataset.cabin === 'desk') { actor.target = 321; nextVisit = clock + 8; window.lessonHub?.open('notebook') }
@@ -266,7 +269,7 @@
     update,
     offline,
     navigation ({ enabled, selected, label, action }) {
-      freeDoor = state?.status !== 'live' && selected
+      freeDoor = selected
       doorAction = action
       const door = $('.cabin-door'); door.disabled = !enabled; door.querySelector('span').textContent = label
     },

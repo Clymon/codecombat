@@ -257,8 +257,6 @@
     "isVictory() 查询整场战斗是否结束。使用哪种循环不影响通关，关键是营火存活且增援全被击败。"
   ],
   "solution": "while not isVictory():\n    enemy = hero.findNearestEnemy()\n    if enemy:\n        hero.attack(enemy)\n",
-  "hiddenByDefault": true,
-  "optional": true,
   "tutorial": null,
   "learningContract": null,
   "singleStep": false,

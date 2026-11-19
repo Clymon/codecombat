@@ -10082,7 +10082,6 @@
       "主廊到台前两格，相邻侧路间两格。",
       "先完成一次“上去、点火、回来、去下一台”，再考虑怎样整理重复动作。"
     ],
-    "hiddenByDefault": true,
     "tutorial": null,
     "learningContract": null,
     "singleStep": false,
@@ -10096,7 +10095,9 @@
     ],
     "slug": "local-python-29"
   },
-  "victory": {},
+  "victory": {
+    "body": "三盏信号火都亮了。走近、发令、返回合起来，才是可以重复的一轮。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

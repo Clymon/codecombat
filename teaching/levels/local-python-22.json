@@ -4,7 +4,7 @@
   "slug": "local-python-22",
   "name": "样关①：把追兵引进陷阱",
   "description": "引追兵踩中尖刺，并让英雄活着到达楼梯。追兵看见你后会持续追击，靠近会挥棒攻击；尖刺对双方都危险。只能用移动和等待，不提供攻击。运行可反复试路，成功后提交代码。",
-  "loadingTip": "先观察角色和道路。展开任务日志查看目标、可用命令和提示。",
+  "loadingTip": "点地图上的黄色灯泡，查看下一步提示。",
   "type": "hero",
   "product": "codecombat",
   "version": {
@@ -7763,7 +7763,7 @@
       0
     ],
     "maxActions": 90,
-    "tip": "先观察角色和道路。展开任务日志查看目标、可用命令和提示。",
+    "tip": "点地图上的黄色灯泡，查看下一步提示。",
     "knowledge": "顺序执行 · 路线与参数",
     "size": [
       84,
@@ -7839,7 +7839,9 @@
     ],
     "slug": "local-python-22"
   },
-  "victory": {},
+  "victory": {
+    "body": "追兵跟着你的脚步拐了弯。同样的移动命令，距离和次序会改变追兵的路线。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

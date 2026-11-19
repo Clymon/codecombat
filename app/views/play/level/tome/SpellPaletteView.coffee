@@ -27,6 +27,7 @@ module.exports = class SpellPaletteView extends CocoView
 
   events:
     'click .closeBtn': 'onClickClose'
+    'click .first-letter-command': 'onInsertFirstMove'
 
   initialize: (options) ->
     {@level, @session, @thang} = options
@@ -37,6 +38,7 @@ module.exports = class SpellPaletteView extends CocoView
 
   getRenderData: ->
     c = super()
+    c.firstLetterCommand = @level.get('slug') is 'local-python-04' and @options.language is 'python'
     c.entryGroups = @entryGroups
     c.tabbed = _.size(@entryGroups) > 1
     c.tabs = @tabs  # For hero-based, non-this-owned tabs like Vector, Math, etc.
@@ -47,6 +49,7 @@ module.exports = class SpellPaletteView extends CocoView
   afterRender: ->
     super()
     @entryGroupElements = {}
+    return if @$('.first-letter-command').length
     for group, entries of @entryGroups
       @entryGroupElements[group] = itemGroup = $('<div class="property-entry-item-group"></div>').appendTo @$el.find('.properties-this')
       if entries[0].options.item?.getPortraitURL
@@ -100,6 +103,7 @@ module.exports = class SpellPaletteView extends CocoView
     Math.max 2, nColumns
 
   updateMaxHeight: ->
+    return if @$('.first-letter-command').length
     # We figure out how many columns we can fit, width-wise, and then guess how many rows will be needed.
     # We can then assign a height based on the number of rows, and the flex layout will do the rest.
     calculateEntriesHeight = (entryLens) ->
@@ -328,6 +332,18 @@ module.exports = class SpellPaletteView extends CocoView
     entry.destroy() for entry in @entries
     @createPalette()
     @render()
+
+  onInsertFirstMove: (event) ->
+    return unless @controlsEnabled
+    editor = @$el.closest('#tome-view').find('#spell-view .ace_editor')[0]?.env?.editor
+    return unless editor? and not editor.getReadOnly()
+    {row} = editor.getCursorPosition()
+    line = editor.session.getLine(row)
+    prefix = if line.trim() then "\n#{line.match(/^\s*/)[0]}" else ''
+    end = editor.session.insert({row, column: line.length}, prefix + event.currentTarget.dataset.code)
+    editor.clearSelection()
+    editor.moveCursorToPosition(end)
+    editor.focus()
 
   onClickClose: (e) ->
     @hide()

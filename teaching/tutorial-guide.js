@@ -16,7 +16,6 @@ function observed (e, hero) {
 function attachGuide (task, design) {
   if (!design.tutorial) return () => {}
   task.open = false
-  task.firstChild.textContent = '教学引导 · 点击查看'
   const block = document.createElement('section'); block.className = 'teaching-guide'
   const h = document.createElement('h4'); h.textContent = design.tutorial.title; block.append(h)
   const checks = design.tutorial.steps.map((step, i) => {

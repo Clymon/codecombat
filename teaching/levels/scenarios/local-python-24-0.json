@@ -10094,7 +10094,9 @@
     ],
     "slug": "local-python-24"
   },
-  "victory": {},
+  "victory": {
+    "body": "三盏信号火都亮了。走近、发令、返回合起来，才是可以重复的一轮。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

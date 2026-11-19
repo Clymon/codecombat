@@ -6,12 +6,12 @@ const { compileLevels } = require('../tools/build-levels')
 const { compileCatalog } = require('../level-catalog')
 
 const references = {
-  1: 'hero.moveUp()\nhero.moveRight(2)\nhero.moveDown()',
-  2: 'for step in range(3):\n    hero.moveRight()\n    hero.wait()\nhero.moveRight()\n',
-  3: 'hero.moveUp(2)\nhero.moveRight(3)\nhero.moveDown(2)\nhero.moveRight()',
-  4: 'hero.moveRight()\n',
-  5: 'hero.moveRight()\nprint("自己人")\nhero.moveRight()\nhero.moveRight()\n',
-  6: 'hero.moveRight()\nprint("自己人")\nhero.moveRight(3)\nhero.moveUp()\nhero.say("送信人")\nhero.moveUp(2)\n',
+  1: 'hero.moveLeft()\nhero.moveDown()\nhero.moveRight(2)\n',
+  2: 'hero.moveRight()\nhero.wait()\n',
+  3: 'for lamp in range(3):\n    hero.moveRight()\n    hero.wait()\nhero.moveRight()\n',
+  4: 'hero.moveRight()\nhero.moveUp()\n',
+  5: 'hero.moveRight()\nprint("粮车到了")\nhero.moveRight()\n',
+  6: 'hero.moveUp()\nhero.moveRight()\ndepth = hero.readDepth()\nfor meter in range(depth):\n    hero.lowerHook()\nhero.liftHook()\n',
 }
 
 for (const [index, code] of Object.entries(references)) {
@@ -23,7 +23,7 @@ for (const [index, code] of Object.entries(references)) {
     assert.deepEqual(actual, baseline)
     const [entry] = compileCatalog([source])
     assert.equal(entry.catalog.name, baseline.name)
-    assert.deepEqual(entry.references, [{ scene: 0, title: '主场景', code }])
+    assert.deepEqual(entry.references, (source.scenarios || [{}]).map((s, scene) => ({ scene, title: s.title || '主场景', code })))
     assert.deepEqual(require('../map-designs').find(d => d.index === Number(index)), source)
     assert.deepEqual(require('../level-access').catalog.find(d => d.slug === slug), entry.catalog)
     assert.equal(require('../qa-cases').find(d => d.slug === slug).references[0].code, code)

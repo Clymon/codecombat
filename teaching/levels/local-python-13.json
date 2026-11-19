@@ -9876,7 +9876,9 @@
     ],
     "slug": "local-python-13"
   },
-  "victory": {},
+  "victory": {
+    "body": "三间侧室重复的是同一套动作。循环里既要点亮石板，也要回到能出发去下一间的位置。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

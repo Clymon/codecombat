@@ -160,7 +160,7 @@ module.exports = class LevelLoadingView extends CocoView
       _.delay @startUnveiling, 100  # Let any blocking JS hog the main thread before we show that we're done.
 
   finishShowingReady: =>
-    return if @destroyed
+    return if @destroyed or @teachingLoadFailed
     showIntro = utils.getQueryVariable('intro')
     if showIntro?
       autoUnveil = not showIntro
@@ -326,6 +326,37 @@ module.exports = class LevelLoadingView extends CocoView
     @loadingErrorExplained = true
 
   onLoadError: (resource) ->
+    if @isTeachingLevel
+      return if @teachingLoadFailed
+      @teachingLoadFailed = true
+      xhr = resource?.resource?.jqxhr
+      detail = xhr?.responseJSON or {}
+      title = '关卡加载失败'
+      message = '关卡资源没有加载成功。请重试，或回地图选择关卡。'
+      action = '重新加载'
+      path = window.location.pathname + window.location.search
+      if xhr?.status is 401
+        title = '请先登录'
+        message = '登录学号后，再从小屋地图进入关卡。'
+        action = '学号登录'
+        path = '/teaching'
+      else if xhr?.status is 403
+        title = '暂时不能进入这关'
+        message = detail.message or '请回地图查看这关的开放条件。'
+        action = '查看地图'
+        path = '/teaching/free'
+        previous = detail.prerequisites?[0]
+        if detail.reason is 'prerequisite' and /^local-python-\d{2}$/.test(previous)
+          title = '先完成前一关'
+          message += ' 运行成功后，点击“提交”保存通关记录。'
+          action = '进入前一关'
+          path = "/play/level/#{previous}?codeLanguage=python"
+      @$('.level-name').text(title).show()
+      @$('.village-load-status').text(message)
+      @$('.level-loading-goals, .tip, .progress-or-start-container, .could-not-load, .resource-not-found').hide()
+      @$('.village-load-action').text(action).attr('href', path)
+      @$('.village-load-actions').prop('hidden', false)
+      return
     startCase = (str) -> str.charAt(0).toUpperCase() + str.slice(1)
     @$el.find('.level-loading-goals, .tip, .progress-or-start-container').hide()
     if resource.resource.jqxhr.status is 404

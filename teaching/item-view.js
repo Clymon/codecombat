@@ -35,7 +35,7 @@ function drawItems (g, foreground, d, hero, world, camera) {
         const x = q.x + (n - (Math.min(r.amount, 6) - 1) / 2) * z * 0.8
         g.setStrokeStyle(1).beginStroke('#739ba0').beginFill(lit ? '#7de9ee' : '#070d10').moveTo(x, q.y - z * 1.15).lineTo(x + z * 0.3, q.y - z * 0.65).lineTo(x, q.y - z * 0.25).lineTo(x - z * 0.3, q.y - z * 0.65).closePath().endFill().endStroke()
       }
-      if (lit && r.name === '炉座') {
+      if (lit && (r.kind === 'furnace' || r.name === '炉座')) {
         const flicker = Math.sin(world.age * 8 + i * 2) * z * 0.22
         g.beginFill('#268f9e').moveTo(q.x - z, q.y - z).bezierCurveTo(q.x - z * 1.3, q.y - z * 2.2, q.x + flicker, q.y - z * 2.8, q.x - z * 0.2, q.y - z * 3.7).bezierCurveTo(q.x + z * 1.8, q.y - z * 2.4, q.x + z, q.y - z * 1.8, q.x + z, q.y - z).closePath().endFill()
         g.beginFill('#bcfff2').moveTo(q.x - z * 0.4, q.y - z).quadraticCurveTo(q.x - z * 0.5, q.y - z * 1.7, q.x + flicker, q.y - z * 2.4).quadraticCurveTo(q.x + z * 0.8, q.y - z * 1.5, q.x + z * 0.4, q.y - z).closePath().endFill()

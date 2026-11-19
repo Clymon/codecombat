@@ -30,7 +30,7 @@
     0
   ],
   "maxActions": 90,
-  "tip": "先观察角色和道路。展开任务日志查看目标、可用命令和提示。",
+  "tip": "点地图上的黄色灯泡，查看下一步提示。",
   "knowledge": "字符串 · 作用对象 · 协作战斗",
   "size": [
     108,
@@ -119,8 +119,6 @@
     "重甲守卫会反击。独自硬拼很危险；先让弓手加入。"
   ],
   "solution": "hero.moveRight()\nhero.moveUp()\nhero.attack(\"牢门\")\nhero.attack(\"牢门\")\nhero.moveDown()\nhero.moveRight(2)\nhero.attack(\"重甲守卫\")\nhero.attack(\"重甲守卫\")\nhero.attack(\"重甲守卫\")\nhero.attack(\"重甲守卫\")\nhero.moveRight(3)\n",
-  "hiddenByDefault": true,
-  "optional": true,
   "tutorial": null,
   "learningContract": null
 }

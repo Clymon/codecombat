@@ -6010,7 +6010,9 @@
     ],
     "slug": "local-python-16"
   },
-  "victory": {},
+  "victory": {
+    "body": "一座炉用一块石头。实际领到的数量，也就是这一趟需要装填的次数。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

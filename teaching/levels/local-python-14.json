@@ -4134,7 +4134,9 @@
     ],
     "slug": "local-python-14"
   },
-  "victory": {},
+  "victory": {
+    "body": "三个开关用的是同一个动作，变的是编号。每一轮都可以把当前编号传给开关。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

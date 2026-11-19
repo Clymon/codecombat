@@ -1,21 +1,23 @@
+const { showGateBubble, drawGatehouse } = require('teaching/gate-view')
+const { paintCountryside, drawTrailGrid } = require('teaching/countryside-view')
+const { drawRiver } = require('teaching/river-view')
 const { drawStrings } = require('teaching/string-view')
+const { drawPostLetter, drawGrainConvoy } = require('teaching/post-letter-view')
 const { tagPose } = require('teaching/tag-view')
 // Read-only map annotations for our original local teaching levels.
 // All positions use the native CodeCombat camera and replay world state.
 const { cellsFor, drawGrid, HERO_SCALE } = require('teaching/grid-space')
 const createjs = require('lib/createjs-parts')
 const { visibleSpeech, MAX_VISIBLE } = require('teaching/speech-stack')
-const { taskFeedback, drawTaskFeedback } = require('teaching/task-feedback')
+const { taskFeedback, drawTaskFeedback, routeMessage } = require('teaching/task-feedback')
 const { drawChargePlates } = require('teaching/charge-view')
 const { drawItems } = require('teaching/item-view')
 const { drawDungeonDevices } = require('teaching/dungeon-devices')
 const { drawAdventure } = require('teaching/adventure-view')
-const { exitPose } = require('teaching/exit-effects')
-const { attachGuide } = require('teaching/tutorial-guide')
+const { durations, exitPose } = require('teaching/exit-effects')
 const { applyHeroFrame } = require('teaching/hero-animation')
 const VillageDialogue = require('teaching/dialogue-view')
 const MapInspector = require('teaching/map-inspector-view')
-const DeepSeekGuide = require('teaching/onboarding-view')
 const LessonGame = require('teaching/lesson-game')
 module.exports = class TeachingMapOverlay {
   constructor (surface, design) {
@@ -23,37 +25,20 @@ module.exports = class TeachingMapOverlay {
     surface.zoomToHero = false
     this.design = design
     this.cells = cellsFor(design)
+    this.outdoor = design.terrain === 'outdoor'
     const root = document.getElementById('level-view')
     root?.classList.add('local-teaching-level')
     if (!document.getElementById('teaching-layout-style')) {
       const style = document.createElement('style')
       style.id = 'teaching-layout-style'
-      style.textContent = '.teaching-mentor{display:flex;gap:10px;align-items:center;border-bottom:1px solid #65737b;padding:8px 0}.teaching-mentor img{width:64px;height:80px;object-fit:contain}.teaching-mentor strong{font-size:13px;color:#e8cd96}.teaching-mentor p{font-size:14px} #level-view.local-teaching-level{overflow:clip!important} #level-view.local-teaching-level #goals-view{top:52px!important;left:8px!important;transform:none!important;max-width:300px;font-size:14px} #teaching-task[open]{max-height:calc(100vh - 280px);overflow-y:auto} #teaching-task pre{font-size:13px;line-height:1.5;background:#101d25;color:#fff1c7;padding:8px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #596668} #teaching-task h4{color:#ffe2a3} #teaching-task .guide-observe{color:#b9dacd;font-size:13px} #teaching-task .teaching-code-rule{color:#ffe2a3;font-weight:bold} #teaching-task{position:absolute;left:12px;top:218px;z-index:8;max-width:310px;background:#182730ed;color:#f8edda;border:1px solid #ad9870;border-radius:8px;padding:10px 14px;font-size:15px;line-height:1.65} #teaching-task summary{cursor:pointer;font-weight:bold} #teaching-task p{margin:8px 0} #teaching-task details{border-top:1px solid #65737b;padding-top:6px} #teaching-task a{color:#a4e8d4}'
+      style.textContent = '#level-view.local-teaching-level{overflow:clip!important} #level-view.local-teaching-level #goals-view{top:52px!important;left:8px!important;transform:none!important;max-width:300px;font-size:14px}'
       document.head.appendChild(style)
     }
-    root?.querySelector('#teaching-task')?.remove()
-    const task = document.createElement('details')
-    task.id = 'teaching-task'
-    const title = document.createElement('summary'); title.textContent = '本关任务'
-    task.appendChild(title)
-    const scene = document.createElement('p'); scene.textContent = `${design.prototype ? '互动样关' : `${design.world?.chapterName || '新手村'} · ${design.world?.area || `第 ${design.section || 1} 小节`}`} · ${design.knowledge || '顺序与移动'} · ${design.scenarioTitles?.[design.scenarioIndex || 0] || '主场景'}`; task.appendChild(scene)
-    const quest = document.createElement('p'); quest.textContent = design.quest || design.description; task.appendChild(quest)
-    const instructions = document.createElement('details'); const heading = document.createElement('summary'); const description = document.createElement('p')
-    heading.textContent = '编程要求与验收'; description.textContent = design.description; instructions.append(heading, description); task.appendChild(instructions)
-    for (const [index, hint] of (design.hints || [design.tip]).entries()) {
-      const detail = document.createElement('details'); const summary = document.createElement('summary'); const text = document.createElement('p')
-      summary.textContent = `提示 ${index + 1}`; text.textContent = hint; detail.append(summary, text); task.appendChild(detail)
-    }
-    const back = document.createElement('a'); back.href = `/teaching?level=${design.slug || ''}`; back.textContent = '选择其他关卡或场景'; task.appendChild(back)
-    this.updateGuide = attachGuide(task, design)
-    root?.appendChild(task)
-    this.task = task
     if (root && design.world?.heroId === 'deepseek') this.dialogue = new VillageDialogue(root, design, surface, { autoIntro: false, autoEntry: true, story: true })
 
     if (root) {
-      this.onboarding = new DeepSeekGuide(root, design, surface, task, this.dialogue)
-      this.inspector = new MapInspector(root, design, surface)
-      this.lesson = new LessonGame(root, design, surface, this.onboarding)
+      this.inspector = new MapInspector(root, design, surface, { dialogue: this.dialogue })
+      this.lesson = new LessonGame(root, design, surface)
     }
 
     this.container = new createjs.Container()
@@ -83,7 +68,7 @@ module.exports = class TeachingMapOverlay {
       const text = new createjs.Text('', 'bold 16px Arial', '#fff7df')
       text.textAlign = 'center'; text.textBaseline = 'middle'; text.lineWidth = 220; text.lineHeight = 22
       this.container.addChild(box, text)
-      return { gate, box, text }
+      return { gate, box, text, shownMessages: new Set() }
     })
     this.message = new createjs.Text('', 'bold 16px Arial', '#ffe2d1')
     this.message.textAlign = 'center'
@@ -105,7 +90,7 @@ module.exports = class TeachingMapOverlay {
       const text = new createjs.Text('', 'bold 14px Arial', '#fff0cf')
       text.textAlign = 'center'; text.visible = false; this.container.addChild(text); return text
     })
-    surface.webGLStage.setClearColor('#181613')
+    surface.webGLStage.setClearColor(this.outdoor ? '#8fa464' : '#181613')
     surface.normalStage.addChild(this.container)
     this.onResize = () => {
       cancelAnimationFrame(this.resizeFrame)
@@ -123,28 +108,27 @@ module.exports = class TeachingMapOverlay {
       this.lastCanvasHeight = camera.canvasHeight
       let width = (this.design.size[0] + 12) * (this.design.tutorial ? 1.32 : 1)
       let height = this.design.size[1] + 12
+      if (this.outdoor && !this.design.river) {
+        width = (this.design.index === 4 ? 50 : 61)
+        height = (this.design.index === 4 ? 43 : 36)
+      }
       const aspect = camera.canvasWidth * camera.y2x / camera.canvasHeight
       if (width / height > aspect) height = width / aspect
       else width = height * aspect
-      const cx = this.design.size[0] / 2 - (this.design.tutorial ? width * 0.12 : 0); const cy = this.design.size[1] / 2
+      const cx = this.outdoor && !this.design.river ? (this.design.index === 4 ? 23 : 30) : this.design.size[0] / 2 - (this.design.tutorial ? width * 0.12 : 0)
+      const cy = this.outdoor && !this.design.river ? (this.design.index === 4 ? 21 : 17) : this.design.size[1] / 2
       camera.setBounds([{ x: cx - width / 2, y: cy - height / 2 }, { x: cx + width / 2, y: cy + height / 2 }])
       camera.zoomTo(camera.worldToSurface({ x: cx, y: cy }), camera.canvasWidth / (width * 10), 0)
     }
     const g = this.ink.graphics.clear()
     const hero = world.getThangByID('Hero Placeholder')
-    this.updateGuide?.(hero)
     this.dialogue?.update(hero, world)
-    this.message.text = hero?.teachingFailure || ''
+    const feedback = taskFeedback(this.design, hero, world)
+    this.message.text = routeMessage(this.design, hero?.teachingFailure, world, hero) || (feedback.showOnMap ? feedback.status : '')
     this.message.x = camera.canvasWidth / 2
     const normalCanvas = this.surface.normalCanvas?.[0]
     const canvasTop = normalCanvas?.getBoundingClientRect().top || 0
-    const taskPanel = document.getElementById('teaching-task')
-    const goalBox = document.getElementById('goals-view')?.getBoundingClientRect()
-    const rootTop = document.getElementById('level-view')?.getBoundingClientRect().top || 0
-    if (taskPanel && goalBox) taskPanel.style.top = `${Math.max(218, goalBox.bottom - rootTop + 10)}px`
-    const messageLeft = taskPanel?.open ? Math.max(0, taskPanel.getBoundingClientRect().right - (normalCanvas?.getBoundingClientRect().left || 0)) + 18 : 0
-    this.message.x = messageLeft + (camera.canvasWidth - messageLeft) / 2
-    this.message.lineWidth = Math.max(180, Math.min(1000, camera.canvasWidth - messageLeft - 70))
+    this.message.lineWidth = Math.max(180, Math.min(1000, camera.canvasWidth - 70))
     this.message.lineHeight = 22
     this.message.y = Math.min(camera.canvasHeight, window.innerHeight - canvasTop) - 56
     this.updateSpeech(hero, world.age, camera)
@@ -158,7 +142,8 @@ module.exports = class TeachingMapOverlay {
     if (this.design.world?.heroId === 'deepseek') applyHeroFrame(this.surface.lankBoss.lanks['Hero Placeholder'], hero, world.age)
     this.updateDeparture(hero, world, camera)
     const floorGraphics = this.floorInk.graphics.clear()
-    drawGrid(floorGraphics, this.cells, hero, camera)
+    if (this.outdoor) drawTrailGrid(floorGraphics, this.cells, hero, camera)
+    else drawGrid(floorGraphics, this.cells, hero, camera)
     if (this.design.sensor?.tag) {
       const pose = tagPose(hero, world.age)
       const opened = pose.opened
@@ -186,16 +171,33 @@ module.exports = class TeachingMapOverlay {
         floorGraphics.setStrokeStyle(3).beginStroke('#f4d178').arc(p.x, p.y - 6 * z, z, -Math.PI / 2, -Math.PI / 2 + pose.progress * Math.PI * 2).endStroke()
       }
     }
-    this.inspector?.update(hero, world, floorGraphics)
-    const feedback = taskFeedback(this.design, hero, world)
+    const post = this.design.index === 4 && this.design.exitStyle === 'post' && this.design.gates?.[0]
+    if (post) feedback.target = null
     drawTaskFeedback(floorGraphics, g, this.design, hero, world, camera, feedback)
+    if (post) drawPostLetter(floorGraphics, g, this.design, hero, world, camera)
+    if (this.design.exitStyle === 'delivery') {
+      const gate = this.design.gates[0]
+      const pose = drawGatehouse(floorGraphics, gate, world.getThangByID(gate.id), hero, world, camera)
+      const lank = this.surface.lankBoss.lanks[gate.id]
+      if (lank?.sprite) {
+        lank.sprite.alpha = pose.visible
+        if (lank.healthBar) lank.healthBar.alpha = pose.visible
+        for (const mark of Object.values(lank.marks || {})) mark.updateAlpha(pose.visible)
+      }
+      drawGrainConvoy(floorGraphics, g, this.design, hero, world, camera)
+    }
     // The current cell replaces the large native circular selection marker.
     this.surface.lankBoss.selectionMark?.toggle(false)
-    if (this.design.adventure?.mode !== 'defend') drawDungeonDevices(floorGraphics, this.design, hero, world, camera, g)
-    const labels = [...drawStrings(g, floorGraphics, this.design, hero, world, camera), ...drawChargePlates(floorGraphics, g, this.design, hero, world, camera), ...drawAdventure(g, floorGraphics, this.design, hero, world, camera, this.surface), ...drawItems(floorGraphics, g, this.design, hero, world, camera)]
+    if (!this.design.river && this.design.adventure?.mode !== 'defend') drawDungeonDevices(floorGraphics, this.design, hero, world, camera, g)
+    const idleRescue = this.design.river?.mode === 'rescue' && !this.surface.scrubbing &&
+      (!this.surface.playing || this.surface.currentFrame >= world.frames.length - 1)
+    const motionTime = idleRescue ? performance.now() / 1000 : world.age
+    const labels = [...drawStrings(g, floorGraphics, this.design, hero, world, camera), ...(this.design.river ? drawRiver(floorGraphics, this.design, hero, world, camera, motionTime) : drawChargePlates(floorGraphics, g, this.design, hero, world, camera)), ...drawAdventure(g, floorGraphics, this.design, hero, world, camera, this.surface), ...drawItems(floorGraphics, g, this.design, hero, world, camera)]
+    this.inspector?.update(hero, world, g, motionTime)
     this.adventureLabels.forEach((text, i) => { text.visible = !!labels[i]; if (labels[i]) Object.assign(text, labels[i]) })
     const stage = this.surface.webGLStage; const obstacles = this.surface.lankBoss.layerAdapters.Obstacle.container
     if (this.floorInk.parent !== stage) stage.addChildAt(this.floorInk, stage.getChildIndex(obstacles))
+    if (this.outdoor) this.updateCountryside(stage, camera)
     this.floorInk.scaleX = camera.canvasScaleFactorX
     this.floorInk.scaleY = camera.canvasScaleFactorY
     const width = Math.ceil(camera.canvasWidth); const height = Math.ceil(camera.canvasHeight)
@@ -220,14 +222,54 @@ module.exports = class TeachingMapOverlay {
     g.beginFill('#ff786a').drawCircle(p.x, p.y - 32, 4)
   }
 
+  playbackRate () {
+    if (!this.outdoor) return 1
+    const world = this.surface.world
+    const hero = world.getThangByID('Hero Placeholder')
+    const recent = (stamp, duration) => stamp > 0 && world.age >= stamp && world.age < stamp + duration
+    if (this.design.index === 4) {
+      if (recent(hero?.teachingLetterAt, 0.55) || recent(hero?.teachingCompletedAt, 1)) return 0.35
+    } else if (this.design.index === 5) {
+      const guard = world.getThangByID(this.design.gates[0].id)
+      if (guard?.teachingGateStatus === 'opening' || recent(hero?.teachingExitStartedAt, durations.delivery)) return 0.55
+    }
+    return 1
+  }
+
+  updateCountryside (stage, camera) {
+    const { canvasWidth, canvasHeight } = camera
+    if (!canvasWidth || !canvasHeight) return
+    const origin = camera.worldToCanvas({ x: 0, y: 0 })
+    const projection = [canvasWidth, canvasHeight, camera.zoom, origin.x, origin.y].join('/')
+    if (this.outdoorProjection !== projection) {
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.min(canvasWidth, 520)
+      canvas.height = Math.max(1, Math.round(canvasHeight * canvas.width / canvasWidth))
+      paintCountryside(canvas, this.design, this.cells, camera)
+      if (this.countryside) {
+        stage.releaseTexture?.(this.countryside.image)
+        this.countryside.image = canvas
+      } else {
+        this.countryside = new createjs.Bitmap(canvas)
+        this.countryside.mouseEnabled = false
+        stage.addChildAt(this.countryside, stage.getChildIndex(this.floorInk))
+      }
+      this.outdoorProjection = projection
+    }
+    this.countryside.scaleX = camera.canvasScaleFactorX * canvasWidth / this.countryside.image.width
+    this.countryside.scaleY = camera.canvasScaleFactorY * canvasHeight / this.countryside.image.height
+  }
+
   destroy () {
+    if (this.countryside) {
+      this.surface.webGLStage.releaseTexture?.(this.countryside.image)
+      this.countryside.parent?.removeChild(this.countryside)
+    }
     window.removeEventListener('resize', this.onResize)
     cancelAnimationFrame(this.resizeFrame)
     this.lesson?.destroy()
     this.inspector?.destroy()
-    this.onboarding?.destroy()
     this.dialogue?.destroy()
-    this.task?.remove()
   }
 
   updateDeparture (hero, world, camera) {
@@ -254,8 +296,12 @@ module.exports = class TeachingMapOverlay {
       const state = guard?.teachingGateStatus || 'waiting'
       const open = state === 'open'
       const message = guard?.teachingGateMessage || ''
-      reply.text.visible = reply.box.visible = !!message
-      if (!message || !guard?.pos) continue
+      let visible = !!message && !!guard?.pos
+      if (this.design.exitStyle === 'delivery') {
+        visible = this.dialogue?.ready && showGateBubble(reply, world, message, guard?.teachingGateMessageAt, performance.now()) && visible
+      }
+      reply.text.visible = reply.box.visible = visible
+      if (!visible) continue
       const p = camera.worldToCanvas(guard.pos)
       const width = 238; const height = 58; const left = Math.max(8, Math.min(p.x + 18, camera.canvasWidth - width - 12)); const top = Math.max(12, p.y - Math.max(132, 105 * camera.zoom + 68))
       const lines = message.split('\n').flatMap(part => Array.from(part).reduce((rows, char, i) => { if (!rows.length || (rows[rows.length - 1].length >= 13 && !/[，。！？、；：）]/.test(char))) rows.push(''); rows[rows.length - 1] += char; return rows }, []))

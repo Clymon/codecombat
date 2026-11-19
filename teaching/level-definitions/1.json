@@ -1,93 +1,76 @@
 {
   "index": 1,
-  "revision": 2,
-  "name": "训练营③：拐弯取宝",
-  "description": "从起点出发，先经过符文石板1，再取到上方宝石，最后到右下方的出口。下方近路有尖刺，碰到就失败；墙上的火把只用于照明。",
-  "tip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
-  "size": [
-    48,
-    36
+  "revision": 3,
+  "lessonOrder": 5,
+  "section": 1,
+  "name": "把粮袋推进仓",
+  "knowledge": "移动的方向与步数",
+  "description": "一袋麦子掉在仓门外。绕到袋子左边，向右把它推进仓门。",
+  "quest": "一袋麦子掉在仓门外。绕到袋子左边，向右把它推进仓门。",
+  "tip": "沿上面的小路向左绕，再向下走。站到粮袋左侧后，朝仓门走两格。",
+  "hints": [
+    "沿上面的小路向左绕，再向下走。站到粮袋左侧后，朝仓门走两格。"
   ],
-  "start": [
-    12,
-    12
-  ],
-  "corridors": [
-    [
-      12,
-      12,
-      12,
-      24
-    ],
-    [
-      12,
+  "starter": "# 一袋麦子掉在仓门外。绕到袋子左边，向右把它推进仓门。\n",
+  "terrain": "outdoor",
+  "exitStyle": "river",
+  "river": {
+    "mode": "sack",
+    "sack": [
       24,
-      36,
-      24
+      12
     ],
-    [
-      36,
-      24,
-      36,
-      0
-    ],
-    [
-      12,
-      12,
-      40,
+    "store": [
+      48,
       12
     ]
+  },
+  "size": [
+    60,
+    40
   ],
-  "checkpoints": [
-    [
-      12,
-      24
-    ]
+  "start": [
+    24,
+    24
   ],
   "exit": [
     36,
     12
   ],
-  "exitMarker": {
-    "x": 36,
-    "y": 3,
-    "direction": "↓"
-  },
-  "hazards": [
+  "corridors": [
+    [
+      12,
+      24,
+      24,
+      24
+    ],
+    [
+      12,
+      12,
+      12,
+      24
+    ],
+    [
+      12,
+      12,
+      48,
+      12
+    ],
     [
       24,
-      12
-    ]
-  ],
-  "gems": [
-    [
-      36,
+      12,
+      24,
       24
     ]
   ],
-  "torches": [
-    [
-      6,
-      14
-    ],
-    [
-      20,
-      30
-    ],
-    [
-      40,
-      30
-    ]
-  ],
+  "torches": [],
+  "gems": [],
+  "hazards": [],
+  "checkpoints": [],
   "labels": [],
-  "section": 1,
-  "quest": "带回宝石，找到离开地牢的楼梯。石板上有黯淡的符文；近路上的尖刺并没有收回。",
   "inscriptions": [],
-  "exitStyle": "stairs",
-  "exitDirection": [
-    0,
-    -1
-  ],
-  "learningContract": null,
-  "solution": "hero.moveUp()\nhero.moveRight(2)\nhero.moveDown()"
+  "safetyGoalLabel": "沿岸边小路行动",
+  "goalLabel": "把粮袋推进仓门",
+  "solution": "hero.moveLeft()\nhero.moveDown()\nhero.moveRight(2)\n",
+  "learningContract": null
 }

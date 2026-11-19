@@ -215,11 +215,11 @@ for (const status of [401, 404, 409]) {
 
 test('classroom autosave recovery offers cabin return without the legacy copy-and-new-tab blocker', () => {
   const ui = classroom(); let returned = false
-  ui.dom.window.teachingReturnToCabin = () => { returned = true }
+  ui.dom.window.teachingReturnToMap = () => { returned = true }
   try {
     ui.edit('# unsaved code'); ui.requests[0].options.error({ status: 404 })
     const link = ui.dom.window.document.querySelector('[data-teaching-save-recover]')
-    assert.equal(link.textContent, '回小屋'); assert.equal(link.target, '')
+    assert.equal(link.textContent, '回地图'); assert.equal(link.target, '')
     link.click(); assert.equal(returned, true)
     assert.doesNotMatch(ui.dom.window.document.body.textContent, /新标签页/)
   } finally { ui.close() }
@@ -229,7 +229,7 @@ test('classroom victory failure and a still-pending save both allow cabin return
   for (const pending of [false, true]) {
     const dom = new JSDOM('<body><p class="local-save-notice"></p><button id="continue-button"></button></body>')
     let returned = false
-    const sandbox = { module: { exports: {} }, window: { teachingReturnToCabin: () => { returned = true } }, require: name => name === 'lib/TeachingSaveStatus' ? require('../../app/lib/TeachingSaveStatus') : class {}, fetch: async () => pending ? new Promise(() => {}) : { ok: false, status: 404, json: async () => ({}) } }
+    const sandbox = { module: { exports: {} }, window: { teachingReturnToMap: () => { returned = true } }, require: name => name === 'lib/TeachingSaveStatus' ? require('../../app/lib/TeachingSaveStatus') : class {}, fetch: async () => pending ? new Promise(() => {}) : { ok: false, status: 404, json: async () => ({}) } }
     vm.runInNewContext(fs.readFileSync(path.join(root, 'app/views/play/level/modal/HeroVictoryModal.js'), 'utf8'), sandbox)
     const view = Object.create(sandbox.module.exports.prototype)
     view.session = new Backbone.Model({ code: {}, state: {} }); view.session.id = 'gone'
@@ -237,27 +237,46 @@ test('classroom victory failure and a still-pending save both allow cabin return
     const $ = require('jquery')(dom.window); view.$ = selector => $(dom.window.document.body).find(selector)
     try {
       const preparing = view.prepareTeachingContinuation()
-      if (pending) view.$('[data-cabin-return]').trigger('click')
-      else { await preparing; assert.equal(view.$('#continue-button').text(), '回小屋'); await view.continueTeaching() }
+      if (pending) view.$('[data-map-return]').trigger('click')
+      else { await preparing; assert.equal(view.$('#continue-button').text(), '回地图'); await view.continueTeaching() }
       assert.equal(returned, true)
     } finally { dom.window.close() }
   }
 })
 
-test('whole free levels return to the cabin, while scenes and teacher pauses retain their continuation', async () => {
-  for (const [kind, paused, expected] of [['level', false, 'cabin'], ['finished', false, 'cabin'], ['waiting', false, 'cabin'], ['scene', false, 'scene'], ['waiting', true, 'waiting']]) {
+test('free play continues to the server-selected level or scene and offers the map separately', async () => {
+  for (const kind of ['level', 'scene', 'waiting', 'finished', 'classroom']) {
     const dom = new JSDOM('<body><p class="local-save-notice"></p><button id="continue-button"></button></body>')
-    let returned = false
-    const sandbox = { module: { exports: {} }, window: { teachingClassroomPaused: paused, teachingReturnToCabin: () => { returned = true } }, require: name => name === 'lib/TeachingSaveStatus' ? require('../../app/lib/TeachingSaveStatus') : class {}, fetch: async () => ({ ok: true, json: async () => ({ kind, label: '继续', message: '状态' }) }) }
+    let returned = false; let destination; const posts = []
+    const url = kind === 'classroom' ? '/teaching/free?completed=local-python-34' : '/play/level/local-python-05?codeLanguage=python'
+    const sandbox = {
+      module: { exports: {} },
+      URLSearchParams,
+      window: { teachingReturnToMap: () => { returned = true }, location: { assign: value => { destination = value } } },
+      require: name => name === 'lib/TeachingSaveStatus' ? require('../../app/lib/TeachingSaveStatus') : class {},
+      fetch: async (endpoint, options) => {
+        if (options?.method === 'POST') posts.push([endpoint, options.body.get('sessionId'), options.body.get('formToken')])
+        return { ok: true, json: async () => options?.method === 'POST' ? { url } : { kind, label: '继续', message: '状态', formToken: 'token' } }
+      },
+    }
     vm.runInNewContext(fs.readFileSync(path.join(root, 'app/views/play/level/modal/HeroVictoryModal.js'), 'utf8'), sandbox)
     const view = Object.create(sandbox.module.exports.prototype)
     view.session = new Backbone.Model({ code: {}, state: { complete: true } }); view.session.id = 'saved'
-    view.level = new Backbone.Model({ slug: 'local-python-01' })
+    view.level = new Backbone.Model({ slug: 'local-python-04' })
     const $ = require('jquery')(dom.window); view.$ = selector => $(dom.window.document.body).find(selector)
     try {
       await view.prepareTeachingContinuation()
-      assert.equal(view.teachingNext.kind, expected)
-      if (expected === 'cabin') { await view.continueTeaching(); assert.equal(returned, true) }
+      assert.equal(view.teachingNext.kind, kind === 'finished' ? 'map' : kind)
+      await view.onClickContinue()
+      if (['level', 'scene', 'classroom'].includes(kind)) {
+        assert.equal(destination, url)
+        assert.deepEqual(posts, [['/teaching/continue/local-python-04', 'saved', 'token']])
+        assert.equal(returned, false)
+      } else if (kind === 'waiting') {
+        assert.equal(posts.length, 0)
+        view.$('[data-map-return]').trigger('click')
+        assert.equal(returned, true)
+      } else assert.equal(returned, true)
     } finally { dom.window.close() }
   }
 })

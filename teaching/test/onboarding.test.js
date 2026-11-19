@@ -75,8 +75,8 @@ test('guide waits for entry, pauses playback, skips/reopens, never runs code and
   assert.equal(sessionStorage.getItem(view.seenKey), 'seen')
   assert.deepEqual(active, [true, false])
   assert.ok(!published.includes('tome:manual-cast'), 'guide never executes student code')
-  view.toggle.click(); assert.equal(view.active, true)
-  mediator.publish('tome:manual-cast', { realTime: false }); assert.equal(view.active, false)
+  view.toggle.click(); assert.equal(view.active, true); assert.equal(view.manual, true)
+  mediator.publish('tome:manual-cast', { realTime: false }); assert.equal(view.active, false); assert.equal(view.manual, false)
   const seenKey = view.seenKey
   view.destroy(); assert.equal(events.size, 0); assert.equal(root.querySelector('.deepseek-guide'), null)
   const again = new Guide(root, design, surface, task)
@@ -123,11 +123,11 @@ test('legacy seen guides prevent an extra full tour after upgrading', () => {
   assert.equal(new GuideMemory({ index: 7, start: [12, 12] }, storage).automaticSteps().length, 0, 'migrated history survives a new tab without legacy session storage')
 })
 
-test('tutorial instructions start collapsed and remain available on demand', () => withUI(() => {
+test('tutorial content keeps the task title and remains available inside help', () => withUI(() => {
   const { attachGuide } = require('../tutorial-guide')
   const task = document.getElementById('teaching-task')
   attachGuide(task, { tutorial: { title: '打破木门', steps: [{ text: '攻击木门', code: 'hero.attack("木门")', observe: '木门掉血', evidence: { kind: 'dead', id: 'door' } }] } })
   assert.equal(task.open, false)
-  assert.match(task.querySelector('summary').textContent, /点击查看/)
+  assert.equal(task.querySelector('summary').textContent, '任务日志')
   task.open = true; assert.match(task.textContent, /hero.attack/)
 }))

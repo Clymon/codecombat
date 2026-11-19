@@ -830,7 +830,6 @@ footer a {
 .map-roads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #18251c)}
 .map-road{fill:none;stroke:#e0d1a4;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
 .map-road.walked{stroke:#91ffd1;stroke-width:5;opacity:1}.map-road.available-road{stroke:#ffe49a;stroke-width:5;opacity:1}
-.map-road.branch-road{stroke-dasharray:5 7;stroke-width:3}
 .map-region-label{position:absolute;transform:translate(-50%,-50%);text-align:center;color:#fff1d4;background:#182820e8;border:1px solid #c8b27b;padding:7px 12px;border-radius:6px;text-decoration:none;box-shadow:0 3px 12px #0005;white-space:nowrap;z-index:1}
 .map-region-label strong{font-size:16px;display:block}.map-region-label small{font-size:11px;display:block;color:#d9ccac;margin-top:3px}
 .map-node{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;display:grid;place-items:center;color:#f8e5bc;text-decoration:none;z-index:2;outline-offset:5px}
@@ -838,7 +837,6 @@ footer a {
 .map-node.completed .node-disc{background:linear-gradient(#3c8067,#184d3b);border-color:#b1ffdc;color:#dcffe9;font-size:14px}
 .node-completion{position:absolute;right:-4px;top:-5px;width:18px;line-height:18px;text-align:center;border-radius:50%;background:#b1ffdc;color:#174a36;font-size:12px;font-weight:bold}
 .map-node.locked .node-disc{background:linear-gradient(#555a50,#383e37);border-color:#a8af98;color:#d6d6c5}
-.map-node.side-node .node-disc{border-radius:9px;border-style:dashed}
 .map-node.is-selected .node-disc,.map-node:hover .node-disc,.map-node:focus-visible .node-disc{outline:3px solid #fff2bb;outline-offset:3px;box-shadow:0 0 20px #fff1b69c}
 .map-node.is-selected,.map-node:hover,.map-node:focus-visible{z-index:4}
 .node-guide{position:absolute;right:-4px;bottom:-5px;background:#435f80;color:#fff2cc;border:1px solid #e0c38a;font-size:10px;line-height:18px;width:18px;text-align:center;border-radius:50%}
@@ -922,3 +920,11 @@ footer a {
 @media(prefers-reduced-motion:reduce){.world-campaign .world-ambience *,.world-campaign .map-traveler,.world-campaign .next-node:after{animation:none!important}.map-idle .next-node:after{display:none}}
 /* The map is a cabin tool, not another student homepage. */
 .cabin-map-embedded .masthead,.cabin-map-embedded footer,.cabin-map-embedded .party-roster,.cabin-map-embedded .scenes,.cabin-map-embedded .skip{display:none}.cabin-map-embedded .world-campaign{max-width:none;padding:14px}.cabin-map-embedded .world-heading{margin-bottom:12px}.cabin-map-embedded .world-heading h1{font-size:24px}.cabin-map-embedded .map-viewport{max-height:60vh}.cabin-map-embedded .world-heading p:not(.eyebrow){display:none}
+
+/* Classroom guidance is independent of the player's completion marker. */
+.world-campaign [hidden]{display:none!important}
+.map-node.class-task .node-disc{outline:3px solid #ffe394;box-shadow:0 0 13px 4px #ffd171b0}
+.node-task-tag,.map-task-label{background:#ffe394;color:#38240d;border-radius:5px;padding:1px 5px;font-weight:750;white-space:nowrap;font-size:12px}
+.map-node .node-task-tag{position:absolute;bottom:95%;left:50%;transform:translateX(-50%);pointer-events:none}
+.trial-nav a.class-task{outline:2px solid #d39d41}
+.world-map .legend-class-task{background:#ffe394;border:1px solid #8a5720}

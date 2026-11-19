@@ -35,7 +35,7 @@ function drawDungeonDevices (g, d, hero, world, camera, foreground) {
     g.setStrokeStyle(2).beginStroke('#d87865').moveTo(p.x, p.y).lineTo(end.x, end.y).endStroke()
     for (let i = 0; i < 3; i++) g.setStrokeStyle(2).beginStroke('#d87865').moveTo(end.x - (10 - i * 3) * camera.zoom, end.y + i * 4).lineTo(end.x + (10 - i * 3) * camera.zoom, end.y + i * 4).endStroke()
   }
-  if (d.exitStyle === 'post') return
+  if (d.exitStyle === 'post' || d.exitStyle === 'delivery') return
   const p = point(d.exit); const ready = !!hero?.teachingExitReady; const age = world.age || 0
   const pose = exitPose(d, hero?.teachingExitStartedAt, age)
   const opening = ready ? Math.min(1, Math.max(0, (age - (hero?.teachingExitOpenedAt ?? age)) / 0.7)) : 0

@@ -65,13 +65,6 @@ test('a stopped and restarted HTTP server restores code, accepted passes and cur
   let server = await start(dir)
   try {
     const student = await login(server, '99881602')
-    // Establish prerequisite history only in this isolated fixture; all tested changes use HTTP.
-    const old = process.env.TEACHING_STATE_DIR
-    process.env.TEACHING_STATE_DIR = dir
-    try { require('./progress-fixture.cjs')('99881602', 'local-python-09') } finally {
-      if (old === undefined) delete process.env.TEACHING_STATE_DIR; else process.env.TEACHING_STATE_DIR = old
-    }
-    assert.equal((await student.post('/teaching/teacher/release', { slug: 'local-python-09', open: 'true' })).status, 303)
     const initial = await (await student.get('/db/level/local-python-09/session')).json()
     const code = 'if hero.pathOpen("right"):\n    hero.moveRight()'
     const savedResponse = await student.save(initial._id, victory(code))

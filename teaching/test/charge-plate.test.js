@@ -36,8 +36,8 @@ test('fresh simulations reset all plates and time steps do not affect charging',
   assert.equal(whole.tick(1).plates[0].elapsed, split.tick(1).plates[0].elapsed)
   assert.equal(setup().tick(0).lit, 0)
 })
-test('four tile corridor provides three distinct one-second plates without syntax requirements', () => {
-  const level = require('../levels/local-python-02.json'); const d = level.teachingMap
+test('river lanterns provide three distinct one-second plates without syntax requirements', () => {
+  const level = require('../levels/local-python-03.json'); const d = level.teachingMap
   assert.deepEqual(d.chargePlates.map(p => p.at), [[24, 12], [36, 12], [48, 12]])
   assert.ok(d.chargePlates.every(p => p.seconds === 1)); assert.ok(d.apis.includes('wait')); assert.equal(d.learningContract, null)
   assert.ok(level.goals.some(g => g.id === 'charge-plate')); assert.ok(!level.goals.some(g => g.id === 'collect-parcels'))

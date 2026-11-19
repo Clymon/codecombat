@@ -5,7 +5,6 @@
   "lessonOrder": 13.1,
   "revision": 1,
   "prototype": false,
-  "hiddenByDefault": true,
   "checkpoints": [],
   "gems": [],
   "hazards": [],
@@ -18,7 +17,7 @@
     0
   ],
   "maxActions": 90,
-  "tip": "展开“教学引导”，按步骤写代码并运行。也可以收起引导自己尝试。",
+  "tip": "点地图上的黄色灯泡，查看下一步提示。",
   "size": [
     72,
     60

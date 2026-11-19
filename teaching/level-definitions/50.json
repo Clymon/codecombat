@@ -1,0 +1,296 @@
+{
+  "index": 50,
+  "section": 2,
+  "revision": 1,
+  "lessonOrder": 8.05,
+  "name": "给两座炉子分燃料",
+  "description": "村里的两座炉子要开工了。领出补给箱里的全部燃料，尽量平分给西炉和东炉。多出的一块给东炉。第一车有 6 块，第二车有 9 块。两车沿同一条路送，用同一份程序分配。",
+  "tip": "先算西炉能分到几整块。把西炉的份额从总数里扣掉，剩下的全给东炉。",
+  "size": [
+    72,
+    40
+  ],
+  "start": [
+    36,
+    12
+  ],
+  "corridors": [
+    [
+      21,
+      12,
+      53,
+      12
+    ],
+    [
+      24,
+      12,
+      24,
+      24
+    ],
+    [
+      36,
+      12,
+      36,
+      24
+    ],
+    [
+      48,
+      12,
+      48,
+      24
+    ]
+  ],
+  "checkpoints": [],
+  "exit": [
+    48,
+    12
+  ],
+  "hazards": [],
+  "gems": [],
+  "torches": [
+    [
+      6,
+      24
+    ]
+  ],
+  "labels": [],
+  "knowledge": "整除与余量：平分整块燃料",
+  "allowCodeChanges": false,
+  "starter": "# 站在两座炉子中间，先领取燃料。\ntotal = hero.take(\"补给箱\")\n",
+  "scenarios": [
+    {
+      "title": "燃料车送来 6 块",
+      "size": [
+        72,
+        40
+      ],
+      "start": [
+        36,
+        12
+      ],
+      "exit": [
+        48,
+        12
+      ],
+      "corridors": [
+        [
+          21,
+          12,
+          53,
+          12
+        ],
+        [
+          24,
+          12,
+          24,
+          24
+        ],
+        [
+          36,
+          12,
+          36,
+          24
+        ],
+        [
+          48,
+          12,
+          48,
+          24
+        ]
+      ],
+      "checkpoints": [],
+      "gems": [],
+      "hazards": [],
+      "gates": [],
+      "torches": [
+        [
+          17,
+          30
+        ],
+        [
+          55,
+          30
+        ]
+      ],
+      "labels": [],
+      "inscriptions": [],
+      "exitStyle": "portal",
+      "inventory": {
+        "item": "燃料",
+        "unit": "块",
+        "supply": {
+          "name": "补给箱",
+          "at": [
+            36,
+            24
+          ],
+          "approach": [
+            36,
+            12
+          ],
+          "count": 6
+        },
+        "receivers": [
+          {
+            "name": "西炉",
+            "at": [
+              24,
+              24
+            ],
+            "approach": [
+              24,
+              12
+            ],
+            "amount": 3,
+            "kind": "furnace"
+          },
+          {
+            "name": "东炉",
+            "at": [
+              48,
+              24
+            ],
+            "approach": [
+              48,
+              12
+            ],
+            "amount": 3,
+            "kind": "furnace"
+          }
+        ]
+      },
+      "solution": "total = hero.take(\"补给箱\")\nwest = total // 2\nhero.moveLeft()\nhero.give(\"西炉\", west)\nhero.moveRight(2)\nhero.give(\"东炉\", total - west)\n",
+      "singleStep": false,
+      "learningContract": null
+    },
+    {
+      "title": "燃料车送来 9 块",
+      "size": [
+        72,
+        40
+      ],
+      "start": [
+        36,
+        12
+      ],
+      "exit": [
+        48,
+        12
+      ],
+      "corridors": [
+        [
+          21,
+          12,
+          53,
+          12
+        ],
+        [
+          24,
+          12,
+          24,
+          24
+        ],
+        [
+          36,
+          12,
+          36,
+          24
+        ],
+        [
+          48,
+          12,
+          48,
+          24
+        ]
+      ],
+      "checkpoints": [],
+      "gems": [],
+      "hazards": [],
+      "gates": [],
+      "torches": [
+        [
+          17,
+          30
+        ],
+        [
+          55,
+          30
+        ]
+      ],
+      "labels": [],
+      "inscriptions": [],
+      "exitStyle": "portal",
+      "inventory": {
+        "item": "燃料",
+        "unit": "块",
+        "supply": {
+          "name": "补给箱",
+          "at": [
+            36,
+            24
+          ],
+          "approach": [
+            36,
+            12
+          ],
+          "count": 9
+        },
+        "receivers": [
+          {
+            "name": "西炉",
+            "at": [
+              24,
+              24
+            ],
+            "approach": [
+              24,
+              12
+            ],
+            "amount": 4,
+            "kind": "furnace"
+          },
+          {
+            "name": "东炉",
+            "at": [
+              48,
+              24
+            ],
+            "approach": [
+              48,
+              12
+            ],
+            "amount": 5,
+            "kind": "furnace"
+          }
+        ]
+      },
+      "solution": "total = hero.take(\"补给箱\")\nwest = total // 2\nhero.moveLeft()\nhero.give(\"西炉\", west)\nhero.moveRight(2)\nhero.give(\"东炉\", total - west)\n",
+      "singleStep": false,
+      "learningContract": null
+    }
+  ],
+  "hints": [
+    "两座炉子各分一半。燃料不能拆开，多出的一块给东炉。",
+    "西炉收 total // 2 块，东炉收箱里剩下的全部。"
+  ],
+  "quest": "村里的两座炉子要开工了。领出补给箱里的全部燃料，尽量平分给西炉和东炉。多出的一块给东炉。",
+  "inscriptions": [],
+  "exitStyle": "portal",
+  "exitDirection": [
+    1,
+    0
+  ],
+  "visualTask": true,
+  "apis": [
+    "take",
+    "give"
+  ],
+  "powerCircuit": false,
+  "learningContract": null,
+  "singleStep": false,
+  "maxActions": 240,
+  "introBrief": [
+    "给两座炉子分燃料",
+    "村里的两座炉子要开工了。领出补给箱里的全部燃料，尽量平分给西炉和东炉。多出的一块给东炉。"
+  ]
+}

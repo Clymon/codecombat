@@ -3694,7 +3694,9 @@
     ],
     "slug": "local-python-19"
   },
-  "victory": {},
+  "victory": {
+    "body": "信标亮在脚下时就该停了。把位置检查放在每轮开头，路再长也不用先猜步数。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

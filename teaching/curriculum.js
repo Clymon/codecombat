@@ -1,8 +1,8 @@
 // Pedagogical position is independent of stable level IDs and publication state.
 const chapters = [
-  { title: '门岗与宝藏', knowledge: '顺序执行 · 输出 · 参数 · 攻击', mark: 'Ⅰ' },
-  { title: '岔路与选择', knowledge: '变量 · 运算 · 条件判断', mark: 'Ⅱ' },
-  { title: '机关长廊', knowledge: 'for · range · 重复动作组', mark: 'Ⅲ' },
+  { title: '村口与补给站', knowledge: '顺序执行 · 发言 · 变量', mark: 'Ⅰ' },
+  { title: '物资分配与岔路', knowledge: '减法 · 整除 · 条件判断', mark: 'Ⅱ' },
+  { title: '河湾与机关长廊', knowledge: 'for · range · 重复动作组', mark: 'Ⅲ' },
   { title: '寻找信标', knowledge: 'while · 停止条件 · 守营', mark: 'Ⅳ' },
   { title: '互动样关', knowledge: '备选场景 · 教师按需试用', mark: '试玩', prototype: true },
 ]

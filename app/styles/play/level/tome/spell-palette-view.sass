@@ -19,6 +19,35 @@
     .rtl-right-aligned
       text-align: right
 
+  .dispatch-commands
+    display: flex
+    flex-wrap: wrap
+    gap: 0 6px
+
+  .first-letter-command
+    display: inline-flex
+    align-items: center
+    flex-wrap: wrap
+    gap: 0.5em
+    max-width: 100%
+    margin: 4px 0
+    padding: 5px 10px
+    background: #362919
+    border: 1px solid #c7a569
+    border-radius: 4px
+    color: #fff2cf
+    font-size: 14px
+    line-height: 1.4
+
+    code
+      background: transparent
+      padding: 0
+      color: #ffda86
+
+    &:hover, &:focus
+      background: #554029
+      outline: 2px solid #ffda86
+
   .properties-scroll-container
     overflow-y: scroll
 

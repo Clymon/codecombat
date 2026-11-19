@@ -42,6 +42,9 @@ if view.showCoco
 
   if view.isTeachingLevel
     p.village-load-status(role="status") 正在准备地图与角色…
+    .village-load-actions(hidden)
+      a.village-load-action.btn.btn-primary
+      a(href="/teaching/free") 回地图
 
   .could-not-load
     span(data-i18n="loading_error.could_not_load")

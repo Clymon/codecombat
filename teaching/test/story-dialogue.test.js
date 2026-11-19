@@ -32,7 +32,7 @@ test('each scene remembers seen lines across reruns/reloads, and different scene
 test('all 33 levels have short character lines; they never become code speech', () => {
   for (let index = 1; index <= 33; index++) {
     const line = storyLine({ index }, 'entry', null)
-    assert.equal(line.source, 'story'); assert.equal(line.speaker, 'hero')
+    assert.equal(line.source, 'story'); assert.equal(line.speaker, index === 4 ? 'guard' : 'hero')
     assert.ok(line.text.length < 65); assert.ok(!line.text.includes('undefined'))
     assert.ok(storyLine({ index }, 'complete', 5).text)
   }
@@ -85,12 +85,32 @@ test('entry waits behind onboarding, auto-closes, and never returns when running
   assert.equal(view.shell.hidden, true)
   view.setGuideActive(false)
   assert.equal(view.mode, 'story'); assert.equal(view.currentEntry.kind, 'entry')
-  assert.equal(view.shell.querySelector('.vn-role').textContent, '随行碎碎念')
+  assert.equal(view.shell.querySelector('.vn-role').textContent, '村口值守')
   const dismiss = [...timers.values()].find(t => t.delay >= 5000)
   assert.ok(dismiss); dismiss.fn(); assert.equal(view.shell.hidden, true)
   events.get('tome:manual-cast')(); view.showEntry(); assert.equal(view.shell.hidden, true)
   view.destroy(); assert.equal(events.size, 0); assert.equal(timers.has(view.entryTimer), false); assert.equal(timers.has(view.dismissTimer), false)
 }))
+
+test('a simultaneous reply waits for reading, and rerunning discards pending dialogue', () => ui(({ view, events, timers }) => {
+  const guard = { id: 'Post Guard', teachingGateMessage: '听见了，我来开门！', teachingGateMessageAt: 2 }
+  events.get('level:loading-view-unveiled')()
+  view.design.gates = [{ id: guard.id, approach: [24, 12] }]
+  const hero = { teachingSpeechLog: JSON.stringify([{ x: 24, y: 12, text: '粮车到了', time: 2 }]) }
+  const world = { age: 2, getThangByID: () => guard }
+  view.update(hero, world)
+  assert.equal(view.line.textContent, '粮车到了')
+  assert.equal(view.next.textContent, '下一句')
+  const reading = timers.get(view.dismissTimer)
+  assert.ok(reading.delay >= 3000)
+  reading.fn()
+  assert.equal(view.line.textContent, guard.teachingGateMessage)
+  guard.teachingGateMessageAt = 3; guard.teachingGateMessage = '进村吧！'; world.age = 3
+  view.update(hero, world)
+  events.get('tome:manual-cast')()
+  assert.equal(view.shell.hidden, true)
+  assert.deepEqual(view.pendingLines, [])
+}, { autoEntry: false }))
 
 test('repeated wall contact and identical-code reruns are quiet; first completion speaks once', () => ui(({ view, events, frame }) => {
   events.get('level:loading-view-unveiled')(); events.get('tome:manual-cast')()
@@ -111,7 +131,7 @@ test('scrubbing and rewinding do not replay chatter, close dismisses without sup
   assert.equal(view.currentEntry.kind, 'complete')
   frame(1); assert.equal(view.shell.hidden, true)
   frame(5, { completedAt: 5 }); assert.equal(view.shell.hidden, true)
-  view.toggle.click(); assert.match(view.line.textContent, /稳稳停住/)
+  view.toggle.click(); assert.match(view.line.textContent, /飞起来了/)
   view.closeButton.click(); frame(6, { hurtAt: 6 }); assert.equal(view.shell.hidden, true)
 }))
 
@@ -141,3 +161,52 @@ test('quiet entry does not chain dialogue after a guide, but gameplay reactions 
   events.get('tome:manual-cast')(); frame(0); frame(2, { issue: '前面是石墙', issueAt: 2 })
   assert.equal(view.currentEntry.kind, 'wall')
 }, { autoEntry: false }))
+
+test('the north gate displays each reply once, even after a rewind or a new simulation', () => {
+  const { showGateBubble } = require('../gate-view')
+  const reply = { shownMessages: new Set() }
+  const world = { age: 1 }
+  const show = (text, now) => showGateBubble(reply, world, text, 1, now)
+  assert.equal(show('门外是什么车？', 100), true)
+  assert.equal(show('门外是什么车？', 3000), true)
+  assert.equal(show('门外是什么车？', 5000), false)
+  assert.equal(show('没听清。', 5100), true)
+  assert.equal(show('听见了，我来开门！', 5300), true)
+  world.age = 0; assert.equal(show('', 5400), false)
+  world.age = 1; assert.equal(show('门外是什么车？', 5500), false)
+  assert.equal(showGateBubble(reply, { age: 2 }, '听见了，我来开门！', 1, 5600), false)
+})
+
+test('north gate keeps both student prints and the guard reply in history without a second popup', () => ui(({ view, events }) => {
+  events.get('level:loading-view-unveiled')()
+  view.design.exitStyle = 'delivery'
+  view.design.gates = [{ id: 'Post Guard', approach: [24, 12] }]
+  const guard = { id: 'Post Guard', teachingGateMessage: '听见了，我来开门！', teachingGateMessageAt: 2 }
+  const hero = { teachingSpeechLog: JSON.stringify([1, 2].map(time => ({ x: 24, y: 12, text: '粮车到了', time }))) }
+  view.update(hero, { age: 2, getThangByID: () => guard })
+  assert.equal(view.shell.hidden, true)
+  assert.equal(view.history.filter(line => line.speaker === 'hero').length, 2)
+  assert.equal(view.history.filter(line => line.text === guard.teachingGateMessage).length, 1)
+}, { autoEntry: false }))
+
+test('an outdoor trail edge and an indoor wall give different reactions to the same physics contact', () => {
+  const outdoor = { terrain: 'outdoor' }
+  for (const frame of [{ wallAt: 1 }, { issue: '前面是石墙', issueAt: 1 }]) {
+    assert.deepEqual(storyEvents(outdoor, hero(frame), [], 0), [])
+    const [line] = storyEvents(outdoor, hero(frame), [], 1)
+    assert.equal(line.kind, 'offTrail')
+    assert.match(line.text, /土路/)
+    assert.doesNotMatch(line.label + line.text, /墙|碰壁/)
+    assert.equal(storyEvents({}, hero(frame), [], 1)[0].kind, 'wall')
+  }
+  assert.equal(storyEvents(outdoor, hero({ wallAt: 1, issueAt: 1, issue: '碰到尖刺了' }), [], 1)[0].kind, 'spikes')
+})
+
+test('stepping off the trail interrupts the outdoor introduction and reruns stay quiet', () => ui(({ view, events, frame }) => {
+  view.design.terrain = 'outdoor'
+  events.get('level:loading-view-unveiled')(); view.showEntry()
+  frame(1, { wallAt: 1 })
+  assert.equal(view.currentEntry.kind, 'offTrail')
+  events.get('tome:manual-cast')(); frame(0); frame(1, { wallAt: 1 })
+  assert.equal(view.shell.hidden, true)
+}))

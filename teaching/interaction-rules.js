@@ -3,6 +3,27 @@ function atItemApproach (position, object) {
   return !!(position && object?.approach && object?.at) && Math.hypot(position.x - object.approach[0], position.y - object.approach[1]) < 1.1 && Math.hypot(position.x - object.at[0], position.y - object.at[1]) <= 12.5
 }
 module.exports = {
+  // Unloading starts at the frame the board locks. Rendering and goal evaluation
+  // use the same clock, including when the hero's program has already ended.
+  dockDelivery (plate, age) {
+    const elapsed = plate?.complete && Number.isFinite(plate.completedAt) ? Math.max(0, age - plate.completedAt) : 0
+    const progress = (start, duration) => Math.max(0, Math.min(1, (elapsed - start) / duration))
+    const crossing = progress(0, 1.0)
+    const ontoQuay = progress(1.0, 0.55)
+    const lowerSack = progress(1.55, 0.4)
+    return { crossing, ontoQuay, lowerSack, delivered: elapsed >= 1.95 }
+  },
+  lampHint (state) {
+    if (!state?.plates?.length) return '先运行左边的两行，看看第一盏灯。'
+    if (state.complete) return '三盏灯都亮了。再往右走到缆桩，送渡船出发。'
+    const index = state.plates.findIndex(plate => !plate.complete)
+    const next = ['第一', '第二', '第三'][index]
+    const plate = state.plates[index]
+    if (plate.interruptedAt >= 0 && !plate.occupied) return next + '盏灯刚亮了一下又暗了。回到它的踏板，等圆环转满一圈。'
+    if (plate.occupied) return '踩住了！圆环转满一圈，这盏灯就亮。'
+    if (state.lit === 1 && state.plates[0].complete) return '第一盏亮了！接着给后两盏各做一次刚才的动作。'
+    return next + '盏还暗着。走到灯下的踏板，用 hero.wait() 停一秒。'
+  },
   query (name, request = {}) {
     if (name === 'pathOpen' && Object.hasOwn(request, 'args') && !['left', 'right', 'up', 'down'].includes(request.args[0])) return { ready: false, status: 'direction', message: '方向请用带引号的 "left"、"right"、"up" 或 "down"。' }
     const detail = {
@@ -91,10 +112,33 @@ module.exports = {
     if (amount !== receiver.amount) return result(false, 'mismatch', `${request.name}需要 ${receiver.amount} ${config.unit}${config.item}，这次交了 ${amount}。请重新计算数量。`)
     return result(true, 'ready', '位置、背包和数量满足，可以交付。')
   },
+  // The door faces the road. The winch is beside the upper end of the barrier.
+  gatehousePose (gate, calledAt, acceptedAt, age) {
+    const doorX = gate.approach[0]
+    const doorY = gate.approach[1] + 8
+    const sinceCall = calledAt > 0 ? age - calledAt : -1
+    const clamp = n => Math.max(0, Math.min(1, n))
+    const door = clamp(sinceCall / 0.24)
+    const emerge = clamp((sinceCall - 0.18) / 0.34)
+    const walkTime = acceptedAt == null ? -1 : age - Math.max(acceptedAt, calledAt + 0.52)
+    const walk = clamp(walkTime / 0.55)
+    const lift = clamp((walkTime - 0.55) / 0.40)
+    return {
+      doorX,
+      doorY,
+      door,
+      lift,
+      visible: emerge,
+      x: doorX + 2 * emerge + (gate.at[0] - 1.6 - doorX - 2) * walk,
+      y: doorY - 2.5 * emerge + (gate.at[1] + 4.8 - doorY + 2.5) * walk,
+      moving: (emerge > 0 && emerge < 1) || (walk > 0 && walk < 1),
+    }
+  },
   gateSpeech (position, gate, walls = []) {
     const result = (canHear, ready, status, message) => ({ canHear, ready, status, message })
     if (!position || !gate?.at || !gate?.approach) return result(false, false, 'missing', '还没有看到守卫的位置。')
-    const dx = gate.at[0] - position.x; const dy = gate.at[1] - position.y
+    const [gx, gy] = gate.barrierAt || gate.at
+    const dx = gx - position.x; const dy = gy - position.y
     const distance = Math.hypot(dx, dy)
     const atPost = Math.hypot(position.x - gate.approach[0], position.y - gate.approach[1]) <= 1
     let canHear = atPost && distance <= 12.5

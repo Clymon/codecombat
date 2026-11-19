@@ -1,7 +1,7 @@
 // Gameplay identity is independent of generated JSON layout and display revisions.
 const crypto = require('crypto')
 const rules = 1 // Change only for an intentional shared gameplay semantic change.
-const presentation = new Set(['revision', 'name', 'title', 'description', 'tip', 'quest', 'starter', 'solution', 'goalLabel', 'safetyGoalLabel', 'checkpointLabels', 'torches', 'labels', 'exitMarker', 'inscriptions', 'hints', 'introBrief', 'knowledge', 'apis', 'visualTask', 'lessonOrder', 'section', 'optional', 'tutorial', 'prototype', 'hiddenByDefault', 'slug', 'scenarioIndex', 'scenarioTitles'])
+const presentation = new Set(['revision', 'name', 'title', 'description', 'tip', 'quest', 'starter', 'solution', 'goalLabel', 'safetyGoalLabel', 'checkpointLabels', 'torches', 'labels', 'exitMarker', 'inscriptions', 'hints', 'introBrief', 'knowledge', 'apis', 'visualTask', 'lessonOrder', 'sideAfter', 'section', 'optional', 'tutorial', 'prototype', 'hiddenByDefault', 'slug', 'scenarioIndex', 'scenarioTitles'])
 function canonical (value) {
   if (Array.isArray(value)) return value.map(canonical)
   if (value && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]))
@@ -77,7 +77,20 @@ function reconcile (session, level, current) {
     session.revisionNotice = '旧记录已按当前相同地图修订建立玩法标识，原通过记录和代码已保留。'
   }
   if (compatible) normalizeLegacyEvidence(session, level.teachingMap)
-  const updated = changed || !previous || compatible || session.mapRevision !== level.teachingMap.revision
+  // This revision replaces the entire cargo assignment. Only retire a draft
+  // already archived from that assignment, never work started on the rescue.
+  const archive = session.revisionHistory?.at(-1)
+  const draft = session.code?.['hero-placeholder']?.plan
+  const cargoDraft = level.slug === 'local-python-06' && level.teachingMap.revision === 4 &&
+    archive?.mapRevision === 3 && !archive.starterRestored && typeof draft === 'string' && draft === archive.code?.['hero-placeholder']?.plan &&
+    /\bhero\.(?:readOrder|loadSack)\s*\(/.test(draft) && !session.teachingComplete
+  if (cargoDraft) {
+    archive.starterRestored = true
+    session.code = {}
+    delete session.codeHash
+    session.revisionNotice = '第六关已换成浅湾救鲸。旧装船代码已保存在历史记录里。'
+  }
+  const updated = cargoDraft || changed || !previous || compatible || session.mapRevision !== level.teachingMap.revision
   const { legacyHash, ...savedIdentity } = current
   session.gameplayIdentity = savedIdentity
   session.mapRevision = level.teachingMap.revision

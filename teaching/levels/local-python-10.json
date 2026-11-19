@@ -2,9 +2,9 @@
   "_id": "facade000000000000000010",
   "original": "facade000000000000000010",
   "slug": "local-python-10",
-  "name": "第2节 · 两条路选一条",
-  "description": "左右两条通道只有一条放行。开放的通道里有宝石和撤离法阵，另一条有守卫拦截。带上宝石，在法阵上停下。两个场景开放方向不同，要让同一份程序都能找到通路。",
-  "loadingTip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
+  "name": "第2节 · 岔路取宝，回营报到",
+  "description": "两边仓门每天只开一扇。宝石在开门的那一侧，走到宝石上就会捡起它。回到岔口后，北侧法阵会把你和宝石送回营地。第二次值班时，开放方向会换。",
+  "loadingTip": "先看守卫挡在哪边，再看法阵的位置。",
   "type": "hero",
   "product": "codecombat",
   "version": {
@@ -1136,6 +1136,50 @@
             "pos": {
               "x": 10,
               "y": 18,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 10-22",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 10,
+              "y": 22,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 10-26",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 10,
+              "y": 26,
               "z": 6
             }
           }
@@ -2750,6 +2794,138 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 34-2",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 34,
+              "y": 2,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 34-6",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 34,
+              "y": 6,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 34-10",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 34,
+              "y": 10,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 34-14",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 34,
+              "y": 14,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 34-18",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 34,
+              "y": 18,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 34-50",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 34,
+              "y": 50,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
       "id": "Masonry 34-54",
       "components": [
         {
@@ -2786,6 +2962,138 @@
             "pos": {
               "x": 34,
               "y": 58,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 38-2",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 38,
+              "y": 2,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 38-6",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 38,
+              "y": 6,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 38-10",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 38,
+              "y": 10,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 38-14",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 38,
+              "y": 14,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 38-18",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 38,
+              "y": 18,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 38-50",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 38,
+              "y": 50,
               "z": 6
             }
           }
@@ -4378,6 +4686,50 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 62-22",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 62,
+              "y": 22,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 62-26",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 62,
+              "y": 26,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
       "id": "Masonry 62-30",
       "components": [
         {
@@ -5326,7 +5678,7 @@
                 "name": "plan",
                 "source": "// Write movement commands here.\n",
                 "languages": {
-                  "python": "# 左路开：向左走；否则：向右走。\n"
+                  "python": "# 从岔口出发，取到宝石后回到这里。\n"
                 },
                 "permissions": {
                   "read": [],
@@ -5877,6 +6229,18 @@
           },
           {
             "x": 10,
+            "y": 22,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 10,
+            "y": 26,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 10,
             "y": 30,
             "halfWidth": 2,
             "halfHeight": 2
@@ -6315,6 +6679,42 @@
           },
           {
             "x": 34,
+            "y": 2,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 34,
+            "y": 6,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 34,
+            "y": 10,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 34,
+            "y": 14,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 34,
+            "y": 18,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 34,
+            "y": 50,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 34,
             "y": 54,
             "halfWidth": 2,
             "halfHeight": 2
@@ -6327,6 +6727,42 @@
           },
           {
             "x": 38,
+            "y": 2,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 38,
+            "y": 6,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 38,
+            "y": 10,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 38,
+            "y": 14,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 38,
+            "y": 18,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 38,
+            "y": 50,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 38,
             "y": 54,
             "halfWidth": 2,
             "halfHeight": 2
@@ -6754,6 +7190,18 @@
           {
             "x": 62,
             "y": 18,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 62,
+            "y": 22,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 62,
+            "y": 26,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -6995,8 +7443,8 @@
         "guard": null,
         "checkpoints": [],
         "exit": [
-          24,
-          24
+          36,
+          36
         ],
         "hazards": [],
         "gates": [
@@ -7021,8 +7469,8 @@
         "requireFinished": true,
         "exitStyle": "portal",
         "exitDirection": [
-          1,
-          0
+          0,
+          1
         ],
         "exitDuration": 1.6,
         "sensor": {
@@ -7063,7 +7511,7 @@
     },
     {
       "id": "reach-exit",
-      "name": "启动法阵并传送",
+      "name": "带宝石抵达北侧法阵",
       "worldEndsAfter": 1
     }
   ],
@@ -7072,7 +7520,7 @@
     "specificArticles": [
       {
         "name": "本关任务",
-        "body": "左右两条通道只有一条放行。开放的通道里有宝石和撤离法阵，另一条有守卫拦截。带上宝石，在法阵上停下。两个场景开放方向不同，要让同一份程序都能找到通路。"
+        "body": "两边仓门每天只开一扇。宝石在开门的那一侧，走到宝石上就会捡起它。回到岔口后，北侧法阵会把你和宝石送回营地。第二次值班时，开放方向会换。"
       }
     ]
   },
@@ -7096,11 +7544,11 @@
   "teachingMap": {
     "index": 10,
     "section": 2,
-    "revision": 4,
+    "revision": 5,
     "lessonOrder": 10,
-    "name": "第2节 · 两条路选一条",
-    "description": "左右两条通道只有一条放行。开放的通道里有宝石和撤离法阵，另一条有守卫拦截。带上宝石，在法阵上停下。两个场景开放方向不同，要让同一份程序都能找到通路。",
-    "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
+    "name": "第2节 · 岔路取宝，回营报到",
+    "description": "两边仓门每天只开一扇。宝石在开门的那一侧，走到宝石上就会捡起它。回到岔口后，北侧法阵会把你和宝石送回营地。第二次值班时，开放方向会换。",
+    "tip": "先看守卫挡在哪边，再看法阵的位置。",
     "size": [
       72,
       60
@@ -7111,28 +7559,27 @@
     ],
     "corridors": [
       [
-        12,
+        18,
         24,
-        60,
+        54,
         24
       ],
       [
         36,
-        0,
+        24,
         36,
-        48
+        42
       ]
     ],
     "checkpoints": [],
     "exit": [
-      24,
-      24
+      36,
+      36
     ],
     "exitMarker": {
       "x": 36,
-      "y": 53,
-      "direction": "",
-      "label": "按牌子选路"
+      "y": 36,
+      "direction": "↑"
     },
     "hazards": [],
     "gems": [
@@ -7148,30 +7595,32 @@
       ]
     ],
     "labels": [],
-    "knowledge": "if / else",
+    "knowledge": "if / else：选路后回到共同路线",
     "apis": [
       "pathOpen"
     ],
-    "starter": "# 左路开：向左走；否则：向右走。\n",
+    "starter": "# 从岔口出发，取到宝石后回到这里。\n",
     "hints": [
-      "点击门岗，可以查看道路查询函数。",
-      "把查询结果用于决定方向；不要连续闯两边。"
+      "先在岔口查一查左边能不能走。",
+      "取到宝石后，沿原路退回岔口。",
+      "不管走的是哪一边，回到岔口后都要向上走。"
     ],
     "visualTask": true,
-    "quest": "岔路口只有一条路开放。观察守卫站在哪一边，让程序根据左边的路况选择通道。",
+    "quest": "从放行的一侧取回宝石，再回到岔口，向上走一格进入法阵。",
     "inscriptions": [],
     "exitStyle": "portal",
     "exitDirection": [
-      1,
-      0
+      0,
+      1
     ],
     "learningContract": null,
     "singleStep": false,
     "maxActions": 240,
     "introBrief": [
-      "两条路选一条",
-      "岔路口只有一条路开放。观察守卫站在哪一边，让程序根据左边的路况选择通道。"
+      "岔路取宝，回营报到",
+      "从放行的一侧取回宝石，再回到岔口，向上走一格进入法阵。"
     ],
+    "goalLabel": "带宝石抵达北侧法阵",
     "title": "左路开放",
     "sensor": {
       "open": {
@@ -7204,7 +7653,9 @@
     ],
     "slug": "local-python-10"
   },
-  "victory": {},
+  "victory": {
+    "body": "取水晶要分左右，撤离走同一条路。用 if / else 选路，两条分支结束后可以接着做同一件事。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

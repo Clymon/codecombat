@@ -9952,7 +9952,6 @@
     "lessonOrder": 19.1,
     "revision": 2,
     "prototype": false,
-    "hiddenByDefault": true,
     "checkpoints": [],
     "gems": [],
     "hazards": [],
@@ -10081,7 +10080,9 @@
     ],
     "slug": "local-python-32"
   },
-  "victory": {},
+  "victory": {
+    "body": "第一眼没看见敌人，稍后却出现了。重新调用查找命令，才会得到此刻的结果。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

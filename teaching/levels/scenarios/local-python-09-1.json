@@ -6328,7 +6328,9 @@
     ],
     "slug": "local-python-09"
   },
-  "victory": {},
+  "victory": {
+    "body": "补给站关门时可以跳过取宝，撤离仍然要做。写在 if 外的动作，两种情况都会执行。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

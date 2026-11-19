@@ -85,6 +85,17 @@
       .tip
         color: #c5d6dd
         font: 400 14px/1.6 system-ui, sans-serif
+    .village-load-actions:not([hidden])
+      display: flex
+      align-items: center
+      gap: 16px
+      margin-top: 18px
+      a
+        color: #fff3d2
+      .village-load-action
+        padding: 9px 16px
+        background: #325e54
+        border: 1px solid #c3a56b
     .village-load-status
       margin: 12px 0 0
       font-size: 13px
@@ -94,6 +105,128 @@
     pointer-events: none
 
 #level-view.local-teaching-level
+  .rescue-inspect-target
+    position: absolute
+    transform: translate(-50%, -50%)
+    color: #ffdf92
+    background: linear-gradient(currentColor,currentColor) left top / 6px 2px, linear-gradient(currentColor,currentColor) left top / 2px 6px, linear-gradient(currentColor,currentColor) right top / 6px 2px, linear-gradient(currentColor,currentColor) right top / 2px 6px, linear-gradient(currentColor,currentColor) left bottom / 6px 2px, linear-gradient(currentColor,currentColor) left bottom / 2px 6px, linear-gradient(currentColor,currentColor) right bottom / 6px 2px, linear-gradient(currentColor,currentColor) right bottom / 2px 6px
+    background-repeat: no-repeat
+    &::after
+      content: attr(data-name)
+      position: absolute
+      bottom: calc(100% + 3px)
+      left: 50%
+      transform: translateX(-50%)
+      white-space: nowrap
+      padding: 2px 6px
+      border-radius: 3px
+      background: #173b4d
+      color: #fff1c6
+      font: bold 13px/1.4 sans-serif
+
+  .map-inspection-glints
+    position: absolute
+    inset: 0
+    z-index: 2
+    overflow: hidden
+    pointer-events: none
+    > .map-prop-glint
+      position: absolute
+      top: 0
+      left: 0
+      &::before, &::after
+        content: ''
+        position: absolute
+      &::before
+        left: -1.5px
+        top: -1.5px
+        width: 3px
+        height: 3px
+        background: #ffdc83
+        box-shadow: 0 0 0 1px rgba(79, 49, 30, .66)
+        transform: rotate(45deg)
+      &::after
+        left: -4.5px
+        top: -4.5px
+        width: 9px
+        height: 9px
+        background: radial-gradient(circle, #fffef0 0 25%, #ffcf63 65%)
+        clip-path: polygon(50% 0, 63% 38%, 100% 50%, 63% 62%, 50% 100%, 37% 62%, 0 50%, 37% 38%)
+        animation: map-prop-shimmer 2.8s linear var(--glint-delay) infinite
+        @media (prefers-reduced-motion: reduce)
+          animation: none
+          opacity: .9
+
+    .rescue-sheen
+      position: absolute
+      top: 0
+      left: 0
+      transform-origin: 0 0
+      &::after
+        content: ''
+        position: absolute
+        background-image: linear-gradient(115deg, transparent 35%, rgba(225, 164, 80, .55) 43%, #fffbe2 49%, white 52%, transparent 64%)
+        background-size: 260% 100%
+        background-repeat: no-repeat
+        animation: rescue-surface-sweep 4.8s linear infinite
+      &[data-surface='envelope']::after
+        inset: -7px auto auto -11px
+        width: 22px
+        height: 14px
+      &[data-surface='perch']::after
+        inset: -1.4px auto auto -14px
+        width: 28px
+        height: 2.8px
+      &[data-surface='window']::after
+        inset: -8px auto auto -8px
+        width: 16px
+        height: 16px
+      &[data-surface='cart-sack']::after
+        inset: -6px auto auto -8px
+        width: 16px
+        height: 12px
+        border-radius: 50%
+      &[data-surface='sack']::after
+        inset: -9px auto auto -12px
+        width: 24px
+        height: 17px
+        border-radius: 52% 48% 38% 33%
+      &[data-surface='treadle']::after
+        inset: -6.4px auto auto -25px
+        width: 50px
+        height: 12.8px
+        border-radius: 50%
+      &[data-surface='bollard']::after
+        inset: -5px auto auto -3.5px
+        width: 7px
+        height: 10px
+      &[data-surface='sonar']::after
+        left: -6.5px
+        top: -6.1px
+        width: 13.5px
+        height: 12.5px
+        border-radius: 50%
+      &[data-surface='hook']::after
+        left: -1.2px
+        top: -3.4px
+        width: 7.9px
+        height: 7.9px
+        clip-path: polygon(0 0, 29% 0, 29% 64%, 89% 40%, 100% 68%, 18% 100%, 0 92%)
+        animation-delay: -3.2s
+      &[data-surface='net']::after
+        left: -4.5px
+        top: -3.8px
+        width: 9px
+        height: 7.6px
+        border-radius: 50%
+        mask-image: radial-gradient(ellipse closest-side, transparent 43%, black 53%)
+        animation-delay: -1.6s
+      @media (prefers-reduced-motion: reduce)
+        &::after
+          animation: none
+          background-position: 50% 50%
+          opacity: .52
+
   img.item-image[src*="deepseek"]
     filter: none !important
     -webkit-filter: none !important
@@ -412,3 +545,27 @@ body.deepseek-guiding .spell-palette-popover
             .bar
               height: 10px
               background: linear-gradient(#eb6572, #b91e36)
+
+
+@keyframes map-prop-shimmer
+  0%
+    opacity: 0
+    transform: translate(-4px, 2px) rotate(-20deg)
+  12%
+    opacity: 1
+  23%
+    opacity: .85
+  32%, 100%
+    opacity: 0
+    transform: translate(4px, -2px) rotate(20deg)
+
+
+@keyframes rescue-surface-sweep
+  0%
+    opacity: 0
+    background-position: 100% 50%
+  5%, 16%
+    opacity: 1
+  21%, 100%
+    opacity: 0
+    background-position: 0% 50%

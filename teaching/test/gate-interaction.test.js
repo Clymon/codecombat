@@ -77,7 +77,7 @@ test('guard inspection follows displayed replay frames rather than a later opene
   assert.match(rewound.cards.find(c => c.name === 'say').status, /正确口令/)
   actor.teachingGateStatus = 'opening'
   assert.equal(info(d, hero, actor).ready, false)
-  assert.match(info(d, hero, actor).text, /正在/)
+  assert.match(info(d, hero, actor).text, /等一下.*让路/)
 })
 
 test('map help uses native level wall geometry when the displayed design has no walls', () => {
@@ -93,8 +93,8 @@ test('map help uses native level wall geometry when the displayed design has no 
     view = new (require('../map-inspector-view'))(document.querySelector('#level-view'), { ...design, walls: undefined }, surface)
     const hero = { pos: { x: 24, y: 12 } }; const world = { getThangByID: () => ({ pos: { x: 36, y: 12 }, teachingGateStatus: 'waiting' }) }
     const before = JSON.stringify(hero); const ink = new Proxy({}, { get: () => () => ink })
-    view.update(hero, world, ink); view.open('gate-Post')
-    assert.match(view.panel.querySelector('.mi-status').textContent, /隔.*墙/)
+    view.update(hero, world, ink); view.openContext({ kind: 'object', objectId: 'gate-Post' })
+    assert.match(require('../map-inspection').describeObject(view.contextObject(), view.design, hero, world).cards[0].status, /隔.*墙/)
     assert.equal(JSON.stringify(hero), before)
   } finally {
     view?.destroy()

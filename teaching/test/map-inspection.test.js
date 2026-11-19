@@ -19,12 +19,12 @@ test('global help is limited to this level and passive items do not invent comma
   const global = describeObject(mapObjects(d, hero, world)[0], d, hero, world)
   assert.ok(global.cards.some(c => c.code.includes('pathOpen(') && !c.code.includes('hero.pathOpen')))
   assert.ok(!global.cards.some(c => c.name === 'isVictory'))
-  const gem = mapObjects(get(1), hero, world).find(o => o.kind === 'gem'); assert.equal(describeObject(gem, get(1), hero, world).cards.length, 0)
+  const bag = mapObjects(get(1), hero, world).find(o => o.id === 'sack'); assert.equal(describeObject(bag, get(1), hero, world).cards.length, 0)
 })
 test('future enemy spawns are not revealed by object inspection', () => {
   const d = get(25); assert.ok(!mapObjects(d, { pos: { x: 36, y: 12 } }, world).some(o => o.kind === 'enemy'))
 })
-test('map clicking opens read-only help; inserting code does not cast or mutate the world', () => {
+test('map clicking opens local read-only information; the bulb never changes the world or the code', () => {
   const dom = new JSDOM('<div id="level-view"><canvas></canvas><div class="ace coco-view"></div></div>', { url: 'http://localhost/teaching' })
   const saved = {}; const events = new Map()
   for (const [k, v] of Object.entries({ window: dom.window, document: dom.window.document, Backbone: { Mediator: { subscribe: (k, f) => events.set(k, f), unsubscribe: k => events.delete(k) } } })) { saved[k] = global[k]; global[k] = v }
@@ -37,11 +37,11 @@ test('map clicking opens read-only help; inserting code does not cast or mutate 
     view = new (require('../map-inspector-view'))(root, get(2), surface); view.update(hero, world, ink)
     const selected = hitObject(mapObjects(get(2), hero, world), 240, 480, camera); assert.equal(selected.kind, 'charge')
     canvas.dispatchEvent(new window.MouseEvent('click', { bubbles: true, clientX: 240, clientY: 480 }))
-    assert.equal(view.panel.hidden, false); assert.equal(view.selected, 'charge-0'); assert.match(view.panel.textContent, /当前未站在/)
-    const insertions = []; root.querySelector('.ace').env = { editor: { getCursorPosition: () => ({ row: 0 }), session: { getLine: () => '' }, moveCursorTo () {}, insert: code => insertions.push(code), focus () {} } }
-    view.panel.querySelector('article button').click(); assert.deepEqual(insertions, ['hero.wait()']); assert.equal(view.panel.hidden, true)
+    assert.equal(view.panel.hidden, true); assert.equal(view.contextPanel.hidden, false); assert.equal(view.contextHit.objectId, 'charge-0'); assert.match(view.contextPanel.textContent, /踩住踏板一秒/); assert.equal(view.contextPanel.querySelector('article,pre'), null)
+    view.toggle.click()
+    assert.equal(view.panel.querySelector('button,select,nav,article'), null)
     assert.equal(JSON.stringify(hero), original)
-    view.open('hero'); events.get('tome:manual-cast')(); assert.equal(view.panel.hidden, true)
+    events.get('tome:manual-cast')(); assert.equal(view.panel.hidden, true)
     view.destroy(); view = null; assert.equal(events.size, 0)
   } finally { view?.destroy(); for (const k of Object.keys(saved)) { if (saved[k] === undefined) delete global[k]; else global[k] = saved[k] } dom.window.close() }
 })

@@ -5406,7 +5406,9 @@
     ],
     "slug": "local-python-18"
   },
-  "victory": {},
+  "victory": {
+    "body": "空箱也能收工。while 先检查条件，一开始没有材料，装填动作就执行零次。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

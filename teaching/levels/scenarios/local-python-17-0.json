@@ -2,9 +2,9 @@
   "_id": "facade000000000000000017",
   "original": "facade000000000000000017",
   "slug": "local-python-17",
-  "name": "第4节 · 把最后一块材料送出去",
-  "description": "领取三块能量石，沿路每座炉座各装一块。背包里的石头减少，路边的炉火逐座亮起；最后一块交出后，出口启动。可以显示剩余数量帮助检查，但发言不是通关条件。",
-  "loadingTip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
+  "name": "第4节 · 重启矿道传送门",
+  "description": "矿道尽头的传送门靠沿路的炉火供电。每次检修，补给箱里的能量石都刚好够用，一座炉需要两块。领取后沿路点炉，走进最后一座炉右边的传送门。",
+  "loadingTip": "跑一遍看背包里的石头，哪座炉还暗着？",
   "type": "hero",
   "product": "codecombat",
   "version": {
@@ -2376,6 +2376,72 @@
     },
     {
       "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 46-18",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 46,
+              "y": 18,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 46-22",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 46,
+              "y": 22,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 46-26",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 46,
+              "y": 26,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
       "id": "Masonry 46-30",
       "components": [
         {
@@ -2522,6 +2588,72 @@
             "pos": {
               "x": 50,
               "y": 6,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 50-18",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 50,
+              "y": 18,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 50-22",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 50,
+              "y": 22,
+              "z": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "thangType": "529e7aecc423d4e83b000004",
+      "id": "Masonry 50-26",
+      "components": [
+        {
+          "original": "524b4150ff92f1f4f8000024",
+          "majorVersion": 0,
+          "config": {}
+        },
+        {
+          "original": "524b75ad7fc0f6d519000001",
+          "majorVersion": 0,
+          "config": {
+            "pos": {
+              "x": 50,
+              "y": 26,
               "z": 6
             }
           }
@@ -3146,7 +3278,7 @@
                 "name": "plan",
                 "source": "// Write movement commands here.\n",
                 "languages": {
-                  "python": "remaining = hero.take(\"补给箱\")\n# 还有材料就继续：右走、装1块、减1、显示剩余数量。\n"
+                  "python": "remaining = hero.take(\"补给箱\")\n# 每座炉要两块，最后一个格子是传送门。\n"
                 },
                 "permissions": {
                   "read": [],
@@ -3162,7 +3294,7 @@
           "original": "524b7b517fc0f6d51900000d",
           "majorVersion": 0,
           "config": {
-            "worldEndsAfter": 2.4
+            "worldEndsAfter": 3.3
           }
         },
         {
@@ -3425,7 +3557,7 @@
               12,
               12
             ],
-            "count": 3
+            "count": 4
           },
           "receivers": [
             {
@@ -3438,7 +3570,7 @@
                 24,
                 12
               ],
-              "amount": 1,
+              "amount": 2,
               "kind": "socket"
             },
             {
@@ -3451,20 +3583,7 @@
                 36,
                 12
               ],
-              "amount": 1,
-              "kind": "socket"
-            },
-            {
-              "name": "炉座",
-              "at": [
-                48,
-                24
-              ],
-              "approach": [
-                48,
-                12
-              ],
-              "amount": 1,
+              "amount": 2,
               "kind": "socket"
             }
           ]
@@ -4061,6 +4180,24 @@
           },
           {
             "x": 46,
+            "y": 18,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 46,
+            "y": 22,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 46,
+            "y": 26,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 46,
             "y": 30,
             "halfWidth": 2,
             "halfHeight": 2
@@ -4098,6 +4235,24 @@
           {
             "x": 50,
             "y": 6,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 50,
+            "y": 18,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 50,
+            "y": 22,
+            "halfWidth": 2,
+            "halfHeight": 2
+          },
+          {
+            "x": 50,
+            "y": 26,
             "halfWidth": 2,
             "halfHeight": 2
           },
@@ -4268,12 +4423,12 @@
         "gates": [],
         "noGems": true,
         "requireFinished": true,
-        "exitStyle": "marker",
+        "exitStyle": "portal",
         "exitDirection": [
           1,
           0
         ],
-        "exitDuration": 0.7,
+        "exitDuration": 1.6,
         "sensor": {},
         "switches": [],
         "decoySwitches": [],
@@ -4304,7 +4459,7 @@
     },
     {
       "id": "reach-exit",
-      "name": "在终点石板停下",
+      "name": "启动法阵并传送",
       "worldEndsAfter": 1
     }
   ],
@@ -4313,7 +4468,7 @@
     "specificArticles": [
       {
         "name": "本关任务",
-        "body": "领取三块能量石，沿路每座炉座各装一块。背包里的石头减少，路边的炉火逐座亮起；最后一块交出后，出口启动。可以显示剩余数量帮助检查，但发言不是通关条件。"
+        "body": "矿道尽头的传送门靠沿路的炉火供电。每次检修，补给箱里的能量石都刚好够用，一座炉需要两块。领取后沿路点炉，走进最后一座炉右边的传送门。"
       }
     ]
   },
@@ -4337,11 +4492,11 @@
   "teachingMap": {
     "index": 17,
     "section": 4,
-    "revision": 5,
+    "revision": 6,
     "lessonOrder": 17,
-    "name": "第4节 · 把最后一块材料送出去",
-    "description": "领取三块能量石，沿路每座炉座各装一块。背包里的石头减少，路边的炉火逐座亮起；最后一块交出后，出口启动。可以显示剩余数量帮助检查，但发言不是通关条件。",
-    "tip": "点击地图对象查看交互方法。运行后观察机关、物品和生命值；左上角目标全部完成后提交。多场景关卡用同一份程序验证不同情况。",
+    "name": "第4节 · 重启矿道传送门",
+    "description": "矿道尽头的传送门靠沿路的炉火供电。每次检修，补给箱里的能量石都刚好够用，一座炉需要两块。领取后沿路点炉，走进最后一座炉右边的传送门。",
+    "tip": "跑一遍看背包里的石头，哪座炉还暗着？",
     "size": [
       60,
       48
@@ -4354,7 +4509,7 @@
       [
         12,
         12,
-        56,
+        54,
         12
       ],
       [
@@ -4374,12 +4529,6 @@
         12,
         36,
         24
-      ],
-      [
-        48,
-        12,
-        48,
-        24
       ]
     ],
     "checkpoints": [],
@@ -4389,9 +4538,8 @@
     ],
     "exitMarker": {
       "x": 48,
-      "y": 5,
-      "direction": "→",
-      "label": "终点"
+      "y": 12,
+      "direction": "→"
     },
     "hazards": [],
     "gems": [],
@@ -4402,17 +4550,18 @@
       ]
     ],
     "labels": [],
-    "knowledge": "while：消耗物品并更新剩余数量",
+    "knowledge": "while：按剩余燃料决定何时停下",
     "singleStep": false,
     "expectedSpeech": null,
-    "starter": "remaining = hero.take(\"补给箱\")\n# 还有材料就继续：右走、装1块、减1、显示剩余数量。\n",
+    "starter": "remaining = hero.take(\"补给箱\")\n# 每座炉要两块，最后一个格子是传送门。\n",
     "hints": [
-      "实际背包会自动减少，你定义的 remaining 需要自己更新。",
-      "当物资用完，就不用继续找下一座炉。先看背包和炉火，再检查程序。"
+      "打开箱子，看看这班要送几块石头。",
+      "点一座炉，背包里会少两块。你的变量也要跟着减两块。",
+      "最后一座火亮起来后，就该去右边的门了。"
     ],
-    "quest": "领取能量石，逐座点亮炉火，送完最后一块后离开。",
+    "quest": "从箱里领出能量石。每座炉装两块，炉火全亮后再向右走一格进入传送门。",
     "inscriptions": [],
-    "exitStyle": "marker",
+    "exitStyle": "portal",
     "exitDirection": [
       1,
       0
@@ -4438,7 +4587,7 @@
           12,
           12
         ],
-        "count": 3
+        "count": 4
       },
       "receivers": [
         {
@@ -4451,7 +4600,7 @@
             24,
             12
           ],
-          "amount": 1,
+          "amount": 2,
           "kind": "socket"
         },
         {
@@ -4464,20 +4613,7 @@
             36,
             12
           ],
-          "amount": 1,
-          "kind": "socket"
-        },
-        {
-          "name": "炉座",
-          "at": [
-            48,
-            24
-          ],
-          "approach": [
-            48,
-            12
-          ],
-          "amount": 1,
+          "amount": 2,
           "kind": "socket"
         }
       ]
@@ -4485,16 +4621,20 @@
     "learningContract": null,
     "maxActions": 240,
     "introBrief": [
-      "把最后一块材料送出去",
-      "领取能量石，逐座点亮炉火，送完最后一块后离开。"
+      "重启矿道传送门",
+      "从箱里领出能量石。每座炉装两块，炉火全亮后再向右走一格进入传送门。"
     ],
+    "title": "西矿道 · 两座炉",
     "scenarioIndex": 0,
     "scenarioTitles": [
-      "主场景"
+      "西矿道 · 两座炉",
+      "东矿道 · 三座炉"
     ],
     "slug": "local-python-17"
   },
-  "victory": {},
+  "victory": {
+    "body": "每亮一座炉，背包就少两块。while 每轮先看余量，下一箱货多一些，也能多跑一轮。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

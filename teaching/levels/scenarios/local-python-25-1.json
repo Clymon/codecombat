@@ -10347,7 +10347,9 @@
     ],
     "slug": "local-python-25"
   },
-  "victory": {},
+  "victory": {
+    "body": "营火守住了。眼前暂时没敌人和全部增援已结束，是两种不同的状态。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

@@ -161,6 +161,8 @@ module.exports = class LankBoss extends CocoClass
     updatedObstacles = []
     itemsJustEquipped = []
     for thang in @world.thangs when thang.exists and thang.pos
+      # Outdoor teaching routes draw their own landscape over the same physical bounds.
+      continue if @options.teachingOutdoor and /^(Masonry|Floor) /.test(thang.id)
       itemsJustEquipped = itemsJustEquipped.concat @equipNewItems thang if thang.equip
       if lank = @lanks[thang.id]
         lank.setThang thang  # make sure Lank has latest Thang

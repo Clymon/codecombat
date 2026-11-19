@@ -13,7 +13,7 @@ const classroom = require('./classroom-state')
 const lesson = require('./lesson-routes')
 const { catalog, accessFor } = require('./level-access')
 const teacherPage = require('./teacher-page')
-const { defaultVisible, compareLevels } = require('./curriculum')
+const { compareLevels } = require('./curriculum')
 const levelsDir = path.join(__dirname, 'levels')
 const slugPattern = /^local-python-\d{2}$/
 const sessionPattern = /^facebe[0-9a-f]{18}$/
@@ -56,14 +56,26 @@ module.exports = function setupLocalLevels (app, options = {}) {
     res.set('Cache-Control', 'no-cache').json(type)
   })
   const formParser = express.urlencoded({ extended: false, limit: '2kb' })
-  const levels = () => catalog.map(entry => readLevel(entry.slug)).sort(compareLevels)
-  const progressLifecycle = createLearningProgress({ readLevel, levels, prepareSave: body => lesson.room.load().status === 'live' ? { ...body, state: { ...body.state, complete: false }, submitted: false } : body })
+  const levels = () => [...catalog].sort(compareLevels)
+  function studentLevels (id) {
+    const assigned = new Set(lesson.room.currentTasks(id).map(task => task.slug))
+    return [...levels(), ...require('./lesson-levels').catalog.filter(l => assigned.has(l.slug))]
+  }
+  const progressLifecycle = createLearningProgress({ readLevel, levels, store: { readProgress: lesson.room.importProgress, saveProgress: accounts.saveProgress }, assignments: lesson.room, onSaved: (id, slug, session) => lesson.room.record(null, id, slug, session) })
   const classroomMode = lesson.install(app, { readLevel, freeLifecycle: progressLifecycle })
   const handleProgress = handler => (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next)
-  const htmlHeaders = { 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'", 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' }
+  app.get(/^\/play\/level\/local-python-\d{2}$/, handleProgress(async (req, res, next) => {
+    const student = accounts.currentStudent(req)
+    if (!student) return res.redirect('/teaching')
+    const slug = req.path.split('/').pop()
+    const progress = await progressLifecycle.readProgress(student.studentId)
+    if (!lesson.room.access(student.studentId, slug)?.allowed && !accessFor(catalog, { progress, releases: classroom.releases(), visibility: classroom.visibility() })[slug]?.open) return res.redirect('/teaching?level=' + slug)
+    next()
+  }))
+  const htmlHeaders = { 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'", 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' }
   const render = async (res, student, error = '', status = 200) => {
     const embedded = res.req.query.embed === '1' && !!student
-    return res.status(status).set(embedded ? { ...htmlHeaders, 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy': htmlHeaders['Content-Security-Policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self'") } : htmlHeaders).type('html').send(accountPage({ student, levels: levels(), progress: student ? await progressLifecycle.readProgress(student.studentId) : {}, releases: classroom.releases(), visibility: classroom.visibility(), showTeacher: !embedded, embedded, error, formToken: accounts.formToken(res.req, res) }))
+    return res.status(status).set(embedded ? { ...htmlHeaders, 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy': htmlHeaders['Content-Security-Policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self'") } : htmlHeaders).type('html').send(accountPage({ student, levels: student ? studentLevels(student.studentId) : [], releases: classroom.releases(), visibility: classroom.visibility(), progress: student ? await progressLifecycle.readProgress(student.studentId) : {}, guidance: student ? lesson.room.currentTasks(student.studentId) : [], showTeacher: !embedded, embedded, error, formToken: accounts.formToken(res.req, res) }))
   }
   const teacherOnly = (req, res) => {
     if (lesson.auth.current(req) || (!lesson.auth.config() && classroom.isTeacherLocal(req))) return true
@@ -88,7 +100,7 @@ module.exports = function setupLocalLevels (app, options = {}) {
     if (!accounts.validForm(req)) return res.sendStatus(403)
     const values = typeof req.body?.slugs === 'string' ? [req.body.slugs] : req.body?.slugs
     const operation = req.body?.operation
-    if (!Array.isArray(values) || !values.length || values.length > levels().length || !values.every(slug => typeof slug === 'string' && readLevel(slug)) || !['hide', 'show', 'open', 'close'].includes(operation)) return res.status(400).type('text').send('请先勾选有效关卡，再选择批量操作。')
+    if (!Array.isArray(values) || !values.length || values.length > levels().length || !values.every(slug => typeof slug === 'string' && catalog.some(level => level.slug === slug && level.teachingMap.prototype)) || !['hide', 'show', 'open', 'close'].includes(operation)) return res.status(400).type('text').send('请先勾选有效关卡，再选择批量操作。')
     const slugs = [...new Set(values)]
     classroom.updateMany(slugs, operation)
     res.redirect(303, `/teaching/teacher?updated=${operation}&count=${slugs.length}#bulk-controls`)
@@ -103,7 +115,7 @@ module.exports = function setupLocalLevels (app, options = {}) {
     if (!teacherOnly(req, res)) return
     if (!accounts.validForm(req)) return res.sendStatus(403)
     const slug = req.body?.slug
-    if (!readLevel(slug) || !['true', 'false'].includes(req.body?.open)) return res.sendStatus(400)
+    if (!catalog.some(level => level.slug === slug && level.teachingMap.prototype) || !['true', 'false'].includes(req.body?.open)) return res.sendStatus(400)
     classroom.setUnlocked(slug, req.body.open === 'true')
     res.redirect(303, `/teaching/teacher#release-${slug}`)
   })
@@ -111,7 +123,7 @@ module.exports = function setupLocalLevels (app, options = {}) {
     if (!teacherOnly(req, res)) return
     if (!accounts.validForm(req)) return res.sendStatus(403)
     const slug = req.body?.slug
-    if (!readLevel(slug) || !['true', 'false'].includes(req.body?.visible)) return res.sendStatus(400)
+    if (!catalog.some(level => level.slug === slug && level.teachingMap.prototype) || !['true', 'false'].includes(req.body?.visible)) return res.sendStatus(400)
     classroom.setVisible(slug, req.body.visible === 'true')
     res.redirect(303, `/teaching/teacher#release-${slug}`)
   })
@@ -135,7 +147,6 @@ module.exports = function setupLocalLevels (app, options = {}) {
     const student = requireStudent(req, res)
     if (!student) return
     if (!accounts.validForm(req)) return res.sendStatus(403)
-    if (lesson.room.load().status === 'live') return res.status(403).json({ message: '课堂场景请通过当前任务的继续按钮切换。' })
     const result = await progressLifecycle.selectScene(student.studentId, req.body?.slug, Number(req.body?.scene), req.body?.sessionId)
     res.redirect(303, result.url)
   }))
@@ -148,18 +159,35 @@ module.exports = function setupLocalLevels (app, options = {}) {
   app.get('/teaching/room/exploration', handleProgress(async (req, res) => {
     const student = requireStudent(req, res); if (!student) return
     res.set('Cache-Control', 'no-store')
-    if (lesson.room.load().status === 'live') return res.json({ available: false, levels: [], message: '上课期间先完成老师安排的任务；课堂结束后可从地图自由练习。' })
-    const progress = await progressLifecycle.readProgress(student.studentId); const visibility = classroom.visibility()
-    const visible = levels().filter(l => visibility[l.slug] !== false && (visibility[l.slug] === true || defaultVisible(l.teachingMap)))
-    const access = accessFor(catalog, { progress, releases: classroom.releases(), visibility })
-    res.json({ available: true, levels: visible.map(l => ({ slug: l.slug, title: l.name, description: access[l.slug]?.open ? l.teachingMap.quest || l.description : '', open: !!access[l.slug]?.open, message: access[l.slug]?.message, complete: !!(progress[l.slug]?.teachingComplete ?? progress[l.slug]?.state?.complete), passed: Object.keys(progress[l.slug]?.scenePasses || {}).length, scenes: l.teachingMap.scenarioTitles?.length || 1 })) })
+    const progress = await progressLifecycle.readProgress(student.studentId)
+    const guidance = new Set(lesson.room.currentTasks(student.studentId).map(task => task.slug))
+    const list = studentLevels(student.studentId)
+    const access = accessFor(list, { progress, releases: classroom.releases(), visibility: classroom.visibility() })
+    res.json({
+      available: true,
+      levels: list.filter(l => guidance.has(l.slug) || access[l.slug].reason !== 'hidden').map(l => {
+        const open = guidance.has(l.slug) || access[l.slug].open
+        return { slug: l.slug, title: l.name, description: open ? l.teachingMap.quest || l.teachingMap.description : '', open, message: open ? '' : access[l.slug].message, complete: lesson.room.completed(progress[l.slug]), passed: Object.keys(progress[l.slug]?.scenePasses || {}).length, scenes: l.teachingMap.scenarioTitles?.length || 1 }
+      }),
+    })
   }))
+  app.post('/teaching/map-task/start', formParser, handleProgress(async (req, res) => {
+    const student = requireStudent(req, res); if (!student) return
+    if (!accounts.validForm(req)) return res.sendStatus(403)
+    const active = lesson.room.currentTasks(student.studentId)
+    if (!active.some(task => task.id === req.body.assignmentId)) return res.redirect(303, '/teaching/free')
+    const result = await progressLifecycle.enterAssignment(student.studentId, req.body.assignmentId)
+    res.redirect(303, result.url)
+  }))
+  app.get('/teaching/map-tasks', (req, res) => {
+    const student = requireStudent(req, res)
+    if (student) res.set('Cache-Control', 'no-store').json(lesson.room.currentTasks(student.studentId))
+  })
   app.get('/teaching/free', handleProgress(async (req, res) => {
-    if (lesson.room.load().status === 'live') return res.redirect('/teaching/room')
     await render(res, accounts.currentStudent(req))
   }))
   app.get('/teaching', handleProgress(async (req, res) => {
-    if (accounts.currentStudent(req)) return res.redirect('/teaching/room' + (slugPattern.test(req.query.level || '') ? '?level=' + req.query.level : ''))
+    if (accounts.currentStudent(req)) return res.redirect('/teaching/free' + (slugPattern.test(req.query.level || '') ? '?level=' + req.query.level : ''))
     await render(res, null)
   }))
   // Retired local route: never send old signup submissions to the upstream proxy.

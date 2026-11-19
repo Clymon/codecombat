@@ -66,9 +66,9 @@ test('teacher publishes each new task explicitly; late joiners and hints follow 
     for (const [task, value] of Object.entries(tasks)) {
       command({ action: 'assign', task, targets: 'all' }); const s = room.studentView('99990001'); assert.equal(s.next.detail.id, task)
       room.move('99990001', s.id, 'next'); command({ action: 'hint', targets: 'all', level: 2 }); assert.ok(room.studentView('99990001').hints.at(-1).text)
-      room.record(s.id, '99990001', value.slug, { teachingComplete: true }); assert.equal(room.studentView('99990001').next, null)
+      room.record(s.id, '99990001', value.slug, { teachingComplete: true, gameplayIdentity: { policy: 2, rules: 1, hash: 'test' } }); assert.equal(room.studentView('99990001').recommendation.task, task)
       assert.equal(room.studentView('99990001').result.independent, false)
     }
-    room.join('99990002'); assert.equal(room.studentView('99990002').task.id, 'dispatch')
+    room.join('99990002'); assert.equal(room.studentView('99990002').recommendation.task, 'dispatch')
   } finally { if (old === undefined) delete process.env.TEACHING_STATE_DIR; else process.env.TEACHING_STATE_DIR = old; fs.rmSync(dir, { recursive: true, force: true }) }
 })

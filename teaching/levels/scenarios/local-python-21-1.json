@@ -8719,7 +8719,6 @@
       "wait"
     ],
     "singleStep": false,
-    "optional": true,
     "starter": "# 先过门岗，再到右侧拐角，修好上方的信标路。\n",
     "quest": "通过门岗，沿上方通道点亮石板，修复尽头的信标。",
     "inscriptions": [],
@@ -8807,7 +8806,9 @@
     ],
     "slug": "local-python-21"
   },
-  "victory": {},
+  "victory": {
+    "body": "过岗有先后，充能会重复，到了信标才停。一个任务可以把这三种控制方式放在一起。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

@@ -1,112 +1,80 @@
 {
   "index": 3,
-  "revision": 2,
-  "name": "训练营⑤：绕开巡逻",
-  "description": "依次踩过上方两个符文石板，收集三颗宝石，再前往右侧出口。下方守卫来回巡逻，进入其红色警戒圈就失败。石墙挡路，上方走廊可以绕行。",
-  "tip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
+  "revision": 3,
+  "lessonOrder": 12.1,
+  "section": 3,
+  "name": "点亮河湾三盏灯",
+  "knowledge": "用 for 重复一组动作",
+  "description": "河面起了雾。沿岸点亮三盏航灯，走到缆桩旁，看渡船驶出河湾。",
+  "quest": "河面起了雾。沿岸点亮三盏航灯，走到缆桩旁，看渡船驶出河湾。",
+  "tip": "踏上第一块木板，停满一秒，灯就会亮。后面两盏也有同样的踏板。",
+  "hints": [
+    "先点第一盏：走一格，停一秒。看看另外两盏灯前是不是也有相同的踏板。"
+  ],
+  "starter": "# 先运行，看脚下的圆环转满时，哪盏灯亮了。\nhero.moveRight()\nhero.wait()\n# 把后两盏也点亮，再走到岸边的缆桩。\n",
+  "terrain": "outdoor",
+  "exitStyle": "river",
+  "river": {
+    "mode": "lamps"
+  },
   "size": [
-    84,
-    48
+    72,
+    40
   ],
   "start": [
     12,
+    12
+  ],
+  "exit": [
+    60,
     12
   ],
   "corridors": [
     [
       12,
       12,
-      12,
-      36
-    ],
-    [
-      12,
-      36,
-      48,
-      36
-    ],
-    [
-      48,
-      36,
-      48,
-      12
-    ],
-    [
-      12,
-      12,
-      84,
+      60,
       12
     ]
   ],
-  "checkpoints": [
-    [
-      12,
-      36
-    ],
-    [
-      48,
-      36
-    ]
-  ],
-  "exit": [
-    60,
-    12
-  ],
-  "exitMarker": {
-    "x": 79,
-    "y": 12,
-    "direction": "→"
-  },
+  "torches": [],
+  "gems": [],
   "hazards": [],
-  "gems": [
-    [
-      12,
-      36
-    ],
-    [
-      48,
-      36
-    ],
-    [
-      48,
-      12
-    ]
-  ],
-  "torches": [
-    [
-      6,
-      16
-    ],
-    [
-      6,
-      40
-    ],
-    [
-      30,
-      42
-    ],
-    [
-      54,
-      40
-    ]
-  ],
-  "guard": {
-    "id": "Dungeon Guard",
-    "x": 30,
-    "y": 12,
-    "amplitude": 6,
-    "radius": 8,
-    "speed": 1.2
-  },
+  "checkpoints": [],
   "labels": [],
-  "section": 1,
-  "quest": "食人魔在下面巡逻。宝石散落在旧通道里，寻找一条能带着宝石安全离开的路。",
   "inscriptions": [],
-  "exitStyle": "stairs",
-  "exitDirection": [
-    1,
-    0
-  ],
+  "safetyGoalLabel": "沿岸边小路行动",
+  "goalLabel": "到缆桩旁送船出发",
+  "solution": "for lamp in range(3):\n    hero.moveRight()\n    hero.wait()\nhero.moveRight()\n",
   "learningContract": null,
-  "solution": "hero.moveUp(2)\nhero.moveRight(3)\nhero.moveDown(2)\nhero.moveRight()"
+  "apis": [
+    "wait"
+  ],
+  "chargePlates": [
+    {
+      "at": [
+        24,
+        12
+      ],
+      "seconds": 1,
+      "radius": 2
+    },
+    {
+      "at": [
+        36,
+        12
+      ],
+      "seconds": 1,
+      "radius": 2
+    },
+    {
+      "at": [
+        48,
+        12
+      ],
+      "seconds": 1,
+      "radius": 2
+    }
+  ],
+  "chargeGoal": "点亮三盏航灯"
 }

@@ -27,6 +27,14 @@ test('every scene uses the same movement cell size and renders original walkable
     }
   }
 })
+test('every path cell in the first two outdoor missions is a stop or a crossing', () => {
+  const dispatch = require('../level-definitions/4.json')
+  const delivery = require('../level-definitions/5.json')
+  const road = level => cellsFor(level).map(({ x, y }) => [x, y])
+  assert.deepEqual(road(dispatch), [dispatch.start, dispatch.checkpoints[0], dispatch.exit])
+  assert.deepEqual(road(delivery), [delivery.start, delivery.checkpoints[0], delivery.gates[0].at, delivery.exit])
+})
+
 test('hero head-to-foot height occupies a readable fraction of a horizontal cell', () => {
   const type = require('../hero-types').deepseekType()
   const atlas = require('../assets/characters/deepseek-actions-v1.json')

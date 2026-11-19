@@ -1,4 +1,11 @@
 div
   span.code-palette-background
   .properties-scroll-container(translate="no")
-    .properties.properties-this
+    if firstLetterCommand
+      .properties-this.dispatch-commands
+        each move in [{code: 'hero.moveRight()', label: '向右走'}, {code: 'hero.moveUp()', label: '向上走'}]
+          button.first-letter-command(type="button", data-code=move.code, disabled=!view.controlsEnabled, aria-label="插入 " + move.code + "，" + move.label + "一格")
+            span= move.label
+            code= move.code
+    else
+      .properties.properties-this

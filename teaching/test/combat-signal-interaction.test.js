@@ -60,8 +60,9 @@ function clickEnemy (run, id) {
     const object = mapObjects(run.d, run.hero, run.world).find(o => o.id === id)
     const before = JSON.stringify({ position: run.hero.pos, adventure: run.hero.teachingAdventure, age: run.world.age })
     canvas.dispatchEvent(new window.MouseEvent('click', { bubbles: true, clientX: object.at[0] * 10, clientY: 600 - object.at[1] * 10 - 40 }))
-    assert.equal(view.selected, id)
-    assert.equal(view.panel.hidden, false)
+    assert.equal(view.contextHit.objectId, id)
+    assert.equal(view.contextPanel.hidden, false)
+    assert.equal(view.panel.hidden, true)
     assert.equal(JSON.stringify({ position: run.hero.pos, adventure: run.hero.teachingAdventure, age: run.world.age }), before)
   } finally {
     view?.destroy(); dom.window.close()

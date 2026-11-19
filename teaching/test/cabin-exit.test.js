@@ -12,30 +12,30 @@ function exitHarness (fetcher) {
   Object.assign(game, { slug: 'local-python-34', state: { studentId: '99990001', id: 'a'.repeat(24) }, sessionId: 'missing', shell: { querySelector: () => button }, call: { querySelector: () => button }, status () {} })
   return { game, window, data, destination: () => destination, editor }
 }
-test('expired native session does not trap the student outside the cabin', async () => {
+test('expired native session does not trap the student outside the map', async () => {
   const h = exitHarness(async () => ({ ok: false, status: 404 }))
   await h.game.leave()
-  assert.match(h.destination() || '', /^\/teaching\/room/, 'return must not depend on saving a dead session')
+  assert.match(h.destination() || '', /^\/teaching\/free/, 'return must not depend on saving a dead session')
   assert.ok([...h.data.values()].some(s => s.includes('最新草稿')), 'keep a recoverable local draft')
 })
-test('network failure still returns to cabin', async () => {
+test('network failure still returns to the map', async () => {
   const h = exitHarness(async () => { throw new TypeError('Failed to fetch') })
   await h.game.leave()
-  assert.match(h.destination() || '', /^\/teaching\/room/)
+  assert.match(h.destination() || '', /^\/teaching\/free/)
 })
 test('unresponsive saves time out and local storage denial still cannot block return', async () => {
   const h = exitHarness(() => new Promise(() => {}))
   const start = Date.now(); await h.game.leave()
   assert.ok(Date.now() - start < 3000)
-  assert.equal(h.destination(), '/teaching/room?return=local-draft')
+  assert.equal(h.destination(), '/teaching/free?return=local-draft')
   const denied = exitHarness(async () => ({ ok: false }))
   for (const name of ['localStorage', 'sessionStorage']) denied.window[name] = { getItem () { throw Error('denied') }, setItem () { throw Error('denied') } }
-  await denied.game.leave(); assert.equal(denied.destination(), '/teaching/room?return=unsaved')
+  await denied.game.leave(); assert.equal(denied.destination(), '/teaching/free?return=unsaved')
 })
 test('local drafts stay per student and successful save clears only its own backup', async () => {
   const drafts = require('../lesson-drafts'); const h = exitHarness(async () => ({ ok: true }))
   drafts.save(h.window, '99990002', 'local-python-34', 'another student')
-  await h.game.leave(); assert.equal(h.destination(), '/teaching/room?return=saved')
+  await h.game.leave(); assert.equal(h.destination(), '/teaching/free?return=saved')
   assert.equal(drafts.read(h.window, '99990001', 'local-python-34'), undefined)
   assert.equal(drafts.read(h.window, '99990002', 'local-python-34').code, 'another student')
 })

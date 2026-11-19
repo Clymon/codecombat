@@ -3,8 +3,8 @@ const { GuideMemory } = require('./guide-memory')
 const { portraits } = require('./dialogue-content')
 
 module.exports = class DeepSeekGuide {
-  constructor (root, design, surface, task, dialogue) {
-    this.surface = surface; this.task = task; this.dialogue = dialogue
+  constructor (root, design, surface, task, dialogue, options = {}) {
+    this.embedded = options.embedded === true; this.surface = surface; this.task = task; this.dialogue = dialogue
     this.manualSteps = stepsFor(design); this.steps = this.manualSteps; this.active = false; this.index = 0
     let storage; let legacy
     try { legacy = window.sessionStorage } catch (_) {}
@@ -15,8 +15,8 @@ module.exports = class DeepSeekGuide {
     this.shell.innerHTML = '<div class="ds-guide-spot" aria-hidden="true"></div><div class="ds-guide-pointer" aria-hidden="true"></div><div class="ds-guide-card" role="dialog" aria-label="DeepSeek 操作引导"><div class="ds-guide-heading"><img alt="DeepSeek"><div><span>DeepSeek · 操作引导</span><h3 aria-live="polite"></h3></div></div><p class="ds-guide-text"></p><pre class="ds-guide-code"></pre><p class="ds-guide-note"></p><div class="ds-guide-footer"><button type="button" class="ds-guide-skip">跳过引导</button><span class="ds-guide-count"></span><button type="button" class="ds-guide-back">上一步</button><button type="button" class="ds-guide-next">下一步</button></div></div>'
     this.toggle = document.createElement('button'); this.toggle.className = 'ds-guide-toggle'; this.toggle.type = 'button'; this.toggle.textContent = 'DeepSeek 带路'; this.toggle.hidden = true
     this.toggle.setAttribute('aria-expanded', 'false')
-    root.append(this.shell, this.toggle)
-    this.onDialogueVisibility = visible => { this.toggle.hidden = !this.ready || this.active || visible }
+    root.append(this.shell); if (!this.embedded) root.append(this.toggle)
+    this.onDialogueVisibility = visible => { this.toggle.hidden = this.embedded || !this.ready || this.active || visible }
     if (dialogue) dialogue.onVisibilityChange = this.onDialogueVisibility
     this.card = this.shell.querySelector('.ds-guide-card'); this.spot = this.shell.querySelector('.ds-guide-spot')
     this.pointer = this.shell.querySelector('.ds-guide-pointer')
@@ -25,16 +25,16 @@ module.exports = class DeepSeekGuide {
     this.next.onclick = () => this.index < this.steps.length - 1 ? this.show(this.index + 1) : this.close()
     this.back.onclick = () => this.show(this.index - 1)
     this.shell.querySelector('.ds-guide-skip').onclick = () => this.close()
-    this.toggle.onclick = () => this.open()
+    this.toggle.onclick = () => this.open(this.manualSteps, true)
     this.onKey = e => { if (this.active && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.close() } }
     document.addEventListener('keydown', this.onKey, true)
     this.onRun = () => { if (this.active) this.close(false, false) }
     this.onPlaying = e => { if (this.active && e?.playing) Backbone.Mediator.publish('level:set-playing', { playing: false }) }
     this.onReady = () => {
       if (this.ready) return
-      this.ready = true; this.toggle.hidden = false
+      this.ready = true; this.toggle.hidden = this.embedded
       const steps = this.memory.automaticSteps()
-      if (steps.length) this.open(steps)
+      if (!this.embedded && steps.length) this.open(steps)
       this.layout()
     }
     Backbone.Mediator.subscribe('level:loading-view-unveiled', this.onReady, this)
@@ -46,9 +46,9 @@ module.exports = class DeepSeekGuide {
     if (!loader || (loader.classList.contains('unveiled') && !loader.classList.contains('preview-screen'))) this.onReady()
   }
 
-  open (steps = this.manualSteps) {
+  open (steps = this.manualSteps, manual = false) {
     if (!this.ready || this.active) return
-    this.steps = steps
+    this.steps = steps; this.manual = manual
     this.memory.remember()
     this.previousFocus = document.activeElement
     this.wasPlaying = this.surface.playing && this.surface.currentFrame < (this.surface.world?.totalFrames || 0) - 5
@@ -141,14 +141,15 @@ module.exports = class DeepSeekGuide {
 
   close (resume = true, restoreFocus = true) {
     if (!this.active) return
-    this.active = false; clearInterval(this.timer)
+    this.active = false; this.manual = false; clearInterval(this.timer)
     document.body.classList.remove('deepseek-guiding')
-    this.shell.hidden = true; this.toggle.hidden = false; this.toggle.setAttribute('aria-expanded', 'false')
+    this.shell.hidden = true; this.toggle.hidden = this.embedded; this.toggle.setAttribute('aria-expanded', 'false')
     if (this.task) this.task.open = this.taskWasOpen
     this.dialogue?.setGuideActive(false)
     try { sessionStorage.setItem(this.seenKey, 'seen') } catch (_) {}
     if (resume && this.wasPlaying) Backbone.Mediator.publish('level:set-playing', { playing: true })
-    if (restoreFocus) (this.previousFocus?.isConnected && this.previousFocus !== document.body ? this.previousFocus : this.toggle).focus({ preventScroll: true })
+    if (restoreFocus && this.embedded && this.focusTarget) this.focusTarget.focus({ preventScroll: true })
+    else if (restoreFocus) (this.previousFocus?.isConnected && this.previousFocus !== document.body ? this.previousFocus : (this.focusTarget || this.toggle)).focus({ preventScroll: true })
   }
 
   destroy () {

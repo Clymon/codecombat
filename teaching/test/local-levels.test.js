@@ -9,7 +9,7 @@ const setup = require('../local-levels')
 const accounts = require('../student-accounts')
 const classroom = require('../classroom-state')
 const { rewritePrintAsHeroSay } = require('../print-to-say')
-const { visibleSpeech, MAX_VISIBLE } = require('../speech-stack')
+const { visibleSpeech, MAX_VISIBLE, LIFETIME } = require('../speech-stack')
 const Rules = vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../rules-system.js'), 'utf8'), { TeachingInteractions: require('../interaction-rules'), System: class {constructor (world, config) { this.world = world; Object.assign(this, config) }} })
 function world (x, y, guard) {
   const hero = { pos: { x, y } }
@@ -36,7 +36,8 @@ test('hero speech retains repeated messages and displays at most four with timed
   assert.equal(log.length, MAX_VISIBLE)
   assert.deepEqual(log.map(m => m.time), [2, 3, 4, 5])
   assert.equal(visibleSpeech(w.hero.teachingSpeechLog, 5.1).length, MAX_VISIBLE)
-  assert.equal(visibleSpeech(w.hero.teachingSpeechLog, 10.3).length, 0)
+  assert.ok(visibleSpeech(w.hero.teachingSpeechLog, 11).length > 0)
+  assert.equal(visibleSpeech(w.hero.teachingSpeechLog, 5 + LIFETIME).length, 0)
   assert.ok(visibleSpeech(w.hero.teachingSpeechLog, 5.1).at(-1).alpha < 1)
   w.hero.currentPlan = { methodName: 'say' }
   w.hero.say('重复')
@@ -69,7 +70,7 @@ test('patrol warning radius and motion use the same values as the map overlay', 
   assert.notEqual(boundary.goals['stay-safe'], 'failure')
 })
 test('all reference routes stay clear of the exact wall geometry used in the native map', () => {
-  const routes = [[[12, 12], [12, 24], [36, 24], [36, 12]], [[12, 12], [60, 12]], [[12, 12], [12, 36], [48, 36], [48, 12], [60, 12]]]
+  const routes = [[[24, 24], [12, 24], [12, 12], [36, 12]], [[12, 12], [36, 12]], [[12, 12], [60, 12]]]
   for (let n = 1; n <= 3; n++) {
     const level = setup.readLevel(`local-python-0${n}`)
     const config = level.systems.find(s => s.original === 'facadecccc00000000000001').config
@@ -107,7 +108,7 @@ test('student-number first login, repeat login, isolated progress and upstream p
   const previousDir = process.env.TEACHING_STATE_DIR
   process.env.TEACHING_STATE_DIR = dataDir
   assert.equal(classroom.isUnlocked('local-python-04'), true)
-  assert.equal(classroom.isUnlocked('local-python-01'), false)
+  assert.equal(classroom.isUnlocked('local-python-01'), true)
   classroom.setUnlocked('local-python-01', true)
   const app = express(); setup(app); app.use((req, res) => {
     if (req.method === 'PUT') {
@@ -123,14 +124,14 @@ test('student-number first login, repeat login, isolated progress and upstream p
     const token = home.match(/name="formToken" value="([0-9a-f]{64})"/)[1]
     const form = (route, studentId, extra = {}) => fetch(`${base}${route}`, { method: 'POST', redirect: 'manual', body: new URLSearchParams({ studentId, formToken: token }), ...extra, headers: { cookie: formCookie, ...extra.headers } })
     const release = (slug, open, extra = {}) => fetch(`${base}/teaching/teacher/release`, { method: 'POST', redirect: 'manual', body: new URLSearchParams({ slug, open: String(open), formToken: token }), ...extra, headers: { cookie: formCookie, ...extra.headers } })
-    assert.match(home, /25软件1班/); assert.doesNotMatch(home, /创建账号|teaching\/register/); assert.match(home, /进入小屋/); assert.doesNotMatch(home, /type="password"/)
+    assert.match(home, /25软件1班/); assert.doesNotMatch(home, /创建账号|teaching\/register/); assert.match(home, /进入地图/); assert.doesNotMatch(home, /type="password"/)
     assert.equal((await fetch(`${base}/db/level/local-python-01`)).status, 401)
     assert.equal((await fetch(`${base}/db/level.system/facadecccc00000000000001/version/0`)).status, 401)
     assert.equal(classroom.isTeacherLocal({ socket: { remoteAddress: '192.168.1.2' }, get: () => `127.0.0.1:${server.address().port}` }), false)
     assert.equal(classroom.isTeacherLocal({ socket: { remoteAddress: '127.0.0.1' }, get: () => `student.example:${server.address().port}` }), false)
     assert.equal(Object.keys(classroom.releases()).length, require('../map-designs').length)
     assert.equal(classroom.releases()['local-python-04'], true)
-    assert.equal(classroom.releases()['local-python-21'], false)
+    assert.equal(classroom.releases()['local-python-21'], true)
     assert.equal((await form('/teaching/login', 'abc')).status, 400)
     assert.equal((await form('/teaching/login', '20250001', { headers: { origin: 'https://elsewhere.example' } })).status, 403)
     assert.equal((await fetch(`${base}/teaching/login`, { method: 'POST', body: new URLSearchParams({ studentId: '20250001' }) })).status, 403)
@@ -158,12 +159,12 @@ test('student-number first login, repeat login, isolated progress and upstream p
     assert.match(teacherInitial, /已创建账号：2 人/)
     assert.match(teacherInitial, /20250001/)
     assert.match(teacherInitial, /未开放/)
-    assert.equal((await fetch(`${base}/db/level/local-python-02`, { headers: { cookie } })).status, 403)
+    assert.equal((await fetch(`${base}/db/level/local-python-02`, { headers: { cookie } })).status, 200)
     assert.equal((await release('local-python-02', true, { headers: { origin: 'https://elsewhere.example' } })).status, 403)
     assert.equal((await release('local-python-99', true)).status, 400)
-    assert.equal((await release('local-python-02', true)).status, 303)
+    assert.equal((await release('local-python-02', true)).status, 400)
     assert.equal(classroom.isUnlocked('local-python-02'), true)
-    assert.equal((await fetch(`${base}/db/level/local-python-02`, { headers: { cookie } })).status, 403, 'teacher release does not bypass prerequisites')
+    assert.equal((await fetch(`${base}/db/level/local-python-02`, { headers: { cookie } })).status, 200, 'formal levels stay open')
     require('./progress-fixture.cjs')('20250001', 'local-python-02')
     require('./progress-fixture.cjs')('20250002', 'local-python-01')
     assert.equal((await fetch(`${base}/db/level/local-python-02`, { headers: { cookie } })).status, 200)
@@ -184,7 +185,7 @@ test('student-number first login, repeat login, isolated progress and upstream p
     assert.match(detail, /进行中/)
     assert.equal((await fetch(`${base}/teaching/teacher/student/20259999`)).status, 404)
     assert.deepEqual((await (await fetch(`${base}/db/level/local-python-01/session`, { headers: { cookie: secondCookie } })).json()).code, {})
-    assert.equal((await release('local-python-09', true)).status, 303)
+    assert.equal((await release('local-python-09', true)).status, 400)
     require('./progress-fixture.cjs')('20250001', 'local-python-09')
     const nine = await (await fetch(`${base}/db/level/local-python-09/session`, { headers: { cookie } })).json()
     const sceneCode = { 'hero-placeholder': { plan: 'if hero.pathOpen("right"):\n    hero.moveRight()\n' } }
@@ -199,15 +200,15 @@ test('student-number first login, repeat login, isolated progress and upstream p
     assert.equal((await fetch(`${base}/db/level.session/${nine._id}`, { method: 'PUT', headers: { cookie, 'content-type': 'application/json' }, body: JSON.stringify({ state: { complete: true } }) })).status, 404)
     const closed = await (await fetch(`${base}/db/level/local-python-09`, { headers: { cookie } })).json()
     assert.equal(closed.teachingMap.scenarioIndex, 1); assert.equal(closed.teachingMap.sensor.open.right, false)
-    assert.equal((await release('local-python-09', false)).status, 303)
-    assert.equal((await choose(0)).status, 403)
-    assert.equal((await release('local-python-01', false)).status, 303)
-    assert.equal((await fetch(`${base}/db/level/local-python-01`, { headers: { cookie } })).status, 403)
-    assert.equal((await fetch(`${base}/db/level/local-python-01/session`, { headers: { cookie } })).status, 403)
-    assert.equal((await fetch(`${base}/db/level.session/${a._id}`, { headers: { cookie } })).status, 403)
+    assert.equal((await release('local-python-09', false)).status, 400)
+    assert.equal((await choose(0)).status, 409)
+    assert.equal((await release('local-python-01', false)).status, 400)
+    assert.equal((await fetch(`${base}/db/level/local-python-01`, { headers: { cookie } })).status, 200)
+    assert.equal((await fetch(`${base}/db/level/local-python-01/session`, { headers: { cookie } })).status, 200)
+    assert.equal((await fetch(`${base}/db/level.session/${a._id}`, { headers: { cookie } })).status, 200)
     const lockedHome = await (await fetch(`${base}/teaching/free`, { headers: { cookie } })).text()
-    assert.match(lockedHome, /等待老师开放/)
-    assert.equal((await release('local-python-01', true)).status, 303)
+    assert.match(lockedHome, /href="\/play\/level\/local-python-01/)
+    assert.equal((await release('local-python-01', true)).status, 400)
     assert.equal((await form('/teaching/logout', '', { headers: { cookie: `${formCookie}; ${cookie}` } })).status, 303)
     assert.equal((await fetch(`${base}/db/level/local-python-01/session`, { headers: { cookie } })).status, 401)
     const relogin = await form('/teaching/login', '20250001')

@@ -3,34 +3,34 @@ const { storyLine, storyEvents, StoryMemory } = require('./story-dialogue')
 
 module.exports = class VillageDialogue {
   constructor (root, design, surface, options = {}) {
-    this.root = root; this.design = design; this.surface = surface
+    this.embedded = options.embedded === true; this.root = root; this.design = design; this.surface = surface
     this.storyEnabled = options.story === true
     let storage
     try { storage = sessionStorage } catch (_) {}
     this.story = new StoryMemory(design, storage)
     this.entry = storyLine(design, 'entry', null)
     this.introPending = this.storyEnabled && options.autoEntry !== false && !this.story.has(this.entry)
-    this.intro = introFor(design); this.history = []; this.mode = null; this.index = 0
+    this.intro = introFor(design); this.history = []; this.pendingLines = []; this.mode = null; this.index = 0
     this.seenKey = `village-dialogue-v1:${design.slug || design.index}`
     this.shell = document.createElement('section'); this.shell.className = 'village-dialogue'; this.shell.hidden = true
     this.shell.setAttribute('aria-label', '人物对话')
     this.shell.innerHTML = '<img class="vn-portrait vn-hero" alt="DeepSeek立绘"><img class="vn-portrait vn-partner" alt="" hidden><div class="vn-box"><div class="vn-heading"><strong class="vn-name"></strong><span class="vn-role"></span><button class="vn-close" type="button">收起</button></div><p class="vn-line"></p><div class="vn-footer"><span class="vn-count"></span><button class="vn-next" type="button">继续</button></div></div>'
     this.toggle = document.createElement('button'); this.toggle.className = 'vn-toggle'; this.toggle.type = 'button'; this.toggle.textContent = '人物对话'
     this.toggle.setAttribute('aria-expanded', 'false')
-    root.append(this.shell, this.toggle)
+    root.append(this.shell); if (!this.embedded) root.append(this.toggle)
     this.heroImage = this.shell.querySelector('.vn-hero'); this.heroImage.src = portraits.hero.image
     this.partnerImage = this.shell.querySelector('.vn-partner'); this.line = this.shell.querySelector('.vn-line')
     this.next = this.shell.querySelector('.vn-next'); this.closeButton = this.shell.querySelector('.vn-close')
     this.next.onclick = () => this.advance()
     this.line.onclick = () => this.reveal()
-    this.closeButton.onclick = () => { this.muted = !['intro', 'story'].includes(this.mode); this.hide(); this.rememberIntro(); this.toggle.focus() }
+    this.closeButton.onclick = () => { this.muted = !['intro', 'story'].includes(this.mode); this.hide(); this.rememberIntro(); (this.focusTarget || this.toggle).focus() }
     this.toggle.onclick = () => {
       if (!this.shell.hidden) { this.hide(); return }
       this.muted = false
       this.open([...this.story.shown, ...this.intro, ...this.history], 'history')
     }
     this.onKey = e => {
-      if (e.key === 'Escape' && !this.shell.hidden && this.shell.contains(document.activeElement)) { e.stopPropagation(); this.hide(); this.toggle.focus() }
+      if (e.key === 'Escape' && !this.shell.hidden && this.shell.contains(document.activeElement)) { e.stopPropagation(); this.hide(); (this.focusTarget || this.toggle).focus() }
     }
     this.shell.addEventListener('keydown', this.onKey)
     this.onReady = () => {
@@ -64,7 +64,7 @@ module.exports = class VillageDialogue {
   setGuideActive (active) {
     this.guideActive = active
     if (active) this.hide()
-    this.toggle.hidden = active
+    this.toggle.hidden = this.embedded || active
     if (!active) this.showEntry()
   }
 
@@ -83,7 +83,7 @@ module.exports = class VillageDialogue {
   showStory (line) {
     if (this.story.has(line)) return false
     this.story.remember(line)
-    this.open([line], 'story')
+    this.present(line)
     return true
   }
 
@@ -134,9 +134,10 @@ module.exports = class VillageDialogue {
     this.shell.dataset.speaker = entry.speaker
     this.shell.dataset.kind = entry.source === 'story' ? entry.kind : ''
     this.shell.querySelector('.vn-name').textContent = actor.name
-    this.shell.querySelector('.vn-role').textContent = entry.source === 'story' ? '随行碎碎念' : entry.speaker === 'hero' ? '你的代码发言' : actor.role
+    this.shell.querySelector('.vn-role').textContent = entry.speaker === 'hero' ? (entry.source === 'story' ? '随行碎碎念' : '你的代码发言') : actor.role
     this.shell.querySelector('.vn-count').textContent = entry.source === 'story' ? `${entry.label} · ${this.mode === 'history' ? '对话回顾' : '稍后自动收起'}` : entry.time == null ? '入场提示' : '当前回放中的对话'
     this.closeButton.textContent = this.mode === 'intro' ? '跳过引导' : '收起'
+    this.readingFinished = false
     this.currentEntry = entry
     this.fullText = entry.text; this.line.textContent = ''; this.cursor = 0
     this.characters = Array.from(entry.text)
@@ -144,31 +145,54 @@ module.exports = class VillageDialogue {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || this.mode === 'history') this.reveal()
     else {
       this.timer = setInterval(() => {
-        this.cursor += 2
+        this.cursor += 1
         this.line.textContent = this.characters.slice(0, this.cursor).join('')
         if (this.cursor >= this.characters.length) this.reveal()
-      }, 45)
+      }, 65)
     }
   }
 
   reveal () {
     clearInterval(this.timer); this.line.textContent = this.fullText; this.cursor = this.characters?.length || 0
-    this.next.textContent = this.index < this.lines.length - 1 ? '下一句' : this.mode === 'intro' ? '开始动手' : '收起对话'
-    if (this.mode === 'story') {
+    this.next.textContent = (this.pendingLines.length || this.index < this.lines.length - 1) ? '下一句' : this.mode === 'intro' ? '开始动手' : '收起对话'
+    if (this.mode === 'runtime' || this.mode === 'story') {
+      const readingTime = this.mode === 'story' ? Math.max(7000, this.cursor * 220) : Math.max(3200, this.cursor * 190)
       clearTimeout(this.dismissTimer)
-      this.dismissTimer = setTimeout(() => this.hide(), Math.max(5000, Math.min(8500, this.characters.length * 160)))
+      this.dismissTimer = setTimeout(() => {
+        this.readingFinished = true
+        if (this.pendingLines.length) this.showPending()
+        else if (this.mode === 'story' || !this.history.length) this.hide()
+      }, Math.min(readingTime, 14000))
     }
+  }
+
+  showPending () {
+    const next = this.pendingLines.shift()
+    this.open([next], next.source === 'story' ? 'story' : 'runtime')
+  }
+
+  present (line) {
+    if (this.mode === 'runtime' && !this.readingFinished) {
+      this.pendingLines.push(line)
+      // Rapid print loops keep the latest four pending lines, like the speech bubbles.
+      if (this.pendingLines.length > 4) this.pendingLines.shift()
+      if (this.cursor >= this.characters.length) this.next.textContent = '下一句'
+      return
+    }
+    this.open([line], line.source === 'story' ? 'story' : 'runtime')
   }
 
   advance () {
     if (this.cursor < this.characters.length) { this.reveal(); return }
+    if (this.pendingLines.length) { this.showPending(); return }
     if (this.index < this.lines.length - 1) { this.index++; this.showLine(); return }
     if (this.mode === 'intro') this.rememberIntro()
-    this.hide(); this.toggle.focus()
+    this.hide(); (this.focusTarget || this.toggle).focus()
   }
 
   hide () {
-    clearInterval(this.timer); clearTimeout(this.dismissTimer); this.shell.hidden = true; this.toggle.hidden = !!this.guideActive
+    this.pendingLines = []
+    clearInterval(this.timer); clearTimeout(this.dismissTimer); this.shell.hidden = true; this.toggle.hidden = this.embedded || !!this.guideActive
     this.toggle.setAttribute('aria-expanded', 'false'); this.mode = null
     this.onVisibilityChange?.(false)
   }
@@ -180,24 +204,26 @@ module.exports = class VillageDialogue {
     const rewound = now < (this.lastTime || 0)
     this.lastTime = now
     // Rebuild from the displayed replay frame, never from the simulated final world.
+    const previous = this.history
     this.history = lines
     const latest = lines[lines.length - 1]
-    const key = latest?.key || ''
-    const changed = key !== this.lastKey
-    this.lastKey = key
     if (rewound) { this.hide(); return }
     if (!this.ready || this.guideActive || this.muted) return
     if (this.storyEnabled && !this.storyPlaybackMuted) {
       const events = storyEvents(this.design, hero, guards, now)
       const fresh = events.find(line => !this.story.has(line) && now - line.time < 2)
-      if (fresh && (this.mode !== 'story' || fresh.kind === 'complete' || (this.currentEntry?.kind === 'entry' && ['wall', 'gate', 'door', 'spikes', 'hurt', 'down'].includes(fresh.kind)))) {
+      if (fresh && (this.mode !== 'story' || fresh.kind === 'complete' || (this.currentEntry?.kind === 'entry' && ['wall', 'offTrail', 'gate', 'door', 'spikes', 'hurt', 'down'].includes(fresh.kind)))) {
         this.cancelEntry(); this.showStory(fresh); return
       }
     }
-    if (this.mode === 'story') return
-    if (!latest) { if (this.mode === 'runtime') this.hide(); return }
-    if (changed && now - latest.time < 8) {
-      this.rememberIntro(); this.open([latest], 'runtime')
+    // At the north gate both speakers already have a bubble in the scene.
+    // Keep the log available for manual review without staging the exchange twice.
+    if (this.mode === 'story' || this.design.exitStyle === 'delivery') return
+    if (!latest) { if (this.mode === 'runtime' && this.readingFinished) this.hide(); return }
+    if (latest.key === previous.at(-1)?.key) return
+    for (const line of lines) {
+      if (now - line.time >= 8 || previous.some(old => old.key === line.key)) continue
+      this.rememberIntro(); this.present(line)
     }
   }
 

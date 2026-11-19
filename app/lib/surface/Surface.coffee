@@ -141,6 +141,7 @@ module.exports = Surface = class Surface extends CocoClass
       @surfaceTextLayer
       @world
       thangTypes: @options.thangTypes
+      teachingOutdoor: @options.level?.get('teachingMap')?.terrain is 'outdoor'
       choosing: @options.choosing
       navigateToSelection: @options.navigateToSelection
       showInvisible: @options.showInvisible
@@ -244,6 +245,8 @@ module.exports = Surface = class Surface extends CocoClass
       frameAdvanced = (@playing and @currentFrame < lastFrame) or @totalFramesDrawn < 2
       if frameAdvanced and @playing
         advanceBy = @world.frameRate / @options.frameRate
+        if @teachingMapOverlay and not (@realTime or @scrubbing or @fastForwardingToFrame)
+          advanceBy *= @teachingMapOverlay.playbackRate()
         if @fastForwardingToFrame and @currentFrame < @fastForwardingToFrame - advanceBy
           advanceBy = Math.min(@currentFrame + advanceBy * @gameUIState.get('fastForwardingSpeed'), @fastForwardingToFrame) - @currentFrame
         else if @fastForwardingToFrame
@@ -492,7 +495,7 @@ module.exports = Surface = class Surface extends CocoClass
     @updateGrabbability()
 
   onSetPlaying: (e) ->
-    @playing = if window.teachingClassroomPaused then false else (e ? {}).playing ? true
+    @playing = (e ? {}).playing ? true
     @setPlayingCalled = true
     if @playing and @currentFrame >= (@world.totalFrames - 5)
       @currentFrame = 1  # Go back to the beginning (but not frame 0, that frame is weird)
@@ -502,7 +505,6 @@ module.exports = Surface = class Surface extends CocoClass
     @updateGrabbability()
 
   onSetTime: (e) ->
-    return if window.teachingClassroomPaused
     toFrame = @currentFrame
     if e.time?
       @worldLifespan = @world.frames.length / @world.frameRate

@@ -13,7 +13,7 @@ block modal-body-content
   button.close-button.btn.btn-illustrated.btn-lg.btn-warning(type="button", data-dismiss="modal", aria-hidden="true", tabindex=-1) &times;
 
   if victoryText
-    #victory-text(dir="auto")= victoryText
+    #victory-text(dir="auto", class={"village-result": level.get("teachingMap")})= victoryText
 
   if isCourseLevel
     .course-name-container
@@ -107,7 +107,7 @@ block modal-body-content
 
 
 block modal-footer-content
-  #totals(class=(view.showShareGameWithTeacher ? "hide" : "") + (view.level.get("product", true) == "codecombat-junior" ? " codecombat-junior" : ""))
+  #totals(class=((view.showShareGameWithTeacher || view.level.get("teachingMap")) ? "hide" : "") + (view.level.get("product", true) == "codecombat-junior" ? " codecombat-junior" : ""))
     .total-wrapper#xp-wrapper
       .total-count#xp-total 0
       if view.level.get("product", true) == "codecombat-junior"

@@ -1,14 +1,14 @@
 {
   "index": 4,
-  "revision": 1,
+  "revision": 3,
   "lessonOrder": 1,
-  "name": "训练营①：走到门岗",
-  "goalLabel": "抵达守卫面前",
-  "safetyGoalLabel": "没有撞到守卫或石墙",
-  "description": "让英雄走到守卫面前停下。一条 hero.moveRight() 向右走一格。守卫会挡路，但不会攻击你。",
-  "tip": "观察道路、守卫和机关。先运行一小段代码看结果；需要语法帮助时展开任务日志。",
+  "name": "训练营①：放飞求援信鸽",
+  "goalLabel": "在高坡鸽台放飞信鸽",
+  "safetyGoalLabel": "留在田间小路上，避开守卫的盾牌",
+  "description": "村里的粮仓快空了。守卫在田埂拐角递信，信鸽在上方的高坡等候。拿到求援信后，沿拐角的小路上坡放鸽。",
+  "tip": "向右走一格用 hero.moveRight()，向上走一格用 hero.moveUp()。",
   "size": [
-    72,
+    48,
     36
   ],
   "start": [
@@ -19,39 +19,34 @@
     [
       12,
       12,
-      60,
+      24,
       12
     ],
     [
-      36,
+      24,
       12,
-      36,
+      24,
       24
     ]
   ],
-  "checkpoints": [],
+  "checkpoints": [
+    [
+      24,
+      12
+    ]
+  ],
   "exit": [
     24,
-    12
+    24
   ],
   "exitMarker": {
     "x": 24,
-    "y": 6,
-    "direction": "到岗",
-    "label": "门岗前停下"
+    "y": 24,
+    "label": "高坡鸽台"
   },
   "hazards": [],
   "gems": [],
-  "torches": [
-    [
-      8,
-      22
-    ],
-    [
-      54,
-      22
-    ]
-  ],
+  "torches": [],
   "labels": [],
   "gates": [
     {
@@ -69,18 +64,22 @@
         12
       ],
       "locked": true,
-      "greeting": "来得正好！下一趟帮我送封信。"
+      "greeting": "拿好！鸽子在坡上等你。"
     }
   ],
-  "starter": "# 走近守卫，在他面前停下。\n",
-  "solution": "hero.moveRight()\n",
+  "starter": "# 先运行这一行，看守卫把信交给谁。\nhero.moveRight()\n# 带着信，从拐角上坡去鸽台。\n",
+  "solution": "hero.moveRight()\nhero.moveUp()\n",
   "section": 1,
-  "quest": "营地的守卫在前面等你。走近他，在他面前停下。",
+  "quest": "从田间小路出发，到拐角接过求援信，再上坡交给信鸽。",
   "inscriptions": [],
   "exitStyle": "post",
   "exitDirection": [
-    1,
-    0
+    0,
+    1
   ],
-  "learningContract": null
+  "learningContract": null,
+  "checkpointLabels": [
+    "接过守卫的求援信"
+  ],
+  "terrain": "outdoor"
 }

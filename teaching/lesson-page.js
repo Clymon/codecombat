@@ -13,11 +13,9 @@
   }
   async function leaveTo (url) {
     if (navigating) return
-    if (!connectionOkay) return notice('正在重新连接课堂，请稍等再出发。')
     navigating = true
     window.lessonHub?.close()
     await window.lessonCabin?.depart()
-    if (state?.status === 'live' && state.gathered) { navigating = false; window.lessonCabin?.update(state); return notice('老师正在集合，请先留在小屋。') }
     window.lessonHub?.close()
     location.assign(url)
   }
@@ -27,34 +25,40 @@
     try { const result = await post(path, data); notice('已完成'); if (result.url) await leaveTo(result.url); else await refresh() } catch (e) { notice(e.message); await refresh() } finally { pending = false }
   }
   function renderTeacher () {
-    $('#room-status').textContent = state.status === 'live' ? `${phaseName[state.phase]} · ${state.gathered ? '已召集回小屋' : state.paused ? '原地暂停' : '正在练习'} · ${state.controlling ? '本设备控制' : '本设备仅查看'}` : state.status === 'ended' ? '本节课已结束，记录已保存。可以开始新的课堂。' : '尚未开课'
-    document.querySelectorAll('[data-action]').forEach(b => { b.disabled = b.dataset.action === 'start' ? state.status === 'live' : b.dataset.action === 'takeover' ? state.status !== 'live' || state.controlling : state.status !== 'live' || !state.controlling })
+    $('#room-status').textContent = state.status === 'live' ? `${phaseName[state.phase]} · 自由探索始终开放 · ${state.controlling ? '本设备控制' : '本设备仅查看'}` : state.status === 'ended' ? '本节课已结束，记录已保存。可以开始新的课堂。' : '尚未开课'
+    document.querySelectorAll('[data-action]').forEach(b => { b.disabled = b.dataset.action === 'start' ? state.status === 'live' : b.dataset.action === 'takeover' ? !state.id || state.controlling : state.status !== 'live' || !state.controlling })
     document.querySelectorAll('#publish-task-button,#send-hint,#hint-all').forEach(b => { b.disabled = pending || !state.controlling || state.status !== 'live' })
     const students = state.students || []; const counts = {}
     for (const p of students) counts[p.stage] = (counts[p.stage] || 0) + 1
     const masters = students.filter(p => p.mastered).length
-    $('#counts').innerHTML = `<span>当前任务已完成 ${students.filter(p => p.results?.[p.task]?.complete).length} / ${students.length}</span><span>当前任务独立完成 ${masters} / ${students.length}</span>` + Object.entries(counts).map(([label, n]) => `<span>${esc(label)} ${n}人</span>`).join('')
-    $('#students').innerHTML = students.map(p => `<tr><td><input type="checkbox" data-student="${esc(p.id)}" aria-label="选择${esc(p.id)}" ${selected.has(p.id) ? 'checked' : ''}></td><td>${esc(p.id)}</td><td>${esc(p.taskTitle || p.stage)}</td><td>${esc(p.offeredTitle || '暂无待接任务')}</td><td>${p.mastered ? '独立完成' : p.pending ? '待补验收' : p.results?.[p.task]?.complete ? '任务已完成' : p.assisted ? '已获操作帮助' : '正在完成任务'}</td><td>${esc(p.lastError || '暂无报错记录')}</td><td><button data-code="${esc(p.id)}">查看</button></td></tr>`).join('') || '<tr><td colspan="7">等待学生登录并进入本节课。</td></tr>'
-    $('#assignment-history').innerHTML = (state.assignments || []).slice(-12).reverse().map(a => `<p><strong>${esc(a.title)}</strong> · ${esc(new Date(a.publishedAt).toLocaleTimeString())} · ${a.targets === 'all' ? '全班（含稍后进入）' : esc(a.targets.join('、'))} · 已接取 ${Object.keys(a.accepted || {}).length} 人${a.note ? '<br>' + esc(a.note) : ''}</p>`).join('') || '<p>本节还没有发布记录。</p>'
+    $('#counts').innerHTML = `<span>最近任务已完成 ${students.filter(p => p.results?.[p.task]?.complete).length} / ${students.length}</span><span>最近任务独立完成 ${masters} / ${students.length}</span>` + Object.entries(counts).map(([label, n]) => `<span>${esc(label)} ${n}人</span>`).join('')
+    $('#students').innerHTML = students.map(p => `<tr><td><input type="checkbox" data-student="${esc(p.id)}" aria-label="选择${esc(p.id)}" ${selected.has(p.id) ? 'checked' : ''}></td><td>${esc(p.id)}</td><td>${esc(p.taskTitle || p.stage)}</td><td>${esc(p.offeredTitle || '暂无推荐')}</td><td>${p.mastered ? '独立完成' : p.pending ? '待补验收' : p.results?.[p.task]?.complete ? '任务已完成' : p.assisted ? '已获操作帮助' : p.task ? '正在完成任务' : '自由探索'}</td><td>${esc(p.lastError || '暂无报错记录')}</td><td><button data-code="${esc(p.id)}">查看</button></td></tr>`).join('') || '<tr><td colspan="7">等待学生登录并进入本节课。</td></tr>'
+    $('#assignment-history').innerHTML = (state.assignments || []).slice().reverse().map(a => `<p><strong>${esc(a.title)}</strong> · ${esc(new Date(a.publishedAt).toLocaleString())} · ${a.classId === state.id ? '本次课堂' : '往次课堂'} · ${a.mode === 'rechallenge' ? '重新挑战' : '认可已有完成'} · ${a.targets === 'all' ? '全班（含稍后进入）' : esc(a.targets.join('、'))} · 已完成 ${Object.keys(a.outcomes || {}).length} 人 ${a.withdrawnAt ? '已撤回' : `<button data-withdraw="${esc(a.id)}" ${!state.controlling ? 'disabled' : ''}>撤回任务</button>`}${a.note ? '<br>' + esc(a.note) : ''}</p>`).join('') || '<p>还没有发布记录。</p>'
     const errors = {}; for (const p of students) if (p.lastError) errors[p.lastError] = (errors[p.lastError] || 0) + 1
     $('#hint-history').innerHTML = '<h3>共同卡点</h3>' + (Object.entries(errors).map(([err, n]) => `<p>${n}人：${esc(err)}</p>`).join('') || '<p>暂无已报告的错误。</p>') + '<h3>最近发送</h3>' + (state.hints || []).slice(-20).reverse().map(h => `<p>${esc(h.studentId)} · ${h.level}级 · ${h.seenAt ? '学生已查看' : h.deliveredAt ? '已送达' : '待送达'} · ${esc(h.text)}</p>`).join('')
   }
   async function renderStudent () {
+    const recommendation = state.recommendation
     $('#lesson-title').textContent = state.title
-    $('#lesson-status').textContent = state.status === 'live' ? `${phaseName[state.phase]} · ${state.gathered ? '老师正在集合，请留在小屋一起听讲。' : state.paused ? '老师正在讲解，先一起看这里。' : '任务已发布，从门口出发吧。'}` : state.status === 'ended' ? '今天的任务告一段落，欢迎回家。可以复习已完成的任务。' : '等待老师开启课堂，不用反复刷新。'
-    const freeLink = document.querySelector('header a[href="/teaching/free"]'); if (freeLink) freeLink.hidden = state.status === 'live'
-    const shownTask = state.offeredTask || (state.result?.complete ? state.next?.detail : null) || state.task
-    $('#task-title').textContent = shownTask?.title || '还没有新的任务'
-    $('#task-description').textContent = shownTask?.brief || (shownTask ? '先找到货箱并拆封，再读取封签。到区域岗报开头的字，到尾号岗报最后一个字符；两处都放行后，把封签送到法阵。' : '')
-    $('#assignment-note').hidden = !shownTask?.note; $('#assignment-note').textContent = shownTask?.note ? '老师的说明：' + shownTask.note : ''
-    $('#enter').hidden = state.status !== 'live' || !state.task || state.gathered || !!state.offeredTask || !!(state.result?.complete && state.next)
-    if (state.task) { $('#enter').href = `/play/level/${state.task.slug}?codeLanguage=python`; $('#enter').textContent = state.paused ? '进入现场 · 暂停中' : '出发 · 继续当前任务' }
-    $('#next-task').hidden = state.status !== 'live' || !state.next
-    $('#next-task').textContent = state.next ? '确认任务，出发' : ''; $('#next-task').disabled = state.paused
-    $('#skip-basic').hidden = true; $('#skip-basic').disabled = state.paused
-    $('#need-help').hidden = state.status !== 'live' || !['basic', 'independent', 'recheck'].includes(state.task?.id); $('#need-help').disabled = state.paused
-    $('#result').textContent = (state.result?.complete && state.next ? `上一项「${state.task.title}」：` : '') + (state.result?.independent ? '已独立完成。' : state.result?.complete ? '已完成。' + (state.result.assisted ? '使用过操作提示，后面还有一次独立尝试。' : '') : state.pending ? '可以先跟上课堂，独立验收待补。' : '')
-    $('#review-tasks').innerHTML = (state.reviewTasks || []).map(t => `<button data-review="${esc(t.id)}">复习：${esc(t.title)}</button>`).join('')
+    $('#lesson-status').textContent = state.status === 'live' ? `${phaseName[state.phase]} · 任务和地图都可以自由选择。` : '课堂任务长期保留，也可以随时自由探索。'
+    $('#task-title').textContent = recommendation?.detail.title || '老师还没有发布任务'
+    $('#task-description').textContent = recommendation?.detail.brief || recommendation?.detail.goal || '可以先去地图选关，或继续上次冒险。'
+    $('#assignment-note').hidden = !recommendation?.note; $('#assignment-note').textContent = recommendation?.note || ''
+    $('#enter').hidden = true
+    $('#next-task').hidden = true
+    $('#skip-basic').hidden = true
+    $('#need-help').hidden = true
+    $('#result').textContent = recommendation?.complete ? '这项推荐已经完成，随时可以重玩。' : ''
+    $('#recommendation-title').textContent = recommendation?.detail.title || '暂无教师推荐 · 可以自由探索'
+    const recommended = $('#recommended-enter')
+    recommended.disabled = !recommendation
+    recommended.textContent = recommendation?.complete ? '已完成 · 再玩一次' : recommendation?.mode === 'rechallenge' ? '开始重新挑战' : '进入推荐任务'
+    recommended.dataset.assignment = recommendation?.id || ''
+    const groups = [false, true].map(previous => {
+      const list = (state.assignments || []).filter(a => a.previousClass === previous)
+      return list.length ? `<h3>${previous ? '往次课堂' : '本次课堂'}</h3>` + list.slice().reverse().map(a => `<article class="assignment-item"><h4>${esc(a.detail.title)}</h4><p>${a.withdrawnAt ? '已撤回' : a.complete ? '已完成' : a.started ? '进行中' : '待完成'}${a.mode === 'rechallenge' ? ' · 重新挑战' : ''}${a.id === recommendation?.id ? ' · 最新推荐' : ''}</p>${a.note ? `<p>${esc(a.note)}</p>` : ''}<button data-assignment="${esc(a.id)}" ${a.withdrawnAt ? 'disabled' : ''}>${a.withdrawnAt ? '已撤回' : a.complete ? '再玩一次' : a.started ? '继续任务' : '进入任务'}</button></article>`).join('') : ''
+    })
+    $('#assignment-list').innerHTML = groups.join('') || '<p>还没有课堂任务。地图随时可以打开。</p>'
     $('#student-hints').hidden = !state.hints.length
     $('#hints').innerHTML = state.hints.map(h => `<article class="hint"><p>${esc(h.text)}</p>${h.code ? `<pre>${esc(h.code)}</pre>` : ''}<button data-seen="${h.id}">${h.seenAt ? '已查看 · 可以重看' : '我已查看'}</button></article>`).join('')
     const drafts = window.CabinDrafts.list(window, state.studentId)
@@ -82,8 +86,10 @@
   document.addEventListener('change', event => { const id = event.target.dataset.student; if (id) event.target.checked ? selected.add(id) : selected.delete(id) })
   document.addEventListener('click', async event => {
     const entry = event.target.closest('#enter')
-    if (entry) { event.preventDefault(); if (state && !state.gathered) await leaveTo(entry.href); return }
+    if (entry) { event.preventDefault(); if (state) await leaveTo(entry.href); return }
     const b = event.target.closest('button'); if (!b || b.disabled) return
+    if (b.dataset.assignment) return act('/teaching/room/move', { assignmentId: b.dataset.assignment })
+    if (b.dataset.withdraw) return act(api + '/command', { action: 'withdraw', assignmentId: b.dataset.withdraw })
     if (b.dataset.action) return act(api + '/command', { action: b.dataset.action, phase: b.dataset.phase })
     if (b.id === 'select-all') { state.students.forEach(p => selected.add(p.id)); return renderTeacher() }
     if (b.id === 'clear') { selected.clear(); return renderTeacher() }
@@ -109,8 +115,8 @@
       if (targets !== 'all' && (!targets.length || targets.length > 200 || targets.some(id => !/^\d{4,20}$/.test(id)))) { $('#publish-result').textContent = '请填写4—20位数字学号，用换行、空格或逗号分隔；最多200人。'; return }
       pending = true; $('#publish-task-button').disabled = true
       try {
-        await post(api + '/command', { action: 'assign', task: $('#publish-task').value, targets, note: $('#publish-note').value })
-        $('#publish-result').textContent = '已发送「' + $('#publish-task').selectedOptions[0].textContent + '」。' + (targets === 'all' ? '全班及稍后进入的学生都会收到。' : targets.length + '位学生会收到，尚未进入课堂的学生将在进入时收到。') + '当前关卡和课堂暂停状态不变。'
+        await post(api + '/command', { action: 'assign', task: $('#publish-task').value, targets, note: $('#publish-note').value, mode: $('#publish-mode').value })
+        $('#publish-result').textContent = '已发送「' + $('#publish-task').selectedOptions[0].textContent + '」。' + (targets === 'all' ? '全班及稍后进入的学生都会收到。' : targets.length + '位学生会收到，尚未进入课堂的学生将在进入时收到。') + '学生可以继续当前冒险，准备好后进入新任务。'
       } catch (error) { $('#publish-result').textContent = error.message } finally { pending = false; await refresh() }
     }
   }

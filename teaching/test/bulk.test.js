@@ -9,7 +9,7 @@ function isolated () {
 test('bulk changes preserve unrelated choices and records, validate before saving, and survive restart', () => {
   const state = isolated(); const file = path.join(state.dir, 'classroom.json')
   try {
-    classroom.setUnlocked('local-python-05', true)
+    classroom.setUnlocked(samples[0], true)
     const record = path.join(state.dir, 'existing-progress.json'); fs.writeFileSync(record, '{"code":"saved work"}')
     const before = fs.readFileSync(file, 'utf8')
     for (const [slugs, operation] of [[[], 'hide'], [samples, 'remove'], [[...samples, 'local-python-99'], 'hide']]) {
@@ -31,13 +31,13 @@ test('bulk changes preserve unrelated choices and records, validate before savin
     assert.equal(fs.readFileSync(record, 'utf8'), '{"code":"saved work"}')
   } finally { state.restore() }
 })
-test('bulk form accepts a selected group and all 25 levels, rejects invalid or cross-site changes', async () => {
+test('bulk form accepts a selected group and all trials, rejects invalid or cross-site changes', async () => {
   const state = isolated(); const app = express(); setup(app); const server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.on('listening', resolve)); const base = `http://127.0.0.1:${server.address().port}`
   try {
     const home = await fetch(base + '/teaching/teacher'); const html = await home.text()
     const cookie = home.headers.get('set-cookie').split(';')[0]; const token = html.match(/name="formToken" value="([0-9a-f]{64})"/)[1]
     assert.match(home.headers.get('content-security-policy'), /script-src 'self'/)
-    assert.match(html, new RegExp(`全选 ${require('../map-designs').length} 关`)); assert.match(html, /data-select-section="5"/)
+    assert.match(html, new RegExp(`全选 ${samples.length} 关`)); assert.match(html, /data-select-section="5"/)
     const post = (slugs, operation, extra = {}, headers = {}) => {
       const body = new URLSearchParams({ formToken: token, operation, ...extra }); for (const slug of slugs) body.append('slugs', slug)
       return fetch(base + '/teaching/teacher/bulk', { method: 'POST', redirect: 'manual', headers: { cookie, ...headers }, body })
@@ -56,9 +56,10 @@ test('bulk form accepts a selected group and all 25 levels, rejects invalid or c
     const response = await post([...samples, samples[0]], 'open')
     assert.equal(response.status, 303); assert.equal(response.headers.get('location'), '/teaching/teacher?updated=open&count=4#bulk-controls')
     assert.match(await (await fetch(base + response.headers.get('location'))).text(), /已批量开放 4 关/)
-    const all = Array.from({ length: require('../map-designs').length }, (_, i) => `local-python-${String(i + 1).padStart(2, '0')}`)
-    assert.equal((await post(all, 'hide')).status, 303)
-    assert.equal(all.every(slug => !classroom.isVisible(slug) && !classroom.isUnlocked(slug)), true)
+    const all = require('../level-access').catalog.map(level => level.slug)
+    assert.equal((await post(all, 'hide')).status, 400)
+    assert.equal((await post(samples, 'hide')).status, 303)
+    assert.equal(samples.every(slug => !classroom.isVisible(slug) && !classroom.isUnlocked(slug)), true)
     assert.equal((await post([samples[0]], 'show')).status, 303)
     assert.equal(classroom.isVisible(samples[0]), true); assert.equal(classroom.isUnlocked(samples[0]), false)
   } finally { await new Promise(resolve => server.close(resolve)); state.restore() }

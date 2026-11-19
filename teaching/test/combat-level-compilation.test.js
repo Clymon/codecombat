@@ -60,11 +60,11 @@ test('enemy present, absent and changed identity scenes replace the full actor c
   assert.equal(compileLevels([source])[2].teachingMap.adventure.actors[0].id, '门廊哨兵')
 })
 
-test('tutorial evidence, default visibility and optional challenge placement remain available to teachers', () => {
+test('tutorial evidence, default visibility and required challenge placement remain available to teachers', () => {
   const { accessFor, catalog } = require('../level-access')
   const migrated = catalog.filter(level => level.teachingMap.index >= 30 && level.teachingMap.index <= 33)
   assert.deepEqual(migrated.map(level => [level.teachingMap.section, level.teachingMap.lessonOrder, !!level.teachingMap.optional]), [
-    [2, 8.1, false], [2, 9.1, false], [4, 19.1, false], [4, 19.2, true],
+    [2, 8.1, false], [2, 9.1, false], [4, 19.1, false], [4, 19.2, false],
   ])
   assert.deepEqual(migrated.map(level => level.teachingMap.tutorial?.steps.map(step => step.evidence.kind) || []), [
     ['enemies-cleared', 'exit'], ['enemies-cleared', 'exit'], ['enemy-arrived', 'victory'], [],
@@ -74,11 +74,11 @@ test('tutorial evidence, default visibility and optional challenge placement rem
   const hidden = accessFor(catalog, { releases, progress })
   const shown = accessFor(catalog, { releases, progress, visibility: releases })
   for (const level of migrated) {
-    assert.equal(hidden[level.slug].reason, 'hidden')
+    assert.equal(hidden[level.slug].reason, 'open')
     assert.equal(shown[level.slug].open, true)
-    assert.equal(accessFor(catalog, { releases, progress, visibility: { ...releases, [level.slug]: false } })[level.slug].reason, 'hidden')
+    assert.equal(accessFor(catalog, { releases, progress, visibility: { ...releases, [level.slug]: false } })[level.slug].reason, 'open')
   }
-  assert.deepEqual(shown['local-python-33'].prerequisites, ['local-python-32'])
+  assert.deepEqual(shown['local-python-33'].prerequisites, [])
   const [source] = definitions(31)
   source.scenarios[1].tutorial = null
   const scenes = compileLevels([source])

@@ -48,7 +48,6 @@
     "wait"
   ],
   "singleStep": false,
-  "optional": true,
   "starter": "# 先过门岗，再到右侧拐角，修好上方的信标路。\n",
   "scenarios": [
     {

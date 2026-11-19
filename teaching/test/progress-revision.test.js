@@ -9,12 +9,12 @@ const { createLearningProgress } = require('../learning-progress')
 const slug = 'local-python-04'
 const studentId = '99881501'
 const victory = code => ({ code: { 'hero-placeholder': { plan: code } }, state: { complete: true, teachingVictoryCode: code } })
-async function withProgress (run) {
+async function withProgress (run, levelSlug = slug) {
   const old = process.env.TEACHING_STATE_DIR
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'coco-revision-'))
   process.env.TEACHING_STATE_DIR = dir
-  const scenes = [setup.readLevel(slug)]
-  const readLevel = (id, scene = 0) => id === slug ? structuredClone(scenes[scene] || null) : setup.readLevel(id, scene)
+  const scenes = [setup.readLevel(levelSlug)]
+  const readLevel = (id, scene = 0) => id === levelSlug ? structuredClone(scenes[scene] || null) : setup.readLevel(id, scene)
   const create = () => createLearningProgress({ readLevel, levels: () => scenes.slice(0, 1) })
   accounts.ensureStudent(studentId)
   try { await run({ progress: create(), scenes, create, readLevel, dir }) } finally {
@@ -221,19 +221,22 @@ test('goal display names preserve completion but goal criteria require revalidat
 })
 
 test('an existing version-one identity upgrades without invalidating the same published gameplay', async () => {
+  const slug = 'local-python-05'
   await withProgress(async ({ progress, dir }) => {
+    require('../classroom-state').setUnlocked(slug, true)
+    require('./progress-fixture.cjs')(studentId, slug)
     const first = await progress.openSession(studentId, slug)
-    const passed = await progress.saveSession(studentId, first._id, victory('hero.moveRight()'))
-    // Captured from the published decorated scene at ad0708c, before policy repair.
-    passed.gameplayIdentity = { policy: 1, rules: 1, hash: '870db20cd011b71f7ed7fb75bb1d507e4e31b8fa8d0de523a7637a02c633e576' }
-    fs.writeFileSync(path.join(dir, 'progress', studentId + '.json'), JSON.stringify({ [slug]: passed }))
+    const passed = await progress.saveSession(studentId, first._id, victory(require('../level-definitions/5.json').solution))
+    // Published version-one identity of the unchanged delivery level.
+    passed.gameplayIdentity = { policy: 1, rules: 1, hash: '094a06f9a9361760ba566ca479c36c3910ca275f52f7d6b83d5cd7a1c465cc62' }
+    fs.writeFileSync(path.join(dir, 'progress', studentId + '.json'), JSON.stringify({ ...accounts.readProgress(studentId), [slug]: passed }))
     const published = createLearningProgress({ readLevel: setup.readLevel, levels: () => [setup.readLevel(slug)] })
     const restored = await published.openSession(studentId, slug)
     assert.equal(restored._id, first._id)
     assert.equal(restored.teachingComplete, true)
     assert.deepEqual(restored.scenePasses, passed.scenePasses)
     assert.equal(restored.revisionHistory, undefined)
-  })
+  }, slug)
 })
 
 test('state-only migration credits only its saved scene, never missing siblings or mismatched source evidence', async () => {
@@ -261,4 +264,26 @@ test('state-only migration credits only its saved scene, never missing siblings 
     assert.equal(mismatched.teachingComplete, false)
     assert.deepEqual(mismatched.scenePasses, {})
   })
+})
+
+test('retired cargo drafts are archived once and a new rescue draft survives reopening', async () => {
+  const slug = 'local-python-06'
+  await withProgress(async ({ readLevel, scenes }) => {
+    const create = () => createLearningProgress({ readLevel, levels: () => scenes, requireAccess () {} })
+    const progress = create()
+    const map = scenes[0].teachingMap
+    map.revision = 3
+    map.river = { mode: 'order', count: 2 }
+    const old = await progress.openSession(studentId, slug)
+    const cargo = 'bags = hero.readOrder()'
+    await progress.saveSession(studentId, old._id, { code: { 'hero-placeholder': { plan: cargo } } })
+    map.revision = 4
+    map.river = { mode: 'rescue' }
+    const updated = await create().openSession(studentId, slug)
+    assert.deepEqual(updated.code, {})
+    assert.equal(updated.revisionHistory.at(-1).code['hero-placeholder'].plan, cargo)
+    const draft = 'depth = hero.readDepth()'
+    await progress.saveSession(studentId, updated._id, { code: { 'hero-placeholder': { plan: draft } } })
+    assert.equal((await create().openSession(studentId, slug)).code['hero-placeholder'].plan, draft)
+  }, slug)
 })

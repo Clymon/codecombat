@@ -4,7 +4,7 @@
   "slug": "local-python-28",
   "name": "信号教学：走近后再点火",
   "description": "先右走1格、上走2格，到信号台前说“点火”，再下走2格、右走2格到楼梯。在起点说话或口令不对都不会点亮。print 和 hero.say 都能发言。",
-  "loadingTip": "展开“教学引导”，按步骤写代码并运行。也可以收起引导自己尝试。",
+  "loadingTip": "点地图上的黄色灯泡，查看下一步提示。",
   "type": "hero",
   "product": "codecombat",
   "version": {
@@ -7151,7 +7151,6 @@
     "lessonOrder": 13.1,
     "revision": 1,
     "prototype": false,
-    "hiddenByDefault": true,
     "checkpoints": [],
     "gems": [],
     "hazards": [],
@@ -7164,7 +7163,7 @@
       0
     ],
     "maxActions": 90,
-    "tip": "展开“教学引导”，按步骤写代码并运行。也可以收起引导自己尝试。",
+    "tip": "点地图上的黄色灯泡，查看下一步提示。",
     "size": [
       72,
       60
@@ -7248,7 +7247,9 @@
     ],
     "slug": "local-python-28"
   },
-  "victory": {},
+  "victory": {
+    "body": "信号火亮了。英雄说话时站在哪里，决定哪座台能收到口令。"
+  },
   "campaign": "local-teaching",
   "concepts": [
     "basic_syntax"

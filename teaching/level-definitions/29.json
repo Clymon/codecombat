@@ -121,7 +121,6 @@
     "先完成一次“上去、点火、回来、去下一台”，再考虑怎样整理重复动作。"
   ],
   "solution": "hero.moveRight()\nfor i in range(3):\n    hero.moveUp(2)\n    print(\"点火\")\n    hero.moveDown(2)\n    hero.moveRight(2)\n",
-  "hiddenByDefault": true,
   "tutorial": null,
   "learningContract": null,
   "singleStep": false,

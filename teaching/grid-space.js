@@ -14,6 +14,24 @@ function cellsFor (design) {
   }
   return cells
 }
+function drawCorners (ink, x, y, rx, ry, color, stroke = 2) {
+  ink.setStrokeStyle(stroke, 'square').beginStroke(color)
+  for (const dx of [-1, 1]) {
+    for (const dy of [-1, 1]) {
+      ink.moveTo(x + dx * rx * 0.58, y + dy * ry)
+        .lineTo(x + dx * rx, y + dy * ry)
+        .lineTo(x + dx * rx, y + dy * ry * 0.58)
+    }
+  }
+  ink.endStroke()
+}
+
+function drawCellCorners (ink, at, camera, color, stroke) {
+  const x = Math.round(at[0] / CELL_SIZE) * CELL_SIZE; const y = Math.round(at[1] / CELL_SIZE) * CELL_SIZE
+  const p = camera.worldToCanvas({ x, y })
+  const corner = camera.worldToCanvas({ x: x + CELL_SIZE * 0.44, y: y + CELL_SIZE * 0.44 })
+  drawCorners(ink, p.x, p.y, Math.abs(corner.x - p.x), Math.abs(corner.y - p.y), color, stroke)
+}
 function drawGrid (g, cells, hero, camera) {
   const half = CELL_SIZE / 2
   const polygon = (cell, inset, stroke, fill, weight) => {
@@ -32,7 +50,7 @@ function drawGrid (g, cells, hero, camera) {
   if (hero?.pos && hero.health > 0 && !(hero.teachingExitStartedAt >= 0)) {
     const x = Math.round(hero.pos.x / CELL_SIZE) * CELL_SIZE; const y = Math.round(hero.pos.y / CELL_SIZE) * CELL_SIZE
     const cell = cells.find(c => c.x === x && c.y === y)
-    if (cell) polygon(cell, 0.35, '#8ed7d4', 'rgba(94,202,207,0.10)', 2)
+    if (cell) drawCellCorners(g, [x, y], camera, '#8ed7d4')
   }
 }
-module.exports = { CELL_SIZE, HERO_SCALE, cellsFor, drawGrid }
+module.exports = { CELL_SIZE, HERO_SCALE, cellsFor, drawGrid, drawCorners, drawCellCorners }

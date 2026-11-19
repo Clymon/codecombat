@@ -1,6 +1,6 @@
 // A classroom group is a teaching unit, not a world-map chapter.
 const strings = require('./string-missions')
-const tasks = {
+const workshopTasks = {
   ...strings.tasks,
   basic: { slug: 'local-python-34', title: '封签运送：通过两个核验口', stage: '字符串索引 · 完整任务', goal: '区域首字和编号末位', sceneCount: 1 },
   independent: { slug: 'local-python-35', title: '独立巩固：北侧仓道送件', stage: '按需独立巩固', goal: '区域首字和编号末位', sceneCount: 1 },
@@ -8,8 +8,30 @@ const tasks = {
   recheck: { slug: 'local-python-37', title: '独立复验：换条仓道送件', stage: '按需独立复验', goal: '区域首字和编号末位', sceneCount: 1 },
   challenge: { slug: 'local-python-38', title: '索引复习：双岗送件', stage: '按需复习', goal: '区域首字和编号末位', sceneCount: 1 },
 }
-const course = { id: 'string-index', title: '字符串工坊 · 从封签到营地补给', groups: [{ id: 'index', title: '索引：两个核验口', tasks: { basic: tasks.basic, remedial: tasks.remedial } }, ...Object.entries(strings.tasks).map(([id, task]) => ({ id, title: task.stage, tasks: { [id]: task } }))] }
+const { chapters, compareLevels } = require('./curriculum')
+const mapLevels = [...require('./levels/catalog.json')].sort(compareLevels)
+const mapTasks = Object.fromEntries(mapLevels.map(({ slug, name, teachingMap: d }) => [slug, {
+  slug, title: name, stage: d.knowledge, goal: d.quest || d.description, sceneCount: d.scenarioTitles.length,
+}]))
+const tasks = { ...workshopTasks, ...mapTasks }
+const mapGroups = chapters.map((chapter, index) => ({
+  id: 'map-' + (index + 1),
+  title: chapter.title,
+  tasks: Object.fromEntries(mapLevels.filter(l => l.teachingMap.section === index + 1).map(l => [l.slug, mapTasks[l.slug]])),
+}))
+const course = {
+  id: 'python',
+  title: 'Python 编程课堂',
+  groups: [...mapGroups,
+    { id: 'index', title: '字符串索引', tasks: Object.fromEntries(Object.entries(workshopTasks).filter(([id]) => !strings.tasks[id])) },
+    ...Object.entries(strings.tasks).map(([id, task]) => ({ id, title: task.stage, tasks: { [id]: task } })),
+  ],
+}
 function hints (taskId) {
+  if (Object.hasOwn(mapTasks, taskId)) {
+    const d = mapLevels.find(l => l.slug === taskId).teachingMap
+    return [d.quest, d.hints?.[0] || d.tip || d.quest, d.hints?.at(-1) || d.tip || d.quest].map((text, i) => ({ level: i + 1, target: i ? 'editor' : 'map', text }))
+  }
   const specific = strings.hints(taskId); if (specific) return specific
   const t = tasks[taskId]; if (!t) return []
   return [
@@ -19,7 +41,7 @@ function hints (taskId) {
   ]
 }
 function definitions () {
-  return Object.entries(tasks).filter(([id]) => !strings.tasks[id]).map(([id, t], offset) => {
+  return Object.entries(workshopTasks).filter(([id]) => !strings.tasks[id]).map(([id, t], offset) => {
     const upper = ['independent', 'recheck'].includes(id)
     const baseY = upper ? 36 : 12
     const otherY = upper ? 12 : 36

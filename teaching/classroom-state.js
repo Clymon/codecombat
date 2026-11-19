@@ -2,19 +2,18 @@
 const fs = require('fs')
 const path = require('path')
 const crypto = require('crypto')
-const { catalog } = require('./level-access')
+const { catalog, isFormal } = require('./level-access')
 const { defaultVisible } = require('./curriculum')
 const file = () => path.resolve(process.env.TEACHING_STATE_DIR || path.join(__dirname, 'state'), 'classroom.json')
-const defaults = Object.fromEntries(catalog.map(level => [level.slug, level.teachingMap.index === 4]))
-const visibleDefaults = Object.fromEntries(catalog.map(level => [level.slug, defaultVisible(level.teachingMap)]))
+const defaults = Object.fromEntries(catalog.map(level => [level.slug, defaultVisible(level.teachingMap)]))
 
 function read () {
   let saved
   try { saved = JSON.parse(fs.readFileSync(file(), 'utf8')) } catch (error) {
     if (error.code !== 'ENOENT') throw error
   }
-  const visibility = Object.fromEntries(Object.keys(defaults).map(slug => [slug, typeof saved?.visibility?.[slug] === 'boolean' ? saved.visibility[slug] : visibleDefaults[slug]]))
-  const releases = Object.fromEntries(Object.keys(defaults).map(slug => [slug, visibility[slug] && (saved ? saved.releases?.[slug] === true : defaults[slug])]))
+  const visibility = Object.fromEntries(Object.keys(defaults).map(slug => [slug, isFormal(slug) || (saved?.visibility?.[slug] ?? defaults[slug]) === true]))
+  const releases = Object.fromEntries(Object.keys(defaults).map(slug => [slug, isFormal(slug) || (visibility[slug] && (saved?.releases?.[slug] ?? defaults[slug]) === true)]))
   return { ...saved, visibility, releases }
 }
 function save (state) {
@@ -34,6 +33,7 @@ function isVisible (slug) { return visibility()[slug] === true }
 function setUnlocked (slug, unlocked) {
   validate(slug, unlocked)
   const state = read()
+  if (isFormal(slug)) return state.releases
   if (unlocked) state.visibility[slug] = true
   state.releases[slug] = unlocked
   save(state)
@@ -42,6 +42,7 @@ function setUnlocked (slug, unlocked) {
 function setVisible (slug, visible) {
   validate(slug, visible)
   const state = read()
+  if (isFormal(slug)) return state.visibility
   // Showing a hidden task reveals a locked card; entering it needs an explicit release.
   if (!visible || !state.visibility[slug]) state.releases[slug] = false
   state.visibility[slug] = visible
@@ -53,6 +54,7 @@ function updateMany (slugs, operation) {
   for (const slug of slugs) validate(slug, true)
   const state = read()
   for (const slug of new Set(slugs)) {
+    if (isFormal(slug)) continue
     if (operation === 'hide') { state.visibility[slug] = false; state.releases[slug] = false }
     if (operation === 'show') { if (!state.visibility[slug]) state.releases[slug] = false; state.visibility[slug] = true }
     if (operation === 'open') { state.visibility[slug] = true; state.releases[slug] = true }

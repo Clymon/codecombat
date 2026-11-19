@@ -43,8 +43,8 @@ test('accounts, saved code, scene passes and release switches survive process re
     const first = run(`
       accounts.ensureStudent(input.studentId)
       accounts.saveProgress(input.studentId, input.progress)
-      classroom.setUnlocked('local-python-01', true)
-      classroom.setUnlocked('local-python-04', false)
+      classroom.setUnlocked('local-python-22', true)
+      classroom.setVisible('local-python-23', true)
       let cookie
       accounts.startSession({ secure: false }, { cookie(name, token) { cookie = name + '=' + token } }, input.studentId)
       console.log(JSON.stringify({ account: accounts.account(input.studentId), releases: classroom.releases(), cookie }))
@@ -63,9 +63,9 @@ test('accounts, saved code, scene passes and release switches survive process re
     assert.deepEqual(restored.currentStudent, first.account)
     assert.deepEqual(restored.progress, progress)
     assert.deepEqual(restored.releases, first.releases)
-    assert.equal(restored.releases['local-python-01'], true)
-    assert.equal(restored.releases['local-python-04'], false)
-    assert.equal(restored.releases['local-python-21'], false)
+    assert.equal(restored.releases['local-python-22'], true)
+    assert.equal(restored.releases['local-python-23'], false)
+    assert.equal(restored.releases['local-python-21'], true)
   } finally {
     fs.rmSync(stateDir, { recursive: true, force: true })
   }

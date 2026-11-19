@@ -53,7 +53,7 @@ checkMigration(28, 1, ['主场景'], 'hero.moveRight()\nhero.moveUp(2)\nprint("�
 
 checkMigration(29, 2, ['主场景'], 'hero.moveRight()\nfor i in range(3):\n    hero.moveUp(2)\n    print("点火")\n    hero.moveDown(2)\n    hero.moveRight(2)\n')
 
-test('prototype and integrated lessons retain teacher visibility, section order and optional rescue access', () => {
+test('prototype and integrated lessons retain teacher visibility, section order and required rescue access', () => {
   const { accessFor, catalog } = require('../level-access')
   const { compareLevels } = require('../curriculum')
   const migrated = catalog.filter(level => level.teachingMap.index >= 22 && level.teachingMap.index <= 29)
@@ -62,19 +62,19 @@ test('prototype and integrated lessons retain teacher visibility, section order 
     [22, 5, 22], [23, 5, 23], [24, 5, 24], [25, 5, 25],
   ])
   assert.deepEqual(migrated.filter(level => level.teachingMap.prototype).map(level => level.teachingMap.index), [22, 23, 24, 25])
-  assert.deepEqual(migrated.filter(level => level.teachingMap.optional).map(level => level.teachingMap.index), [27])
+  assert.deepEqual(migrated.filter(level => level.teachingMap.optional).map(level => level.teachingMap.index), [])
   const releases = Object.fromEntries(catalog.map(level => [level.slug, true]))
   const progress = Object.fromEntries(catalog.map(level => [level.slug, { teachingComplete: true }]))
   const hidden = accessFor(catalog, { releases, progress })
   const shown = accessFor(catalog, { releases, progress, visibility: releases })
   for (const level of migrated) {
-    assert.equal(hidden[level.slug].reason, 'hidden')
+    assert.equal(hidden[level.slug].reason, level.teachingMap.prototype ? 'hidden' : 'open')
     assert.equal(shown[level.slug].open, true)
     const revoked = accessFor(catalog, { releases, progress, visibility: { ...releases, [level.slug]: false } })
-    assert.equal(revoked[level.slug].reason, 'hidden')
+    assert.equal(revoked[level.slug].reason, level.teachingMap.prototype ? 'hidden' : 'open')
   }
-  assert.deepEqual(shown['local-python-27'].prerequisites, ['local-python-26'])
-  assert.deepEqual(shown['local-python-07'].prerequisites, ['local-python-26'])
+  assert.deepEqual(shown['local-python-27'].prerequisites, [])
+  assert.deepEqual(shown['local-python-07'].prerequisites, [])
   for (const index of [22, 23, 24, 25]) assert.deepEqual(shown[`local-python-${index}`].prerequisites, [])
 })
 
